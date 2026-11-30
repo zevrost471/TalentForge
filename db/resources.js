@@ -6,4 +6,5 @@ export const resources = Object.freeze({
     ENERGY: "Energy",
     RUNIC_POWER: "Runic Power",
     FOCUS: "Focus",
+    VIGOR: "Vigor",
 });
