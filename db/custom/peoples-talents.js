@@ -1407,7 +1407,7 @@ export const peoplesTalents = {
                 resourceType: 1,
                 range: null,
                 minRange: 8,
-                maxRange: 35,
+                maxRange: 45,
                 requiresWeapon: 2
             }
         ],
@@ -1499,6 +1499,23 @@ export const peoplesTalents = {
                 isActive: false
             },
             {
+                id: "resourcefulness",
+                name: "Resourcefulness",
+                icon: "spell_nature_undyingstrength",
+                row: 1,
+                col: 3,
+                ranks: 3,
+                requiresTalents: null,
+                description: [
+                    "Reduces the mana cost of all traps and melee abilities by {value}%.",
+                    // "Reduces the mana cost of your trap abilities and melee abilities by {value1}%. In addition, each time one of your trap effects trigger or your Serpent Sting or Wyvern Sting abilities deal critical damage, you have a {value2}% chance to allow 50% of your mana regeneration to continue while casting for 20 sec.",
+                    {
+                        value: [5, 10, 15],
+                    }
+                ],
+                isActive: false
+            },
+            {
                 id: "clever_traps",
                 name: "Clever Traps",
                 icon: "spell_nature_timestop",
@@ -1548,34 +1565,37 @@ export const peoplesTalents = {
                 range: null,
                 requiresWeapon: 0
             },
+            /*
             {
                 id: "improved_mongoose_bite",
                 name: "Improved Mongoose Bite",
                 icon: "ability_hunter_swiftstrike",
-                row: 2,
-                col: 3,
-                ranks: 2,
-                requiresTalents: "deterrence",
-                description: [
-                "Your Mongoose Bite now deals {value}% additional weapon damage.",
-                {
-                    value: [15, 30],
-                },
-                ],
-            },
-            {
-                id: "resourcefulness",
-                name: "Resourcefulness",
-                icon: "ability_hunter_resourcefulness",
                 row: 3,
                 col: 0,
-                ranks: 3,
+                ranks: 2,
                 requiresTalents: null,
                 description: [
-                    "Reduces the mana cost of all your traps and melee abilities by {value}% and reduces the cooldown of all traps by {value}%.",
-                    // "Reduces the mana cost of your trap abilities and melee abilities by {value1}%. In addition, each time one of your trap effects trigger or your Serpent Sting or Wyvern Sting abilities deal critical damage, you have a {value2}% chance to allow 50% of your mana regeneration to continue while casting for 20 sec.",
+                    "Your Mongoose Bite now deals {value}% additional weapon damage.",
                     {
-                        value: [10, 20, 30]
+                        value: [15, 30],
+                    },
+                ],
+                isActive: false
+            },
+            */
+            {
+                id: "readiness",
+                name: "Readiness",
+                icon: "ability_hunter_readiness",
+                row: 3,
+                col: 0,
+                ranks: 2,
+                requiresTalents: null,
+                description: [
+                    "Reduces the cooldown of your Deterrence ability and trap abilities by {value}%.",
+                    // "Reduces the cooldown of your Deterrence ability by {value1} and gives you a {value2}% chance to allow your mana regeneration to continue while casting for 10 sec after one of your trap effects trigger.",
+                    {
+                        value: [10, 20],
                     }
                 ],
                 isActive: false
@@ -1606,9 +1626,10 @@ export const peoplesTalents = {
                 ranks: 2,
                 requiresTalents: null,
                 description: [
-                    "Reduces the chance your Feign Death ability and your trap abilities will be resisted by {value}%, and reduces the cooldown of your Disengage ability by {value} sec.",
+                    "Reduces the chance your Feign Death ability and your trap abilities will be resisted by {value1}%, and increases the threat reduction of your Disengage ability by {value2}%.",
                     {
-                        value: [2, 4]
+                        value1: [2, 4],
+                        value2: [10, 20],
                     }
                 ],
                 isActive: false
@@ -1637,7 +1658,7 @@ export const peoplesTalents = {
                 description: [
                     "Increases your critical strike chance with all attacks by {value}%.",
                     {
-                        value: [1, 2, 3]
+                        value: [1, 2, 3],
                     }
                 ],
                 isActive: false
@@ -1674,23 +1695,6 @@ export const peoplesTalents = {
                     "Increases your Agility by {value}%.",
                     {
                         value: [2, 4, 6, 8, 10]
-                    }
-                ],
-                isActive: false
-            },
-            {
-                id: "adaptability",
-                name: "Adaptability",
-                icon: "ability_hunter_mastertactitian",
-                row: 5,
-                col: 3,
-                ranks: 3,
-                requiresTalents: "survival_tactics",
-                description: [
-                    "Reduces the cooldown of your Deterrence ability by {value1} and gives you a {value2}% chance to allow your mana regeneration to continue while casting for 10 sec after one of your trap effects trigger.",
-                    {
-                        value1: ["40 sec", "80 sec", "2 min"],
-                        value2: [33, 66, 100]
                     }
                 ],
                 isActive: false
