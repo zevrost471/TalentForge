@@ -1,5 +1,8 @@
 // general-abilities.js
 
+import { WEAPON_SKILLS } from './weapon-proficiencies.js';
+import { ARMOR_SKILLS } from './armor-proficiencies.js';
+
 export const COMBAT_ABILITY_DEFS = {
     parry: {
         name: 'Parry',
@@ -16,7 +19,7 @@ export const COMBAT_ABILITY_DEFS = {
         name: 'Block',
         icon: 'ability_defend',
         description: ['Gives a chance to block enemy melee and ranged attacks.'],
-        requiresShield: true
+        requiresProficiency: ARMOR_SKILLS.shield,
     },
     dual_wield: {
         name: 'Dual Wield',
@@ -31,6 +34,7 @@ export const COMBAT_ABILITY_DEFS = {
         isInstant: true,
         minRange: 8,
         maxRange: 30,
+        requiresProficiency: WEAPON_SKILLS.bows,
     },
     shoot_crossbow: {
         name: 'Shoot Crossbow',
@@ -40,6 +44,7 @@ export const COMBAT_ABILITY_DEFS = {
         isInstant: true,
         minRange: 8,
         maxRange: 30,
+        requiresProficiency: WEAPON_SKILLS.crossbows,
     },
     shoot_gun: {
         name: 'Shoot Gun',
@@ -49,6 +54,7 @@ export const COMBAT_ABILITY_DEFS = {
         isInstant: true,
         minRange: 8,
         maxRange: 30,
+        requiresProficiency: WEAPON_SKILLS.guns,
     },
     shoot_wand: {
         name: 'Shoot',
@@ -164,3 +170,7 @@ export const ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION = {
         ],
     },
 };
+
+// General abilities a class LOSES in a given expansion, relative to the baseline
+// in GENERAL_COMBAT_ABILITIES_PER_CLASS.
+export const REMOVED_GENERAL_ABILITIES_PER_EXPANSION = {};

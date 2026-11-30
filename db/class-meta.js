@@ -180,6 +180,20 @@ export const CLASS_META = Object.freeze({
 // Per-expansion overrides of CLASS_META (same shape; omitted fields fall back to
 // the base). Keyed by expansion, then class.
 export const CLASS_META_PER_EXPANSION = Object.freeze({
+    cataclysm: {
+        [classes.HUNTER]: {
+            id: 3,
+            /* armorTypes: [
+                { type: CLOTH },
+                { type: LEATHER },
+                { type: MAIL, learnedAt: 40 },
+            ], */
+            resources: [FOCUS],
+            // weapons: [DAGGER, FIST_WEAPON, ONE_AXE, TWO_AXE, POLEARM, ONE_SWORD, TWO_SWORD, STAFF, BOW, CROSSBOW, GUN, THROWN],
+            specs: ['Beast Mastery', 'Marksmanship', 'Survival'],
+            roles: ['Ranged DPS'],
+        },
+    },
     peoples: {
         [classes.DEATH_KNIGHT]: {
             id: 12,

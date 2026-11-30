@@ -1,8 +1,9 @@
 // db-class.js
 
-import { CLASS_DESCRIPTIONS } from './classes.js';
-import { CLASS_META } from './class-meta.js';
+import { CLASS_DESCRIPTIONS, CUSTOM_CLASS_DESCRIPTIONS } from './classes.js';
+import { CLASS_META, CLASS_META_PER_EXPANSION } from './class-meta.js';
 import { SPECS } from './specs.js';
+import { SPECS as CUSTOM_SPECS } from './custom/specs.js';
 import { baselineClassAbilities } from './baseline-class-abilities.js';
 import { talentClassAbilities } from './talent-class-abilities.js';
 import { baseTalents } from './base-talents.js';
@@ -13,8 +14,9 @@ import { classColors } from '../tc/class-colors.js';
 import { getClassScreenshots } from './class-screenshots.js';
 import { expansionIcon, EXPANSION_COLORS } from './expansions.js';
 import { buildAbilityTooltip } from './ability-tooltip.js';
-import { CLASS_SKILLS_PER_CLASS, ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION } from './class-skills.js';
-import { GENERAL_COMBAT_ABILITIES_PER_CLASS, ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION, COMBAT_ABILITY_DEFS } from './general-abilities.js';
+import { CLASS_SKILLS_PER_CLASS, ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION, ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION, REMOVED_ARMOR_SKILLS_PER_EXPANSION, REMOVED_WEAPON_SKILLS_PER_EXPANSION } from './class-skills.js';
+import { GENERAL_COMBAT_ABILITIES_PER_CLASS, ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION, REMOVED_GENERAL_ABILITIES_PER_EXPANSION, COMBAT_ABILITY_DEFS } from './general-abilities.js';
+import { ARMOR_SKILLS } from './armor-proficiencies.js';
 import { patchOptions } from './patches.js';
 import { ALL_DB_CLASSES, isClassAvailableInExpansion, EXPANSION_URL_SLUG, URL_SLUG_TO_EXPANSION } from './db-config.js';
 import { updateNavClassesSubmenu } from './db-nav.js';
@@ -124,20 +126,30 @@ function metalIcon(icon, size, alt = '') {
     return `<div style="width:${dim};height:${dim};position:relative;flex-shrink:0;border-radius:${radius};overflow:hidden;user-select:none;${METAL_FRAME}"><img src="${iconURL(icon, size)}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" alt="${alt}" onerror="this.src='${iconURL('inv_misc_questionmark', size)}'"></div>`;
 }
 
+// Icon overrides for custom (Peoples of Azeroth) classes. Mirrors _getClassIconUrl
+// in tc/talent-calculator.js. Hunter's spear icon is handled in classIconKey because
+// it only applies in the Peoples expansion.
 const CLASS_ICON_OVERRIDES = {
-    'Witch Doctor': 'classicon_shaman',
     'Marksman':     'classicon_hunter',
-    'Runemaster':   'classicon_warrior',
-    'Tinker':       'classicon_mage',
-    'Death Knight': 'classicon_deathknight',
+    'Tinker':       'inv_10_engineering_manufacturedparts_gear_uprez',
+    'Witch Doctor': 'inv_staff_goldfeathered_01',
+    'Runemaster':   'spell_fire_sealoffire',
 };
 
-function classIconKey(name) {
+function classIconKey(name, expansion) {
+    // Hunter uses a spear icon only in Peoples of Azeroth.
+    if (name === 'Hunter' && expansion === 'peoples') return 'inv_spear_02';
     return CLASS_ICON_OVERRIDES[name] ?? `classicon_${name.toLowerCase().replace(/\s+/g, '')}`;
 }
 
 function classColor(name) {
     return classColors[name.toLowerCase().replace(/\s+/g, '_')] ?? '#C8B888';
+}
+
+// Spec detail cards (icon / description / key abilities) come from the Peoples-specific
+// SPECS table in that expansion, and from the base SPECS table everywhere else.
+function specsTableFor(expansion) {
+    return expansion === 'peoples' ? CUSTOM_SPECS : SPECS;
 }
 
 // Hash format: #expansion/section/slug  e.g. #classic/classes/rogue, #tbc/classes/hunter
@@ -217,7 +229,7 @@ function buildBreadcrumbs(className) {
 }
 
 function buildSpecGrid(className, meta) {
-    const classSpecs = SPECS[className] ?? {};
+    const classSpecs = specsTableFor(currentExpansion)[className] ?? {};
 
     // Build name → icon lookup from merged baseline + talent ability data
     const masterEntries = Object.values(abilityData[currentExpansion]?.[className] ?? {});
@@ -451,11 +463,19 @@ function buildSpellsContent(className, meta) {
     }
 
     // Proficiencies: armor types, weapon types, and general combat abilities.
+    // Proficiency id derived from a skill def's display name — shared by all loops so
+    // the ability gate below always matches the ids the armor/weapon loops add.
+    const proficiencyId = (def) => `${def.name.toLowerCase().replace(/[\s-]+/g, '_')}_proficiency`;
     const classDef = CLASS_SKILLS_PER_CLASS[className];
     if (classDef) {
-        // Armor proficiencies
-        for (const { type: def, learnedAt } of (classDef.armorTypes ?? [])) {
-            const id = `${def.name.toLowerCase().replace(/[\s-]+/g, '_')}_proficiency`;
+        // Armor proficiencies (base + expansion additions, minus expansion removals)
+        const removedArmor = new Set(
+            (REMOVED_ARMOR_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
+        );
+        const armorExpAdditions = ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? [];
+        for (const { type: def, learnedAt, requiresTalent } of [...(classDef.armorTypes ?? []), ...armorExpAdditions]) {
+            if (removedArmor.has(def)) continue;
+            const id = proficiencyId(def);
             if (seenIds.has(id)) continue;
             seenIds.add(id);
             flat.push({
@@ -465,6 +485,7 @@ function buildSpellsContent(className, meta) {
                 description: def.description,
                 isActive: false,
                 requiresLevel: learnedAt ?? null,
+                requiresTalent: requiresTalent ?? false,
                 type: 'proficiency',
                 profKind: 'armor',
                 className,
@@ -472,10 +493,14 @@ function buildSpellsContent(className, meta) {
             });
         }
 
-        // Weapon proficiencies (base + expansion additions)
+        // Weapon proficiencies (base + expansion additions, minus expansion removals)
+        const removedWeapon = new Set(
+            (REMOVED_WEAPON_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
+        );
         const weaponExpAdditions = ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? [];
         for (const { type: def, requiresTalent } of [...(classDef.weaponTypes ?? []), ...weaponExpAdditions]) {
-            const id = `${def.name.toLowerCase().replace(/[\s-]+/g, '_')}_proficiency`;
+            if (removedWeapon.has(def)) continue;
+            const id = proficiencyId(def);
             if (seenIds.has(id)) continue;
             seenIds.add(id);
             flat.push({
@@ -500,11 +525,16 @@ function buildSpellsContent(className, meta) {
         .map(({ type: def, requiresTalent }) => ({ def, requiresTalent: requiresTalent ?? false }));
     const expAbilityAdditions = (ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION[currentExpansion]?.[className] ?? [])
         .map(({ type: def, requiresTalent }) => ({ def, requiresTalent: requiresTalent ?? false }));
+    const removedGeneral = new Set(
+        (REMOVED_GENERAL_ABILITIES_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
+    );
     for (const { def, requiresTalent } of [...baseAbilities, ...expAbilityAdditions]) {
+        if (removedGeneral.has(def)) continue;
         const id = abilityKeyMap.get(def) ?? def.name.toLowerCase().replace(/\s+/g, '_');
         if (seenIds.has(id)) continue;
-        // Shield-dependent abilities (e.g. Block) only apply if the class has Shield proficiency.
-        if (def.requiresShield && !seenIds.has('shield_proficiency')) continue;
+        // Proficiency-dependent abilities (e.g. Block → Shield, Shoot Bow → Bows) only
+        // apply if the class has the required armor/weapon proficiency.
+        if (def.requiresProficiency && !seenIds.has(proficiencyId(def.requiresProficiency))) continue;
         seenIds.add(id);
         flat.push({
             id,
@@ -519,7 +549,8 @@ function buildSpellsContent(className, meta) {
             requiresTalent,
             requiresWeapon: def.requiresWeapon ?? null,
             requires1HWeapon: def.requires1HWeapon ?? false,
-            requiresShield: def.requiresShield ?? false,
+            // Tooltip flag: only the Shield requirement is surfaced for now.
+            requiresShield: def.requiresProficiency === ARMOR_SKILLS.shield,
             requiresLevel: null,
             type: 'proficiency',
             profKind: 'general',
@@ -662,9 +693,9 @@ function buildRelated(className, meta) {
         ${panels}`;
 }
 
-function buildSidebar(className, meta, iconKey) {
+function buildDbInfoPanel(className, meta, iconKey) {
     const sq = `<span style="color:var(--tf-accent);font-size:0.4rem;line-height:1">&#9632;</span>`;
-    const classSpecs = SPECS[className] ?? {};
+    const classSpecs = specsTableFor(currentExpansion)[className] ?? {};
     const specBullets = meta.specs.map(s => {
         const specIcon = classSpecs[s]?.icon ?? null;
         const iconHTML = specIcon ? metalIcon(specIcon, 'small', s) : '';
@@ -1732,10 +1763,17 @@ function render() {
     const landingEl = document.getElementById('landing-intro');
     if (landingEl) landingEl.style.display = 'none';
 
-    const meta = CLASS_META[className];
-    const description = CLASS_DESCRIPTIONS[className];
+    // Per-expansion meta (e.g. Peoples' Hunter uses Pursuit instead of Marksmanship)
+    // overlays the base class meta; omitted fields fall back to the base.
+    const baseMeta = CLASS_META[className];
+    const metaOverride = CLASS_META_PER_EXPANSION[currentExpansion]?.[className];
+    const meta = metaOverride ? { ...baseMeta, ...metaOverride } : baseMeta;
+    // Peoples of Azeroth has its own class lore; other expansions use the base text.
+    const description = (currentExpansion === 'peoples')
+        ? (CUSTOM_CLASS_DESCRIPTIONS[className] ?? CLASS_DESCRIPTIONS[className])
+        : CLASS_DESCRIPTIONS[className];
 
-    const iconKey = classIconKey(className);
+    const iconKey = classIconKey(className, currentExpansion);
     const color = classColor(className);
     const classSlug = className.toLowerCase().replace(/\s+/g, '_');
 
@@ -1789,7 +1827,7 @@ function render() {
             </section>
         </div>
         
-        ${/* buildSidebar(className, meta, iconKey) */ ''}
+        ${buildDbInfoPanel(className, meta, iconKey)}
     </div>`;
 
     wireRelatedTabs(root);

@@ -204,6 +204,8 @@ export const CLASS_SKILLS_PER_CLASS = {
     },
 };
 
+// Extra weapon skills a class GAINS in a given expansion, on top of the vanilla
+// baseline in CLASS_SKILLS_PER_CLASS.
 export const ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION = {
     wotlk: {
         Druid: [
@@ -229,11 +231,30 @@ export const ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION = {
             { type: CLASS_SKILLS.WEAPON_SKILLS.one_handed_axes },
         ],
     },
+};
+
+// Weapon skills a class LOSES in a given expansion, relative to the vanilla
+// baseline in CLASS_SKILLS_PER_CLASS.
+export const REMOVED_WEAPON_SKILLS_PER_EXPANSION = {};
+
+// Extra armor skills a class GAINS in a given expansion, on top of the vanilla
+// baseline in CLASS_SKILLS_PER_CLASS.
+export const ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION = {
     peoples: {
         Warlock: [
             { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: ["orc"], requiresTalent: true },
-            { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["orc"], requiresTalent: true },
+            // { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["orc"], requiresTalent: true },
             { type: CLASS_SKILLS.ARMOR_SKILLS.shield, requiresRace: ["orc"], requiresTalent: true },
+        ],
+    },
+};
+
+// Armor skills a class LOSES in a given expansion, relative to the vanilla
+// baseline in CLASS_SKILLS_PER_CLASS.
+export const REMOVED_ARMOR_SKILLS_PER_EXPANSION = {
+    peoples: {
+        Hunter: [
+            { type: CLASS_SKILLS.ARMOR_SKILLS.mail },
         ],
     },
 };
