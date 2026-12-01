@@ -106,8 +106,6 @@ const W = {
     veryDim:          '#2a2218',
     locked:           '#191410',
     metalTop:         '#9a9897',
-    metalFrame:       'border:1.5px solid #9a9897;border-bottom-color:#4e4e4c;border-left-color:#4e4e4c;border-right-color:#7b7670;box-shadow:0 0 0 1px #000,-2px 2px 4px rgba(0,0,0,0.9),inset 0 0 0 1px rgba(0,0,0,0.85)',
-    metalFramePanel:  'border:1.5px solid #9a9897;border-bottom-color:#4e4e4c;border-left-color:#4e4e4c;border-right-color:#7b7670;box-shadow:0 0 0 1px #000,-2px 2px 4px rgba(0,0,0,0.9),inset 0 0 0 1px rgba(0,0,0,0.85),inset 0 0 24px rgba(0,0,0,0.55)',
 };
 
 // ——— Helpers ———
@@ -214,8 +212,8 @@ function renderRacePanel() {
             const displayName = RACE_DISPLAY_NAMES[raceId] ?? base.name;
 
             return `
-                <button data-action="select-race" data-race-id="${raceId}"
-                        style="position:relative; width:60px; height:60px; flex-shrink:0; border-radius:7px; overflow:hidden; cursor:pointer; ${W.metalFrame}; background:#050508; padding:0; display:block; transition:all 0.15s;">
+                <button data-action="select-race" data-race-id="${raceId}" class="metal-frame"
+                        style="position:relative; width:60px; height:60px; flex-shrink:0; border-radius:7px; overflow:hidden; cursor:pointer; background:#050508; padding:0; display:block; transition:all 0.15s;">
                     <img src="${iconUrl}" alt="${displayName}"
                          style="width:100%; height:100%; object-fit:contain; display:block;"
                          onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
@@ -302,8 +300,8 @@ function renderClassGrid() {
         }
 
         return `
-            <div data-action="${status !== 'locked' ? 'select-class' : ''}" data-class="${cls}"
-                 style="position:relative; aspect-ratio:1/1; border-radius:7px; overflow:hidden; cursor:${cursor}; ${events} ${W.metalFrame}; filter:${imgStyle}; transition:all 0.15s;">
+            <div data-action="${status !== 'locked' ? 'select-class' : ''}" data-class="${cls}" class="metal-frame"
+                 style="position:relative; aspect-ratio:1/1; border-radius:7px; overflow:hidden; cursor:${cursor}; ${events} filter:${imgStyle}; transition:all 0.15s;">
                 <img src="${getClassIconUrl(cls)}" alt="${cls}"
                      style="width:100%; height:100%; object-fit:cover; display:block;"
                      onerror="this.style.display='none'">
@@ -358,10 +356,9 @@ function renderDescriptions() {
     const wowBox = (iconUrl, iconBg, title, body, bodyFallback) => `
         <div style="position:relative; flex:1; min-height:0; display:flex; flex-direction:column; padding-top:${medallionOffset + 4}px;">
             <!-- Medallion -->
-            <div style="position:absolute; top:0; left:4px; z-index:2;
+            <div class="metal-frame" style="position:absolute; top:0; left:4px; z-index:2;
                         width:${medallionSize}px; height:${medallionSize}px; border-radius:7px;
                         background:${iconBg};
-                        ${W.metalFrame};
                         overflow:hidden; flex-shrink:0;">
                 ${iconUrl
                     ? `<img src="${iconUrl}" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none'">`
@@ -369,9 +366,8 @@ function renderDescriptions() {
                 }
             </div>
             <!-- Panel (scroll container) -->
-            <div class="wow-scroll" style="flex:1; min-height:0; overflow-y:auto; scroll-behavior:auto;
+            <div class="wow-scroll metal-frame metal-frame-panel" style="flex:1; min-height:0; overflow-y:auto; scroll-behavior:auto;
                         background:${panelBg};
-                        ${W.metalFramePanel};
                         border-radius:7px;
                         padding:6px 28px 8px 8px;">
                 <!-- Title -->

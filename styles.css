@@ -203,6 +203,23 @@ body.tf-page {
     border: 1px solid var(--tf-border);
 }
 
+/* Shared WoW-style metal icon frame (class database, character creation, and
+   playable-races pages). Visual only — border/shadow/background; each call site
+   keeps its own size, radius, overflow, etc. */
+.metal-frame {
+    background: #050508;
+    border: 1.5px solid #9a9897;
+    border-bottom-color: #4e4e4c;
+    border-left-color: #4e4e4c;
+    border-right-color: #7b7670;
+    box-shadow: 0 0 0 1px #000, -2px 2px 4px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.85);
+}
+
+/* Use together with .metal-frame on larger framed panels (adds an inner vignette). */
+.metal-frame-panel {
+    box-shadow: 0 0 0 1px #000, -2px 2px 4px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.85), inset 0 0 24px rgba(0,0,0,0.55);
+}
+
 .tf-title,
 .tf-accent {
     color: var(--tf-accent);

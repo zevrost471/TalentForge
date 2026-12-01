@@ -1,6 +1,16 @@
 import { customRacesByFaction, customClassesByRace, raceBaseData, RACE_DESCRIPTIONS } from '../../db/custom/races.js';
 import { newFactions, FACTION_DESCRIPTIONS } from '../../db/custom/factions.js';
 
+const QUESTION_ICON = 'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg';
+
+// Wrap an image URL in a WoW-style metal-framed square. The frame visuals come from
+// the shared `.metal-frame` class (styles.css); this just builds the markup.
+function metalFrameIcon(src, { size = '48px', radius = '7px', alt = '', fallback = '', fit = 'cover' } = {}) {
+    const onerror = fallback ? ` onerror="this.onerror=null;this.src='${fallback}'"` : '';
+    return `<div class="metal-frame" style="width:${size};height:${size};border-radius:${radius};overflow:hidden;flex-shrink:0;">`
+        + `<img src="${src}" style="width:100%;height:100%;object-fit:${fit};display:block;pointer-events:none" alt="${alt}"${onerror}></div>`;
+}
+
 const FACTIONS_TO_SHOW = [
     newFactions.ALLIANCE,
     newFactions.HORDE,
@@ -104,10 +114,10 @@ const RACE_CLASS_DESCRIPTIONS = {
     'blood_elf:Warrior': "Blood elf warriors carry the formal military tradition of Quel'Thalas - a culture that maintained a standing army for millennia and fought the Troll Wars to a decisive conclusion in an age most other races have long forgotten. They fight with controlled technique and measured aggression, their discipline refined by centuries of martial tradition and hardened by the devastation of everything they were trained to protect. Blood elf warriors do not fight with wild rage or cold stubbornness, but with the deliberate precision of soldiers who know exactly what was lost and what must be avenged.",
     'blood_elf:Paladin': "Blood elf paladins do not carry the faith that defines the Silver Hand. The Light was taken from them when the Scourge destroyed the Sunwell, and they did not wait for it to return. Instead, they siphon their holy power directly from M'uru, a naaru held captive beneath Silvermoon, forcing a divine being to fuel their crusade whether it consents or not. They channel genuine Light magic - real, potent, and formidable - but they do so as jailers of a god. Whether this makes them paladins in any true sense is a distinction they have set aside for later.",
 
-    'naga:Warrior': "Male naga fill the soldier's role in Azshara's forces in overwhelming numbers - broad, powerful, and inclined toward the martial purpose of enforcing the Sea Witch's will across the ocean floors and coastal territories. Naga warriors have served as the martial arm of naga civilization since its transformation from the highborne of ancient Kalimdor into the serpentine creatures the ocean made them. Their fighting style is adapted for their unique physiology - coiling torso, exceptional upper body strength, and a reach that most land-based opponents are not prepared for.",
-    'naga:Priest': "The female naga have preserved a distorted reflection of the highborne arcane tradition into their oceanic existence, and the priestly arts survive among them in similarly transformed state. Naga priestesses serve as healers, seers, and spiritual intermediaries within Azshara's inner court - their connection to power flowing through the same absolute devotion that defines all naga social hierarchy. Their healing is real and their power considerable; it simply serves an agenda that is not their own.",
+    'naga:Warrior': "Naga males are brutish by nature. Content to serve the mistresses who command them, and reliable in every engagement. Most spend their lives as brutes: the foot soldiers enforcing Lady Vashj's will across the coastal territories. The few who distinguish themselves through discipline and endurance may rise to myrmidon, and rarer still to royal guard. These elite fighters stand closest to naga nobility, and the rank every warrior in the ranks quietly measures himself against.",
+    'naga:Priest': "The naga have preserved a distorted reflection of the highborne arcane tradition into their mutated existence, and the priestly arts survive among them in similarly transformed state. Naga priestesses serve as healers, seers, and spiritual intermediaries within Azshara's inner court - their connection to power flowing through the same absolute devotion that defines all naga social hierarchy. Their healing serves an agenda that is not their own.",
     'naga:Mage': "The naga were the highborne of ancient Kalimdor - the arcane elite of Queen Azshara's court - and the magical tradition they carried into the ocean has had ten thousand years to evolve in isolation. Female naga mages command an arcane framework entirely their own, shaped by aquatic existence and absolute loyalty to Azshara's ambitions. Their magical knowledge predates Dalaran, predates the Kirin Tor, and predates nearly every arcane institution on the surface of Azeroth. They do not consider themselves students of the arcane. They consider themselves its originators.",
-    'naga:Marksman': "The naga have adapted the ranged traditions of the ancient highborne archers to their aquatic environment and serpentine bodies. Female naga marksmen wield weapons purpose-built for their physiology - powerful recurve bows and specialized javelins - with an accuracy refined by the stillness of deep water and ten thousand years of military service to the Sea Witch. On the surface, they are among the more unsettling combatants an enemy can face: disciplined, patient, and capable of covering angles that legs-based opponents simply cannot address.",
+    'naga:Marksman': "The naga have adapted the ranged traditions of the ancient highborne archers to their aquatic environment and serpentine bodies. Their archers wield powerful recurve bows with an accuracy refined by the stillness of deep water and ten thousand years of military service. On the surface, they are among the more unsettling combatants an enemy can face.",
 
     'draenei:Hunter': "Many generations ago, the draenei learned to hunt out of need rather than tradition - stalking the dangerous wildlife of a world gone hostile, where a failed hunt meant becoming prey. Draenei hunters are patient and resourceful, attuned to the same unseen currents that run through all of their people's spiritual life, reading the movements of beasts as readily as the omens around them. Theirs is not the ceremonial hunt of a people at peace with their land, but the hard, practical craft of survivors who have had to wrest every advantage from a world that offered them none.",
     'draenei:Mage': "The draenei field their own ranks of war-casters, practitioners of the Arcane Arts who harness the raw energies of the Twisting Nether and turn them to the blunt necessities of survival. Their sorcery is not the refined spellcraft found among other races. It is power wrested from the churning chaos between worlds, learned amid the fighting rather than in any academy. A draenei mage bends the forces of nature to disrupt the enemy and bolster those who fight beside them. Theirs is a practical, direct craft, worn hard by a people who have known nothing but loss and the struggle to survive.",
@@ -247,9 +257,9 @@ function renderClassRow(classList, dimmed = false, raceId = null) {
     return classList.map(cls => `
         <button class="class-icon-btn relative group" data-race="${raceId}" data-class="${cls}" data-unlock="${dimmed}"
                 style="background:none;border:none;padding:0;cursor:pointer;">
-            <img src="${getClassIconUrl(cls)}" alt="${cls}"
-                 class="w-8 h-8 rounded border border-gray-600 group-hover:border-yellow-400 transition-opacity transition-colors ${dimmed ? 'opacity-30' : 'opacity-50'} group-hover:opacity-100"
-                 onerror="this.style.display='none'">
+            <div class="transition-opacity ${dimmed ? 'opacity-30' : 'opacity-50'} group-hover:opacity-100">
+                ${metalFrameIcon(getClassIconUrl(cls), { size: '2rem', radius: '4px', alt: cls, fallback: QUESTION_ICON })}
+            </div>
             ${lockBadge}
             <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5
                          bg-gray-900 border border-gray-600 text-gray-200 text-xs px-1.5 py-0.5 rounded
@@ -279,10 +289,7 @@ function renderRacePortrait(raceId, raceName, variant, genderLabel) {
         <button class="race-icon-btn relative group" data-race="${raceId}"
                 title="${raceName}${genderLabel ? ` (${genderLabel})` : ''}"
                 style="background:none;border:none;padding:0;cursor:pointer;">
-            <img class="race-icon w-14 h-14 rounded border border-gray-600 group-hover:border-yellow-400 transition-colors object-contain bg-gray-800"
-                 src="${getRaceIconUrl(variant?.icon)}"
-                 alt="${raceName}"
-                 onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
+            ${metalFrameIcon(getRaceIconUrl(variant?.icon), { size: '3.5rem', radius: '6px', alt: raceName, fallback: QUESTION_ICON })}
         </button>`;
 }
 
@@ -290,8 +297,8 @@ function renderRacePortrait(raceId, raceName, variant, genderLabel) {
 const SECTION_CLS = 'p-3';
 const SECTION_DIVIDER_STYLE = 'border-top:1px solid var(--tf-border);';
 
-// One portrait within the gender toggle. The selected gender is highlighted (accent
-// border, full color); the other stays visible but greyed out.
+// One portrait within the gender toggle. The selected gender is shown in full
+// colour; the other stays visible but greyed out.
 function renderGenderPortrait(raceId, raceName, gender, variant, selected) {
     const label = gender === 'male' ? 'Male' : 'Female';
     return `
@@ -299,11 +306,9 @@ function renderGenderPortrait(raceId, raceName, gender, variant, selected) {
                 data-gender="${gender}" data-selected="${selected}"
                 title="${raceName} (${label})"
                 style="background:none;border:none;padding:0;cursor:pointer;">
-            <img class="race-icon w-14 h-14 rounded border transition-all object-contain ${selected ? 'opacity-100' : 'opacity-40 grayscale'}"
-                 style="border-color:${selected ? 'var(--tf-accent)' : 'var(--tf-border)'};background:var(--tf-bg-panel-dark);"
-                 src="${getRaceIconUrl(variant?.icon)}"
-                 alt="${raceName} (${label})"
-                 onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
+            <div class="gender-portrait-frame transition-all ${selected ? 'opacity-100' : 'opacity-40 grayscale'}">
+                ${metalFrameIcon(getRaceIconUrl(variant?.icon), { size: '3.5rem', radius: '6px', alt: `${raceName} (${label})`, fallback: QUESTION_ICON })}
+            </div>
         </button>`;
 }
 
@@ -326,11 +331,12 @@ function selectGender(card, gender) {
     card.querySelectorAll('.gender-portrait').forEach(btn => {
         const isSel = btn.dataset.gender === gender;
         btn.dataset.selected = String(isSel);
-        const img = btn.querySelector('img');
-        img.classList.toggle('opacity-100', isSel);
-        img.classList.toggle('opacity-40', !isSel);
-        img.classList.toggle('grayscale', !isSel);
-        img.style.borderColor = isSel ? 'var(--tf-accent)' : 'var(--tf-border)';
+        const frame = btn.querySelector('.gender-portrait-frame');
+        if (frame) {
+            frame.classList.toggle('opacity-100', isSel);
+            frame.classList.toggle('opacity-40', !isSel);
+            frame.classList.toggle('grayscale', !isSel);
+        }
     });
     card.querySelectorAll('.gender-classes').forEach(div => {
         div.classList.toggle('hidden', div.dataset.gender !== gender);

@@ -31,7 +31,6 @@ const NUMERIC_FILTER_COLS = new Set(['level']);
 const FILTER_OPERATORS = ['>', '>=', '=', '<=', '<'];
 const COL_FIELD_MAP = { level: 'requiresLevel' };
 let _filterIdCounter = 0;
-const METAL_FRAME = `border:1.5px solid #9a9897;border-bottom-color:#4e4e4c;border-left-color:#4e4e4c;border-right-color:#7b7670;box-shadow:0 0 0 1px #000,-2px 2px 4px rgba(0,0,0,0.9),inset 0 0 0 1px rgba(0,0,0,0.85);background:#050508`;
 const _tabFlat = {}; // { spells: [...], races: [], ... } — populated as tabs are built
 
 // Resolves a talent's description for a specific rank.
@@ -123,7 +122,7 @@ function iconURL(icon, size = 'medium') {
 function metalIcon(icon, size, alt = '') {
     const dim    = size === 'large' ? '56px' : size === 'medium' ? '44px' : '20px';
     const radius = size === 'large' ? '7px'  : '3px';
-    return `<div style="width:${dim};height:${dim};position:relative;flex-shrink:0;border-radius:${radius};overflow:hidden;user-select:none;${METAL_FRAME}"><img src="${iconURL(icon, size)}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" alt="${alt}" onerror="this.src='${iconURL('inv_misc_questionmark', size)}'"></div>`;
+    return `<div class="metal-frame" style="width:${dim};height:${dim};position:relative;flex-shrink:0;border-radius:${radius};overflow:hidden;user-select:none"><img src="${iconURL(icon, size)}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" alt="${alt}" onerror="this.src='${iconURL('inv_misc_questionmark', size)}'"></div>`;
 }
 
 // Icon overrides for custom (Peoples of Azeroth) classes. Mirrors _getClassIconUrl
