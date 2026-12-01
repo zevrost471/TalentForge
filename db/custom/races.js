@@ -556,7 +556,7 @@ export const customClassesByRace = Object.freeze({
     },
   },
   draenei: {
-    availableAtStart: [ROGUE, SHAMAN, /*WARLOCK,*/ WARRIOR, PRIEST, HUNTER],
+    availableAtStart: [ROGUE, MAGE, /*SHAMAN, WARLOCK,*/ WARRIOR, PRIEST, HUNTER],
     availableThroughUnlock: [],
     /*
     genderVariants: {

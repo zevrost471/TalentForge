@@ -109,7 +109,9 @@ const RACE_CLASS_DESCRIPTIONS = {
     'naga:Mage': "The naga were the highborne of ancient Kalimdor - the arcane elite of Queen Azshara's court - and the magical tradition they carried into the ocean has had ten thousand years to evolve in isolation. Female naga mages command an arcane framework entirely their own, shaped by aquatic existence and absolute loyalty to Azshara's ambitions. Their magical knowledge predates Dalaran, predates the Kirin Tor, and predates nearly every arcane institution on the surface of Azeroth. They do not consider themselves students of the arcane. They consider themselves its originators.",
     'naga:Marksman': "The naga have adapted the ranged traditions of the ancient highborne archers to their aquatic environment and serpentine bodies. Female naga marksmen wield weapons purpose-built for their physiology - powerful recurve bows and specialized javelins - with an accuracy refined by the stillness of deep water and ten thousand years of military service to the Sea Witch. On the surface, they are among the more unsettling combatants an enemy can face: disciplined, patient, and capable of covering angles that legs-based opponents simply cannot address.",
 
-    'draenei:Priest': "The draenei carry with them an old tradition of seers and spirit disciples - practitioners who draw their power from communing with natural spirits rather than from any external faith. These spirit-healers are practical figures in draenei communities, tending wounds and reading omens with the same rough efficiency that characterizes everything the draenei do now. Their healing arts are rooted in the unseen world around them: the spirits of place, the echoes of the land, the voices that have sustained the draenei through generations of exile and loss.",
+    'draenei:Hunter': "Many generations ago, the draenei learned to hunt out of need rather than tradition - stalking the dangerous wildlife of a world gone hostile, where a failed hunt meant becoming prey. Draenei hunters are patient and resourceful, attuned to the same unseen currents that run through all of their people's spiritual life, reading the movements of beasts as readily as the omens around them. Theirs is not the ceremonial hunt of a people at peace with their land, but the hard, practical craft of survivors who have had to wrest every advantage from a world that offered them none.",
+    'draenei:Mage': "The draenei field their own ranks of war-casters, practitioners of the Arcane Arts who harness the raw energies of the Twisting Nether and turn them to the blunt necessities of survival. Their sorcery is not the refined spellcraft found among other races. It is power wrested from the churning chaos between worlds, learned amid the fighting rather than in any academy. A draenei mage bends the forces of nature to disrupt the enemy and bolster those who fight beside them. Theirs is a practical, direct craft, worn hard by a people who have known nothing but loss and the struggle to survive.",
+    'draenei:Priest': "The draenei carry with them an old tradition of practitioners who draw their power from communing with natural spirits rather than from any external faith. These spirit-healers are practical figures in draenei communities, tending wounds and reading omens with the same rough efficiency that characterizes everything the draenei do now. Their healing arts are rooted in the unseen world around them: the spirits of place, the echoes of the land, the voices that have sustained the draenei through generations of exile and loss.",
     'draenei:Rogue': "Draenei assassins are not the shadowy guild operators found in human cities, nor the spy-network operatives of the elves. They are something older and stranger - killers trained in mystical practices that blur the line between stealth and spirit-walking, their arts rooted in the same connection to the unseen world that defines draenei spiritual life. Among a people shaped entirely by survival, the assassin's role is straightforward: eliminate the threats that cannot be handled openly, using methods that leave few witnesses and even fewer explanations.",
     'draenei:Shaman': "The draenei practice a crude but effective form of shamanism, developed across generations of survival on Draenor rather than inherited from an ancient tradition. Draenei shamans are not ceremonial figures - they are problem-solvers, calling on earth and storm with the same direct, unornamented approach that defines their culture's relationship with everything. What they lack in the depth and refinement of orcish or tauren practice, they compensate for with the hard-worn certainty of those who learned the elements not from a teacher, but from necessity.",
     'draenei:Warrior': "The draenei maintain their own martial traditions, developed across generations of hiding, resistance, and survival on Draenor. Their warriors carry roles that reflect specific function rather than generic rank - guardians who protect the remaining settlements, protectors who hold the line against orcish incursion, watchers who patrol the boundaries, and darkslayers who hunt the threats that lurk beyond the firelight. They are not an organized army; they are fighters hardened by a conflict that has offered them neither peace nor quarter.",
@@ -235,13 +237,20 @@ function getClassesForGender(raceId, gender) {
 
 function renderClassRow(classList, dimmed = false, raceId = null) {
     if (!classList.length) return '';
+    // Lock badge for unlockable classes, pinned to the icon's top-right corner.
+    const lockBadge = dimmed ? `
+        <span class="pointer-events-none absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gray-900 border border-gray-600 flex items-center justify-center z-10">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#facc15" class="w-2.5 h-2.5">
+                <path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/>
+            </svg>
+        </span>` : '';
     return classList.map(cls => `
-        <button class="class-icon-btn relative group ${dimmed ? 'opacity-30' : 'opacity-50'} hover:opacity-100 transition-opacity"
-                data-race="${raceId}" data-class="${cls}" data-unlock="${dimmed}"
+        <button class="class-icon-btn relative group" data-race="${raceId}" data-class="${cls}" data-unlock="${dimmed}"
                 style="background:none;border:none;padding:0;cursor:pointer;">
             <img src="${getClassIconUrl(cls)}" alt="${cls}"
-                 class="w-8 h-8 rounded border border-gray-600 group-hover:border-yellow-400 transition-colors"
+                 class="w-8 h-8 rounded border border-gray-600 group-hover:border-yellow-400 transition-opacity transition-colors ${dimmed ? 'opacity-30' : 'opacity-50'} group-hover:opacity-100"
                  onerror="this.style.display='none'">
+            ${lockBadge}
             <span class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5
                          bg-gray-900 border border-gray-600 text-gray-200 text-xs px-1.5 py-0.5 rounded
                          whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity z-10">
@@ -253,28 +262,89 @@ function renderClassRow(classList, dimmed = false, raceId = null) {
 
 function renderClassSection(raceId, gender) {
     const { available, unlock } = getClassesForGender(raceId, gender);
-    const unlockDivider = unlock.length > 0 ? `
-        <div class="w-full flex items-center gap-2 my-1">
-            <div class="flex-1 border-t border-gray-700"></div>
-            <span class="text-xs text-gray-500 italic">unlock</span>
-            <div class="flex-1 border-t border-gray-700"></div>
-        </div>
-        ${renderClassRow(unlock, true, raceId)}
-    ` : '';
+    // Unlockable classes sit in the same list as the starting classes, but keep
+    // their greyed-out (dimmed) styling to mark them as unlock-only.
     return `
         <div class="flex flex-wrap gap-2 items-end">
             ${renderClassRow(available, false, raceId)}
-            ${unlockDivider}
+            ${renderClassRow(unlock, true, raceId)}
         </div>
     `;
+}
+
+// A single clickable race portrait (opens the race popup). Used when class options
+// don't differ by gender — only the male portrait is shown.
+function renderRacePortrait(raceId, raceName, variant, genderLabel) {
+    return `
+        <button class="race-icon-btn relative group" data-race="${raceId}"
+                title="${raceName}${genderLabel ? ` (${genderLabel})` : ''}"
+                style="background:none;border:none;padding:0;cursor:pointer;">
+            <img class="race-icon w-14 h-14 rounded border border-gray-600 group-hover:border-yellow-400 transition-colors object-contain bg-gray-800"
+                 src="${getRaceIconUrl(variant?.icon)}"
+                 alt="${raceName}"
+                 onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
+        </button>`;
+}
+
+// Race-card sections are stacked bands of one panel, divided by a themed rule.
+const SECTION_CLS = 'p-3';
+const SECTION_DIVIDER_STYLE = 'border-top:1px solid var(--tf-border);';
+
+// One portrait within the gender toggle. The selected gender is highlighted (accent
+// border, full color); the other stays visible but greyed out.
+function renderGenderPortrait(raceId, raceName, gender, variant, selected) {
+    const label = gender === 'male' ? 'Male' : 'Female';
+    return `
+        <button class="race-icon-btn gender-portrait relative group" data-race="${raceId}"
+                data-gender="${gender}" data-selected="${selected}"
+                title="${raceName} (${label})"
+                style="background:none;border:none;padding:0;cursor:pointer;">
+            <img class="race-icon w-14 h-14 rounded border transition-all object-contain ${selected ? 'opacity-100' : 'opacity-40 grayscale'}"
+                 style="border-color:${selected ? 'var(--tf-accent)' : 'var(--tf-border)'};background:var(--tf-bg-panel-dark);"
+                 src="${getRaceIconUrl(variant?.icon)}"
+                 alt="${raceName} (${label})"
+                 onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
+        </button>`;
+}
+
+// The male/female portrait toggle, shown only when class options differ by gender.
+// Male is selected by default; the other portrait is greyed but still visible.
+function renderGenderToggle(raceId, raceName, variants) {
+    const maleVariant = variants.find(v => v.gender === 'male') || variants[0];
+    const femaleVariant = variants.find(v => v.gender === 'female');
+    return `
+        <div class="flex gap-1.5">
+            ${renderGenderPortrait(raceId, raceName, 'male', maleVariant, true)}
+            ${renderGenderPortrait(raceId, raceName, 'female', femaleVariant, false)}
+        </div>
+    `;
+}
+
+// Apply a gender selection inside a race card: highlight the chosen portrait, grey
+// the other, and reveal that gender's class list.
+function selectGender(card, gender) {
+    card.querySelectorAll('.gender-portrait').forEach(btn => {
+        const isSel = btn.dataset.gender === gender;
+        btn.dataset.selected = String(isSel);
+        const img = btn.querySelector('img');
+        img.classList.toggle('opacity-100', isSel);
+        img.classList.toggle('opacity-40', !isSel);
+        img.classList.toggle('grayscale', !isSel);
+        img.style.borderColor = isSel ? 'var(--tf-accent)' : 'var(--tf-border)';
+    });
+    card.querySelectorAll('.gender-classes').forEach(div => {
+        div.classList.toggle('hidden', div.dataset.gender !== gender);
+    });
 }
 
 function closeLorePopup() {
     document.getElementById('lore-overlay')?.remove();
 }
 
-function openLorePopup({ iconSrc, title, subtitle, lore }) {
+function openLorePopup({ iconSrc, icons, title, subtitle, lore }) {
     closeLorePopup();
+
+    const iconList = icons ?? (iconSrc ? [iconSrc] : []);
 
     const overlay = document.createElement('div');
     overlay.id = 'lore-overlay';
@@ -286,7 +356,9 @@ function openLorePopup({ iconSrc, title, subtitle, lore }) {
     popup.innerHTML = `
         <button id="lore-close" style="position:absolute;top:0.75rem;right:0.75rem;background:none;border:none;color:#9ca3af;font-size:1.2rem;cursor:pointer;line-height:1;" aria-label="Close">✕</button>
         <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1.1rem;">
-            <img src="${iconSrc}" style="width:3.25rem;height:3.25rem;border-radius:0.375rem;border:1px solid var(--tf-border-soft);flex-shrink:0;" onerror="this.style.display='none'">
+            <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                ${iconList.map(src => `<img src="${src}" style="width:3.25rem;height:3.25rem;border-radius:0.375rem;border:1px solid var(--tf-border-soft);flex-shrink:0;" onerror="this.style.display='none'">`).join('')}
+            </div>
             <div>
                 <div style="font-size:1.1rem;font-weight:700;color:#facc15;line-height:1.2;">${title}</div>
                 ${subtitle ? `<div style="font-size:0.8rem;color:#9ca3af;margin-top:0.2rem;">${subtitle}</div>` : ''}
@@ -311,8 +383,8 @@ function openClassLorePopup(raceId, className, isUnlock) {
     const raceName = RACE_DISPLAY_NAMES[raceId] ?? raceBaseData[raceId]?.name ?? raceId;
     openLorePopup({
         iconSrc: getClassIconUrl(className),
-        title: className,
-        subtitle: `${raceName}${isUnlock === 'true' ? ' <span style="font-style:italic;">(unlock)</span>' : ''}`,
+        title: `${className}${isUnlock === 'true' ? ' <span style="font-style:italic;">(unlockable)</span>' : ''}`,
+        subtitle: raceName,
         lore: RACE_CLASS_DESCRIPTIONS[`${raceId}:${className}`],
     });
 }
@@ -321,8 +393,11 @@ function openRaceLorePopup(raceId) {
     const base = raceBaseData[raceId];
     const variants = base?.genderVariants || [];
     const maleVariant = variants.find(v => v.gender === 'male') || variants[0];
+    const femaleVariant = variants.find(v => v.gender === 'female');
+    const icons = [getRaceIconUrl(maleVariant?.icon)];
+    if (femaleVariant) icons.push(getRaceIconUrl(femaleVariant.icon));
     openLorePopup({
-        iconSrc: getRaceIconUrl(maleVariant?.icon),
+        icons,
         title: RACE_DISPLAY_NAMES[raceId] ?? base?.name ?? raceId,
         lore: RACE_DESCRIPTIONS[raceId],
     });
@@ -336,68 +411,42 @@ function renderRaceCard(raceId, isAllied) {
     const hasDiff = hasGenderDifference(raceId);
     const variants = base.genderVariants || [];
     const maleVariant = variants.find(v => v.gender === 'male') || variants[0];
-    const femaleVariant = variants.find(v => v.gender === 'female');
-
-    const maleIconUrl = getRaceIconUrl(maleVariant?.icon);
-    const femaleIconUrl = femaleVariant ? getRaceIconUrl(femaleVariant.icon) : maleIconUrl;
 
     const alliedBadge = isAllied
         ? `<span class="text-xs bg-gray-700 text-gray-400 px-1.5 py-0.5 rounded ml-2 border border-gray-600">Allied</span>`
         : '';
 
-    const showToggle = !!femaleVariant;
-    const genderToggle = showToggle ? `
-        <div class="flex gap-1 mt-1.5">
-            <button class="gender-btn px-2 py-0.5 text-xs rounded border border-yellow-500 text-yellow-400"
-                    data-race="${raceId}" data-gender="male" data-active="true">♂</button>
-            <button class="gender-btn px-2 py-0.5 text-xs rounded border border-gray-600 text-gray-400"
-                    data-race="${raceId}" data-gender="female" data-active="false">♀</button>
-        </div>
-    ` : '';
-
     let classContent;
     if (hasDiff) {
+        // Classes differ by gender: render both lists; the portrait toggle shows one.
         classContent = `
-            <div class="gender-classes" data-race="${raceId}" data-gender="male">
-                ${renderClassSection(raceId, 'male')}
-            </div>
-            <div class="gender-classes hidden" data-race="${raceId}" data-gender="female">
-                ${renderClassSection(raceId, 'female')}
-            </div>
+            <div class="gender-classes" data-gender="male">${renderClassSection(raceId, 'male')}</div>
+            <div class="gender-classes hidden" data-gender="female">${renderClassSection(raceId, 'female')}</div>
         `;
     } else if (data) {
+        // Classes are identical for both genders: one shared list.
         classContent = renderClassSection(raceId, 'male');
     } else {
         classContent = `<p class="text-xs text-gray-500 italic">No class data</p>`;
     }
 
     return `
-        <div class="tf-panel-flat rounded-lg p-4 flex flex-col gap-3">
-            <div class="flex items-center gap-3">
-                <button class="race-icon-btn relative group" data-race="${raceId}"
-                        style="background:none;border:none;padding:0;cursor:pointer;">
-                    <img class="race-icon w-12 h-12 rounded border border-gray-600 group-hover:border-yellow-400 transition-colors object-contain bg-gray-800"
-                         src="${maleIconUrl}"
-                         data-male-icon="${maleIconUrl}"
-                         data-female-icon="${femaleIconUrl}"
-                         data-race="${raceId}"
-                         alt="${base.name}"
-                         onerror="this.onerror=null;this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'">
-                </button>
-                <div>
+        <div class="tf-panel-flat flex flex-col">
+            <div class="${SECTION_CLS}" style="border-top:2px solid var(--tf-border-soft);border-bottom:2px solid var(--tf-border-soft);background:var(--tf-bg-control);">
+                <div class="flex items-center gap-3">
+                    ${hasDiff ? renderGenderToggle(raceId, base.name, variants) : `<div class="flex">${renderRacePortrait(raceId, base.name, maleVariant, '')}</div>`}
                     <div class="flex items-center flex-wrap gap-1">
                         <span class="font-semibold text-gray-100">${RACE_DISPLAY_NAMES[raceId] ?? base.name}</span>
                         ${alliedBadge}
                     </div>
-                    ${genderToggle}
                 </div>
             </div>
 
-            <div class="classes-section">
+            <div class="${SECTION_CLS} classes-section">
                 ${classContent}
             </div>
 
-            <div class="pt-2 border-t border-gray-700">
+            <div class="${SECTION_CLS}" style="${SECTION_DIVIDER_STYLE}">
                 <p class="text-xs text-gray-600 italic">Racial abilities - coming soon</p>
             </div>
         </div>
@@ -451,33 +500,15 @@ function init() {
 
         const raceBtn = e.target.closest('.race-icon-btn');
         if (raceBtn) {
-            openRaceLorePopup(raceBtn.dataset.race);
+            const gender = raceBtn.dataset.gender;
+            // Gender-toggle: clicking the greyed portrait selects that gender; clicking
+            // the selected one (or a single no-toggle portrait) opens the race popup.
+            if (gender && raceBtn.dataset.selected !== 'true') {
+                selectGender(raceBtn.closest('.tf-panel-flat'), gender);
+            } else {
+                openRaceLorePopup(raceBtn.dataset.race);
+            }
             return;
-        }
-
-        const btn = e.target.closest('.gender-btn');
-        if (!btn) return;
-
-        const raceId = btn.dataset.race;
-        const gender = btn.dataset.gender;
-        const card = btn.closest('.tf-panel-flat');
-
-        card.querySelectorAll('.gender-btn').forEach(b => {
-            const isActive = b.dataset.gender === gender;
-            b.classList.toggle('border-yellow-500', isActive);
-            b.classList.toggle('text-yellow-400', isActive);
-            b.classList.toggle('border-gray-600', !isActive);
-            b.classList.toggle('text-gray-400', !isActive);
-        });
-
-        card.querySelectorAll('.gender-classes').forEach(div => {
-            div.classList.toggle('hidden', div.dataset.gender !== gender);
-        });
-
-        const raceImg = card.querySelector(`.race-icon[data-race="${raceId}"]`);
-        if (raceImg) {
-            raceImg.onerror = function() { this.onerror=null; this.src='https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg'; };
-            raceImg.src = gender === 'male' ? raceImg.dataset.maleIcon : raceImg.dataset.femaleIcon;
         }
     });
 }
