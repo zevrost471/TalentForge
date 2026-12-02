@@ -215,9 +215,29 @@ body.tf-page {
     box-shadow: 0 0 0 1px #000, -2px 2px 4px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.85);
 }
 
+/* Smooth gradient border for circular metal frames. The per-side colours of
+   .metal-frame produce hard corners on rounded-full elements; this replaces the
+   border with a conic-gradient that transitions the same shades continuously. */
+.metal-frame-round {
+    border-color: transparent;
+    background:
+        linear-gradient(#050508, #050508) padding-box,
+        conic-gradient(from 0deg, #9a9897, #7b7670 90deg, #4e4e4c 180deg, #4e4e4c 270deg, #9a9897 360deg) border-box;
+}
+
 /* Use together with .metal-frame on larger framed panels (adds an inner vignette). */
 .metal-frame-panel {
     box-shadow: 0 0 0 1px #000, -2px 2px 4px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(0,0,0,0.85), inset 0 0 24px rgba(0,0,0,0.55);
+}
+
+/* Icon that should read as clickable: pointer + a subtle lift/brighten on hover. */
+.db-clickable-icon {
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.12s ease;
+}
+.db-clickable-icon:hover {
+    transform: scale(1.1);
+    filter: brightness(1.2);
 }
 
 .tf-title,
