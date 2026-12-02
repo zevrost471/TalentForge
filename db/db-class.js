@@ -17,6 +17,11 @@ import { buildAbilityTooltip } from './ability-tooltip.js';
 import { CLASS_SKILLS_PER_CLASS, ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION, ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION, REMOVED_ARMOR_SKILLS_PER_EXPANSION, REMOVED_WEAPON_SKILLS_PER_EXPANSION } from './class-skills.js';
 import { GENERAL_COMBAT_ABILITIES_PER_CLASS, ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION, REMOVED_GENERAL_ABILITIES_PER_EXPANSION, COMBAT_ABILITY_DEFS } from './general-abilities.js';
 import { ARMOR_SKILLS } from './armor-proficiencies.js';
+import { raceBaseData, availableClassesByRace, wotlkExtraClassesByRace,
+         classicPlayableRaces, tbcPlayableRaces,
+         classicRacesByFaction, tbcRacesByFaction } from './races.js';
+import { raceBaseData as pplRaceBaseData, customRacesByFaction,
+         customClassesByRace } from './custom/races.js';
 import { patchOptions } from './patches.js';
 import { ALL_DB_CLASSES, isClassAvailableInExpansion, EXPANSION_URL_SLUG, URL_SLUG_TO_EXPANSION } from './db-config.js';
 import { updateNavClassesSubmenu } from './db-nav.js';
@@ -643,9 +648,160 @@ function buildSpellsContent(className, meta) {
 
 const RELATED_TABS = ['Spells', 'Races', 'Skills', 'Trainers', 'Items', 'Quests', 'Screenshots'];
 
+// ——— Races related-list tab ———
+
+// Resolve a race-icon reference (zamimg name or local asset path) to a URL.
+function raceIconUrl(icon) {
+    if (!icon) return FALLBACK_ICON;
+    if (icon.startsWith('http')) return icon;
+    if (icon.startsWith('assets/')) return `../${icon}.jpg`;
+    return iconURL(icon, 'large');
+}
+
+// A metal-framed icon built from a resolved URL, at an explicit pixel size.
+function framedIcon(src, px, { radius = 4, alt = '' } = {}) {
+    return `<div class="metal-frame db-clickable-icon" style="width:${px}px;height:${px}px;border-radius:${radius}px;overflow:hidden;flex-shrink:0;">`
+        + `<img src="${src}" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none" alt="${alt}" onerror="this.src='${FALLBACK_ICON}'"></div>`;
+}
+
+// Faction-side icon (not framed). Neutral uses the gold-coin icon.
+const FACTION_SIDE_ICON = {
+    'Alliance': 'alliance.png', 'Horde': 'horde.png', 'Forsaken': 'forsaken.png',
+    'Night Elves': 'nightelf.png', "Illidan's Forces": 'illidari.png',
+};
+function sideIconHTML(side) {
+    const neutral = side === 'Neutral';
+    const src = neutral
+        ? '../assets/icons/ui/wow/money-gold.png'
+        : (FACTION_SIDE_ICON[side] ? `../assets/icons/factions/${FACTION_SIDE_ICON[side]}` : '');
+    if (!src) return '';
+    // The coin fills its image edge-to-edge while faction emblems have transparent
+    // padding, so shrink the coin's box to match their visual size.
+    const px = neutral ? 14 : 18;
+    return `<img src="${src}" alt="${side}" title="${side}" class="db-clickable-icon" style="width:${px}px;height:${px}px;object-fit:contain;flex-shrink:0;" onerror="this.style.display='none'">`;
+}
+
+// A framed class icon for the Classes column; unlockable classes are greyed with a lock badge.
+function raceClassIconHTML({ name, locked }) {
+    const frame = framedIcon(iconURL(classIconKey(name, currentExpansion), 'medium'), 30, { radius: 4, alt: name });
+    if (!locked) return `<span title="${name}" style="display:inline-flex;">${frame}</span>`;
+    return `<span title="${name} (unlockable)" style="position:relative;display:inline-flex;">`
+        + `<span style="opacity:0.4;">${frame}</span>`
+        + `<span style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:9999px;background:#111827;border:1px solid #4b5563;display:flex;align-items:center;justify-content:center;">`
+        + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#facc15" style="width:9px;height:9px;"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/></svg>`
+        + `</span></span>`;
+}
+
+// Races eligible to play the given class in the current expansion.
+// → [{ id, name, side, portraits:[{gender,url}], classes:[{name,locked}] }]
+function getRacesForClass(className) {
+    const exp = currentExpansion;
+
+    if (exp === 'peoples') {
+        const raceToFaction = {};
+        for (const [faction, grp] of Object.entries(customRacesByFaction)) {
+            for (const id of [...(grp.base || []), ...(grp.allied || [])]) raceToFaction[id] = faction;
+        }
+        const rows = [];
+        for (const id of Object.keys(raceToFaction)) {
+            const data = customClassesByRace[id];
+            const base = pplRaceBaseData[id];
+            if (!data || !base) continue;
+
+            // Class sets for one gender: shared classes plus that gender's additions.
+            const classesForGender = (g) => {
+                const add = data.genderVariants?.[g] || {};
+                const start = new Set([...(data.availableAtStart || []), ...(add.additionalAvailableAtStart || [])]);
+                const unlock = new Set([...(data.availableThroughUnlock || []), ...(add.additionalAvailableThroughUnlock || [])]);
+                for (const c of start) unlock.delete(c);
+                return { start, unlock };
+            };
+
+            // Keep only the gender(s) that can actually play the selected class.
+            const eligible = (base.genderVariants || []).filter(v => {
+                const { start, unlock } = classesForGender(v.gender);
+                return start.has(className) || unlock.has(className);
+            });
+            if (!eligible.length) continue;
+
+            // Portraits and classes reflect only the eligible genders.
+            const startSet = new Set(), unlockSet = new Set();
+            for (const v of eligible) {
+                const cg = classesForGender(v.gender);
+                cg.start.forEach(c => startSet.add(c));
+                cg.unlock.forEach(c => unlockSet.add(c));
+            }
+            const start = [...startSet].sort();
+            const unlock = [...unlockSet].filter(c => !startSet.has(c)).sort();
+            const classes = [
+                ...start.map(name => ({ name, locked: false })),
+                ...unlock.map(name => ({ name, locked: true })),
+            ];
+            const portraits = eligible.map(v => ({ gender: v.gender, url: raceIconUrl(v.icon) }));
+            rows.push({ id, name: base.name, side: raceToFaction[id], portraits, classes });
+        }
+        return rows;
+    }
+
+    if (exp === 'forever') return [];
+
+    let ids, racesByFaction, extra = {};
+    if (exp === 'tbc') {
+        ids = tbcPlayableRaces; racesByFaction = tbcRacesByFaction;
+    } else if (exp === 'wotlk') {
+        ids = tbcPlayableRaces; racesByFaction = tbcRacesByFaction; extra = wotlkExtraClassesByRace;
+    } else { // vanilla (classic)
+        ids = classicPlayableRaces; racesByFaction = classicRacesByFaction;
+    }
+
+    const raceToSide = {};
+    for (const [side, list] of Object.entries(racesByFaction)) for (const id of list) raceToSide[id] = side;
+
+    const rows = [];
+    for (const id of ids) {
+        const base = raceBaseData[id];
+        if (!base) continue;
+        const classList = [...new Set([...(availableClassesByRace[id] || []), ...(extra[id] || [])])];
+        if (!classList.includes(className)) continue;
+        const classes = classList.sort().map(name => ({ name, locked: false }));
+        const portraits = ['male', 'female']
+            .filter(g => base.icons?.[g])
+            .map(g => ({ gender: g, url: raceIconUrl(base.icons[g]) }));
+        rows.push({ id, name: base.name, side: raceToSide[id] ?? '', portraits, classes });
+    }
+    return rows;
+}
+
+// Render the Races tab: a 3-column table (Name | Side | Classes).
+function buildRacesContent(rows) {
+    if (!rows.length) {
+        return `<div class="py-8 text-center text-sm" style="color:var(--tf-text-soft)">No races available.</div>`;
+    }
+    const bodyRows = rows.map(r => {
+        const portraits = r.portraits
+            .map(p => framedIcon(p.url, 30, { radius: 4, alt: `${r.name} (${p.gender})` }))
+            .join('');
+        const classes = r.classes.map(raceClassIconHTML).join('');
+        return `<tr>
+            <td><div style="display:flex;align-items:center;gap:10px;"><div style="display:flex;gap:6px;">${portraits}</div><div style="display:flex;flex-direction:column;line-height:1.3"><span class="db-item-name">${r.name}</span></div></div></td>
+            <td style="text-align:center;">${sideIconHTML(r.side)}</td>
+            <td><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;">${classes}</div></td>
+        </tr>`;
+    }).join('');
+    return `<div style="overflow-x:auto"><table class="db-table">
+        <thead><tr>
+            <th>Name</th>
+            <th style="text-align:center;">Side</th>
+            <th style="text-align:center;">Classes</th>
+        </tr></thead>
+        <tbody>${bodyRows}</tbody>
+    </table></div>`;
+}
+
 function buildRelated(className, meta) {
     const screenshots = getClassScreenshots(className, currentExpansion);
     _tabFlat.screenshots = screenshots;
+    const raceRows = getRacesForClass(className);
 
     // Build panels first so _tabFlat gets populated by buildSpellsContent
     const panels = RELATED_TABS.map((tab, i) => {
@@ -669,6 +825,8 @@ function buildRelated(className, meta) {
                 </div>
                 ${grid}
                 <div id="db-pagination-screenshots-bot" class="db-pagination mt-2">${buildPaginationBar('screenshots', 1)}</div>`;
+        } else if (tab === 'Races') {
+            content = buildRacesContent(raceRows);
         } else {
             content = `<div class="py-8 text-center text-sm" style="color:var(--tf-text-soft)">Coming soon.</div>`;
         }
@@ -677,7 +835,7 @@ function buildRelated(className, meta) {
 
     const counts = {
         spells:      _tabFlat.spells?.length ?? 0,
-        races:       0, skills: 0, trainers: 0, items: 0, quests: 0,
+        races:       raceRows.length, skills: 0, trainers: 0, items: 0, quests: 0,
         screenshots: screenshots.length,
     };
     _tabFlat.screenshotsCount = counts.screenshots;
