@@ -117,7 +117,7 @@ export const CLASS_META = Object.freeze({
         roles: ['Tank', 'Melee DPS'],
     },
     [classes.DEATH_KNIGHT]: {
-        id: 12,
+        id: 6,
         /* armorTypes: [
             { type: CLOTH },
             { type: LEATHER },
@@ -196,7 +196,7 @@ export const CLASS_META_PER_EXPANSION = Object.freeze({
     },
     peoples: {
         [classes.DEATH_KNIGHT]: {
-            id: 12,
+            id: 6,
             /* armorTypes: [
                 { type: CLOTH },
                 { type: LEATHER },

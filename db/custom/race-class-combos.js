@@ -1,7 +1,7 @@
 // race-class-combos.js
 
 import { classes } from '../classes.js';
-import { weaponItems } from './weapon-items.js';
+import { weaponItems } from '../custom/weapon-items.js';
 import { armor } from './armor.js';
 
 let DEATH_KNIGHT = classes.DEATH_KNIGHT;
