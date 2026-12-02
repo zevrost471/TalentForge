@@ -11,7 +11,7 @@ const CLASS_SCREENSHOTS = Object.freeze({
         vanilla: ['1138465-hunter.jpg', '1040831-hunter.jpg', '1076491-hunter.jpg'],
         tbc: ['1179803-hunter.jpg', '1097520-hunter.jpg', '1268972-hunter.jpg'],
         wotlk: ['1165953-hunter.jpg'],
-        forever: ['1040831-hunter.jpg', '1076491-hunter.jpg'],
+        forever: ['1138465-hunter.jpg', '1040831-hunter.jpg', '1076491-hunter.jpg'],
     },
     Mage: {
         vanilla: ['1074886-mage.jpg', '1173459-mage.jpg'],

@@ -249,7 +249,7 @@ function renderClassRow(classList, dimmed = false, raceId = null) {
     if (!classList.length) return '';
     // Lock badge for unlockable classes, pinned to the icon's top-right corner.
     const lockBadge = dimmed ? `
-        <span class="pointer-events-none absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-gray-900 border border-gray-600 flex items-center justify-center z-10">
+        <span class="pointer-events-none absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full metal-frame metal-frame-round flex items-center justify-center z-10">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#facc15" class="w-2.5 h-2.5">
                 <path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/>
             </svg>

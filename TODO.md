@@ -50,7 +50,7 @@ These should be done first because other features depend on them or they fix cor
 
 9. Fix main panel not displaying when loading a build where glyphs are selected and talents are not selected (Cataclysm-only)
 
-10. Fix glyph not displaying when it is selected before choosing spec (Cataclysm-only)
+10. Fix glyph not displaying when it is selected before choosing spec (Cataclysm-only) ✅
 
 ### 🔹 Tier 2: Medium Priority / Usability Enhancements
 
@@ -66,7 +66,7 @@ These improve the user experience significantly.
 
     - Builds on Export/Import and Save/Load features.
 
-3. Add Titles/Tooltips to Buttons (Save, Load, Export, etc.)
+3. Add Titles/Tooltips to Buttons (Save, Load, Export, etc.) ✅
 
     - Improves clarity for first-time users.
 
