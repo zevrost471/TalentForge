@@ -77,11 +77,11 @@ export const raceBaseData = Object.freeze({
     genderVariants: [
       {
         gender: "male",
-        icon: "assets/icons/races/achievement_character_highelf_male_3",
+        icon: "assets/icons/races/highelf_male",
       },
       {
         gender: "female",
-        icon: "assets/icons/races/achievement_character_highelf_female_3",
+        icon: "assets/icons/races/highelf_female",
       },
     ],
   },
@@ -229,7 +229,7 @@ export const raceBaseData = Object.freeze({
     genderVariants: [
       {
         gender: "male",
-        icon: "assets/icons/races/achievement_reputation_draenei_3",
+        icon: "assets/icons/races/draenei_wc3_3",
       },
     ],
   },
