@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentForge - The Peoples of Azeroth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/favicon-64.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+    <link rel="shortcut icon" href="../assets/icons/favicon-16.ico">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("talentforgeTheme") || "original";
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="tf-page min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <header id="main-header" class="text-center mb-8 transition-all duration-500 overflow-hidden">
+            <h1 class="text-4xl font-bold text-yellow-400 mb-2">
+                <a href="../" class="hover:text-yellow-300 transition-colors">TalentForge</a>
+            </h1>
+            <p id="main-caption" class="text-gray-400">Create and share talent builds or create brand new talent trees!</p>
+        </header>
+
+        <!-- Top Navigation Bar -->
+        <nav class="tf-panel-flat w-full rounded-lg mb-6">
+            <div class="container mx-auto px-4">
+                <ul id="top-nav" class="flex items-center justify-center gap-8 py-3 text-lg font-medium">
+                    <li>
+                        <a href="../overview/" data-tab="nav-overview"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Overview
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../tc/" data-tab="nav-talentcalc"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Talent Calculator
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../db/" data-tab="nav-database"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Database
+                        </a>
+                    </li>
+                    <li class="relative nav-has-dropdown">
+                        <span class="nav-tab text-yellow-400 font-semibold border-b-2 border-yellow-400 pb-1 transition-colors cursor-default select-none flex items-center gap-1.5">
+                            The Peoples of Azeroth <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </span>
+                        <div class="nav-dropdown" style="position:absolute;left:0;top:100%;z-index:50;min-width:max-content;">
+                            <div class="rounded-md py-1 shadow-xl border border-yellow-900/40" style="background:var(--tf-bg-panel)">
+                                <a href="./" class="block px-4 py-2 text-yellow-400 font-semibold hover:text-yellow-300 transition-colors">Overview</a>
+                                <a href="./playable-races/" class="block px-4 py-2 text-gray-300 hover:text-yellow-400 transition-colors">Playable Races</a>
+                                <a href="./charcreate/" class="block px-4 py-2 text-gray-300 hover:text-yellow-400 transition-colors">Character Creation</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="../settings/" data-tab="nav-settings"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Page intro -->
+        <section class="tf-panel-flat rounded-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-yellow-400 mb-2">The Peoples of Azeroth</h2>
+            <p class="text-gray-400 text-sm leading-relaxed mb-3">
+                <em>Peoples of Azeroth</em> - or PoA - is a personal Classic+ concept built around a simple question: <em>what could WoW have been?</em> It draws from everything that made Classic feel like Classic: the friction, the weight of your choices, the sense that your character was genuinely yours. The RPG elements that defined early WoW and gradually faded away with each expansion - meaningful race decisions, class identity, a world that pushed back - are not just preserved here, they are the foundation. In that sense, PoA is perhaps pushing even beyond the philosophy that WoW itself ever aspired to from an RPG standpoint.
+            </p>
+            <p class="text-gray-400 text-sm leading-relaxed mb-3">
+                PoA is built on a simple philosophy: <em>RPG first, MMO second.</em> Over the years, WoW drifted toward a culture of optimization - parsing, min-maxing, measuring your worth against a number that only someone treating the game as a second job could realistically chase. Many players absorbed that expectation even when they had neither the time nor the desire to compete at that level, quietly turning their characters into spreadsheets rather than extensions of themselves. PoA rejects that drift. Efficiency is welcome, but it is never the point. The game neither rewards nor incentivizes the reduction of your character to a performance metric.
+            </p>
+            <p class="text-gray-400 text-sm leading-relaxed mb-3">
+                Balance matters and is always carefully considered - but it is not the primary concern. What matters is expression: who your character is, where they come from, and what choices you made along the way. Taking inspiration from Warcraft III, PoA moves beyond the binary of Alliance versus Horde and imagines a world with multiple distinct factions, each shaped by their own history, culture, and available class paths. Each race carries a genuine identity, and the world they inhabit feels like it was built around them.
+            </p>
+            <p class="text-gray-400 text-sm leading-relaxed">
+                Warcraft III is a compelling reference point precisely because it got this balance right. Its RPG elements - hero progression, itemization, unit identity - never worked against the RTS at its core. They deepened it. They gave every match a narrative texture, a sense that something was at stake beyond the strategy. The two halves were symbiotic, each making the other feel more complete. That same principle applies here. RPG and MMO are not antithetical. The fear that one undermines the other is what led WoW to slowly hollow out its own depth over the years. PoA operates from the opposite belief: that a richer RPG layer does not slow the MMO down - it gives players a reason to care about every part of it.
+            </p>
+        </section>
+    </div>
+</body>
+
+</html>
