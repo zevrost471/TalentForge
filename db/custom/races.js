@@ -346,11 +346,11 @@ export const customRacesByFaction = Object.freeze({
 
 export const customClassesByRace = Object.freeze({
   human: {
-    availableAtStart: [MAGE, ROGUE, WARRIOR, PRIEST, PALADIN, MARKSMAN],
+    availableAtStart: [MAGE, ROGUE, MARKSMAN],
     availableThroughUnlock: [WARLOCK],
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [],
+        additionalAvailableAtStart: [PRIEST, PALADIN, WARRIOR],
         additionalAvailableThroughUnlock: [],
       },
       female: {
@@ -360,11 +360,11 @@ export const customClassesByRace = Object.freeze({
     },
   },
   dwarf: {
-    availableAtStart: [HUNTER, ROGUE, WARRIOR, MARKSMAN, PRIEST /*, ARTISAN*/],
+    availableAtStart: [HUNTER, ROGUE, /*, ARTISAN*/],
     availableThroughUnlock: [MAGE /*, RUNEMASTER*/], // runebinder from alpha. priest could be considered as earth-speaker
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [],
+        additionalAvailableAtStart: [MARKSMAN, PRIEST, WARRIOR],
         additionalAvailableThroughUnlock: [],
       },
       female: {
@@ -389,11 +389,11 @@ export const customClassesByRace = Object.freeze({
   },
   high_elf: {
     availableAtStart: [HUNTER, MAGE, PRIEST, ROGUE, WARRIOR, MARKSMAN],
-    availableThroughUnlock: [/*WARLOCK,*/ PALADIN],
+    availableThroughUnlock: [/*WARLOCK,*/ ],
     genderVariants: {
       male: {
         additionalAvailableAtStart: [],
-        additionalAvailableThroughUnlock: [],
+        additionalAvailableThroughUnlock: [PALADIN],
       },
       female: {
         additionalAvailableAtStart: [],
@@ -402,11 +402,11 @@ export const customClassesByRace = Object.freeze({
     },
   },
   orc: {
-    availableAtStart: [HUNTER, WARRIOR, WARLOCK, SHAMAN, ROGUE],
+    availableAtStart: [HUNTER, ROGUE, SHAMAN, WARLOCK],
     availableThroughUnlock: [],
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [],
+        additionalAvailableAtStart: [WARRIOR],
         additionalAvailableThroughUnlock: [],
       },
       female: {
@@ -416,12 +416,12 @@ export const customClassesByRace = Object.freeze({
     },
   },
   tauren: {
-    availableAtStart: [HUNTER, WARRIOR, PRIEST, RUNEMASTER],
-    availableThroughUnlock: [SHAMAN],
+    availableAtStart: [HUNTER, WARRIOR, PRIEST, SHAMAN],
+    availableThroughUnlock: [],
     genderVariants: {
       male: {
         additionalAvailableAtStart: [],
-        additionalAvailableThroughUnlock: [],
+        additionalAvailableThroughUnlock: [RUNEMASTER],
       },
       female: {
         additionalAvailableAtStart: [],
@@ -430,11 +430,11 @@ export const customClassesByRace = Object.freeze({
     },
   },
   troll: {
-    availableAtStart: [HUNTER, PRIEST, WARRIOR, ROGUE, WITCH_DOCTOR],
+    availableAtStart: [HUNTER, ROGUE],
     availableThroughUnlock: [WARLOCK],
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [],
+        additionalAvailableAtStart: [WARRIOR, PRIEST, WITCH_DOCTOR],
         additionalAvailableThroughUnlock: [],
       },
       female: {
@@ -489,10 +489,10 @@ export const customClassesByRace = Object.freeze({
     genderVariants: {
       male: {
         additionalAvailableAtStart: [DRUID],
-        additionalAvailableThroughUnlock: [],
+        additionalAvailableThroughUnlock: [ROGUE],
       },
       female: {
-        additionalAvailableAtStart: [WARRIOR, ROGUE, MARKSMAN, HUNTER, PRIEST],
+        additionalAvailableAtStart: [WARRIOR, MARKSMAN, HUNTER, ROGUE, PRIEST],
         additionalAvailableThroughUnlock: [],
       },
     },
@@ -546,7 +546,7 @@ export const customClassesByRace = Object.freeze({
     availableThroughUnlock: [],
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [WARRIOR],
+        additionalAvailableAtStart: [WARRIOR, HUNTER],
         additionalAvailableThroughUnlock: [],
       },
       female: {
