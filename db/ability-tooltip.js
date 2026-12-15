@@ -140,7 +140,9 @@ export function buildAbilityTooltip(ab, className, expansion) {
         lines.push(...buildActiveRows(ab, classKey, expansion));
     }
 
-    lines.push(`<div class="text-sm text-white">Requires ${className}</div>`);
+    if (className) {
+        lines.push(`<div class="text-sm text-white">Requires ${className}</div>`);
+    }
     if (ab.requiresLevel) {
         lines.push(`<div class="text-sm text-white">Requires Level ${ab.requiresLevel}</div>`);
     }
