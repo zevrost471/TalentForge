@@ -1,5 +1,8 @@
 import { customRacesByFaction, customClassesByRace, raceBaseData, RACE_DESCRIPTIONS } from '../../db/custom/races.js';
 import { newFactions, FACTION_DESCRIPTIONS } from '../../db/custom/factions.js';
+import { racialAbilities } from '../../db/custom/racial-traits.js';
+import { buildAbilityTooltip } from '../../db/ability-tooltip.js';
+import { classes, customClasses } from '../../db/classes.js';
 
 const QUESTION_ICON = 'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg';
 
@@ -98,8 +101,9 @@ const RACE_CLASS_DESCRIPTIONS = {
     'night_elf:Druid': "The night elves who walk the druid's path follow in the direct footsteps of Cenarius, the demigod who taught the ancient kaldorei the ways of nature magic. For ten thousand years, male night elves have been the keepers of the druidic tradition - sleeping in the Emerald Dream in long cycles while the Sentinels stand watch above. The Burning Legion's invasion ended that age of separation, calling the druids from their sleep to defend the world they had tended in silence for so long.",
     'night_elf:Warrior': "The Sentinels of Darnassus are the night elf military order, and they are composed almost entirely of women. For ten thousand years, while the male druids slept in the Emerald Dream, the Sentinels stood watch over Kalimdor - guarding the forests, patrolling the borders, and repelling incursions with a discipline born from unbroken millennia of service. A night elf Sentinel warrior is not merely a soldier; she is the living continuity of a tradition that has defended the natural world without pause since before most mortal civilizations began.",
     'night_elf:Marksman': "The Sentinels have always maintained an archery tradition - the longbow is as much a part of the sentinel's identity as her glaive - and the marksman's craft of patient, precise ranged engagement fits naturally within it. Female night elf marksmen are often former Sentinels who specialized in ranged engagement over millennia of forest patrol, refining what began as a military skill into the practiced art of striking at exact range and angle, unseen and uncontested.",
-    'night_elf:Rogue': "The night elves' natural shadowmeld was always a precursor to the rogue's trade, and the Watchers have long maintained a specialist corps of assassins and infiltrators who operate beyond the forest's edge. Among the Watchers, those tasked with hunting fugitives and escaped threats across unfamiliar territory are as much rogues as they are soldiers - shadow, poison, and the precise strike delivered before the target knows they are being hunted. Thousands of years of nocturnal patrol have made the dark their home.",
-    'night_elf:Priest': "The Sisterhood of Elune is among the oldest organized priesthoods on Azeroth, their devotion to the Moon Goddess Elune predating the First War by millennia. During the long age when male druids slept in the Dream, it was the priestesses of Elune who guided night elf society, led their military, and kept the celestial calendar by which the kaldorei measured time. These priestesses are not simply clerics - they are the custodians of a civilization's most fundamental spiritual tradition, their connection to Elune carrying a depth that no other priestly order can fully claim.",
+    'night_elf:Rogue:male': "Not every male night elf answered the call of the Emerald Dream. While the druids slept, others remained awake. Restless warriors who trained instead in the art of the glaive and the dark, operating outside the roles kaldorei society had laid out for them. Unlike the Watchers, they answer to no order: independent operators, hunters, blades without rank or institution, and viewed poorly by a society built on ten thousand years of hierarchy and tradition. Illidan shared their discipline and paired it with sorcery the kaldorei have since forbidden. What usually separates them from the road he took is the choice not to go further.",
+    'night_elf:Rogue:female': "The night elves' natural shadowmeld was always a precursor to the rogue's trade, and the Watchers have long maintained a specialist corps of assassins and infiltrators who operate beyond the forest's edge. Among the Watchers, those tasked with hunting fugitives and escaped threats across unfamiliar territory are as much rogues as they are soldiers - shadow, poison, and the precise strike delivered before the target knows they are being hunted. Thousands of years of nocturnal patrol have made the dark their home.",
+    'night_elf:Priest': "The Sisterhood of Elune is among the oldest organized priesthoods on Azeroth, their devotion to the Moon Goddess Elune predating the First War by millennia. During the long age when male druids slept in the Dream, it was the priestesses of Elune who guided night elf society, led their military, and kept the celestial calendar by which the kaldorei measured time. These priestesses are not clerics, but custodians of a civilization's most fundamental spiritual tradition, their connection to Elune carrying a depth that no other priestly order can fully claim.",
 
     'furbolg:Hunter': "The furbolgs have lived in the ancient forests of Kalimdor since before the kaldorei built their first temple. Hunters by nature and necessity, they have tracked and fed from the great groves for generations uncounted, their relationship with the forest's creatures shaped by reverence rather than exploitation. Among the Timbermaw - the tribe that resisted the corruption that claimed so many of their kin - hunters carry a primal directness in their craft - instinctiveness, attunement, and raw effectiveness.",
     'furbolg:Shaman': "The furbolg shamanic tradition is deep and largely unpublicized, its practices transmitted through elder memory rather than formal teaching. These shamans are listeners first - attuned to the spirits of the forest, the voices of their ancestors, and the moods of the land itself, without ceremony or theological mediation between themselves and what they hear. Among the Timbermaw, they are also the keepers of what the tribe managed to preserve through the corruption that took so many others.",
@@ -341,6 +345,9 @@ function selectGender(card, gender) {
     card.querySelectorAll('.gender-classes').forEach(div => {
         div.classList.toggle('hidden', div.dataset.gender !== gender);
     });
+    card.querySelectorAll('.gender-racial').forEach(div => {
+        div.classList.toggle('hidden', div.dataset.gender !== gender);
+    });
 }
 
 function closeLorePopup() {
@@ -363,7 +370,7 @@ function openLorePopup({ iconSrc, icons, title, subtitle, lore }) {
         <button id="lore-close" style="position:absolute;top:0.75rem;right:0.75rem;background:none;border:none;color:#9ca3af;font-size:1.2rem;cursor:pointer;line-height:1;" aria-label="Close">✕</button>
         <div style="display:flex;align-items:center;gap:0.875rem;margin-bottom:1.1rem;">
             <div style="display:flex;gap:0.35rem;flex-shrink:0;">
-                ${iconList.map(src => `<img src="${src}" style="width:3.25rem;height:3.25rem;border-radius:0.375rem;border:1px solid var(--tf-border-soft);flex-shrink:0;" onerror="this.style.display='none'">`).join('')}
+                ${iconList.map(src => metalFrameIcon(src, { size: '3.25rem', radius: '6px', alt: title, fallback: QUESTION_ICON })).join('')}
             </div>
             <div>
                 <div style="font-size:1.1rem;font-weight:700;color:#facc15;line-height:1.2;">${title}</div>
@@ -385,13 +392,15 @@ function openLorePopup({ iconSrc, icons, title, subtitle, lore }) {
     document.addEventListener('keydown', escHandler);
 }
 
-function openClassLorePopup(raceId, className, isUnlock) {
+function openClassLorePopup(raceId, className, isUnlock, gender) {
     const raceName = RACE_DISPLAY_NAMES[raceId] ?? raceBaseData[raceId]?.name ?? raceId;
+    const lore = (gender && RACE_CLASS_DESCRIPTIONS[`${raceId}:${className}:${gender}`])
+        || RACE_CLASS_DESCRIPTIONS[`${raceId}:${className}`];
     openLorePopup({
         iconSrc: getClassIconUrl(className),
         title: `${className}${isUnlock === 'true' ? ' <span style="font-style:italic;">(unlockable)</span>' : ''}`,
         subtitle: raceName,
-        lore: RACE_CLASS_DESCRIPTIONS[`${raceId}:${className}`],
+        lore,
     });
 }
 
@@ -407,6 +416,55 @@ function openRaceLorePopup(raceId) {
         title: RACE_DISPLAY_NAMES[raceId] ?? base?.name ?? raceId,
         lore: RACE_DESCRIPTIONS[raceId],
     });
+}
+
+function renderRacialAbilities(raceId, hasDiff) {
+    const abilities = racialAbilities[raceId];
+    if (!abilities?.length) return '';
+
+    const sorted = [...abilities]
+        .filter(ab => {
+            if (!ab.class) return true;
+            const { available, unlock } = getClassesForGender(raceId, ab.gender ?? 'male');
+            return available.includes(ab.class) || unlock.includes(ab.class);
+        })
+        .sort((a, b) => a.name.localeCompare(b.name));
+    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 bg-black border border-gray-600 rounded text-sm shadow-lg';
+
+    const VALID_CLASSES = new Set([...Object.values(classes), ...Object.values(customClasses)]);
+
+    const renderAbility = (ab) => {
+        const iconUrl = `https://wow.zamimg.com/images/wow/icons/large/${ab.icon}.jpg`;
+        const className = (ab.class && VALID_CLASSES.has(ab.class)) ? ab.class : '';
+        const tooltipHtml = buildAbilityTooltip(ab, className, 'peoples');
+        const genderBadge = (ab.gender && !hasDiff) ? `
+            <span class="pointer-events-none absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full metal-frame metal-frame-round flex items-center justify-center z-10"
+                  style="font-size:10px;font-weight:bold;color:${ab.gender === 'male' ? '#60a5fa' : '#f472b6'};">
+                ${ab.gender === 'male' ? '♂' : '♀'}
+            </span>` : '';
+        return `<div class="relative" data-has-tooltip style="flex-shrink:0;">
+            <div class="db-clickable-icon" style="cursor:pointer;">${metalFrameIcon(iconUrl, { size: '2rem', radius: '4px', alt: ab.name, fallback: QUESTION_ICON })}</div>
+            ${genderBadge}
+            <div data-tooltip class="${tooltipCls}" style="width:320px;">${tooltipHtml}</div>
+        </div>`;
+    };
+
+    if (!hasDiff) {
+        return `<div class="flex flex-wrap gap-2 items-center">
+            ${sorted.map(renderAbility).join('')}
+        </div>`;
+    }
+
+    // Each gender-specific ability gets its own wrapper so they interleave
+    // alphabetically with shared abilities rather than grouping at the end.
+    const items = sorted.map(ab => {
+        const html = renderAbility(ab);
+        if (!ab.gender) return html;
+        const hidden = ab.gender === 'female' ? ' hidden' : '';
+        return `<div class="gender-racial${hidden}" data-gender="${ab.gender}">${html}</div>`;
+    }).join('');
+
+    return `<div class="flex flex-wrap gap-2 items-center">${items}</div>`;
 }
 
 function renderRaceCard(raceId, isAllied) {
@@ -449,11 +507,13 @@ function renderRaceCard(raceId, isAllied) {
             </div>
 
             <div class="${SECTION_CLS} classes-section">
+                <p class="text-xs text-gray-500 mb-1.5">Playable Classes:</p>
                 ${classContent}
             </div>
 
             <div class="${SECTION_CLS}" style="${SECTION_DIVIDER_STYLE}">
-                <p class="text-xs text-gray-600 italic">Racial abilities - coming soon</p>
+                <p class="text-xs text-gray-500 mb-1.5">Racial Traits:</p>
+                ${renderRacialAbilities(raceId, hasDiff) || `<p class="text-xs text-gray-600 italic">Racial abilities - coming soon</p>`}
             </div>
         </div>
     `;
@@ -497,10 +557,30 @@ function init() {
 
     container.innerHTML = FACTIONS_TO_SHOW.map(renderFaction).join('');
 
+    container.querySelectorAll('[data-has-tooltip]').forEach(trigger => {
+        const tip = trigger.querySelector('[data-tooltip]');
+        if (!tip) return;
+        trigger.addEventListener('mouseenter', () => {
+            const rect = trigger.getBoundingClientRect();
+            tip.classList.remove('hidden');
+            const tipH = tip.offsetHeight || 160;
+            const tipW = 260;
+            const margin = 8;
+            const leftRight = rect.right + margin;
+            const leftLeft  = rect.left - tipW - margin;
+            tip.style.left = (leftRight + tipW <= window.innerWidth ? leftRight : leftLeft) + 'px';
+            const topAbove = rect.top - tipH;
+            tip.style.top  = (topAbove >= margin ? topAbove : rect.bottom + margin) + 'px';
+        });
+        trigger.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+    });
+
     container.addEventListener('click', e => {
         const classBtn = e.target.closest('.class-icon-btn');
         if (classBtn) {
-            openClassLorePopup(classBtn.dataset.race, classBtn.dataset.class, classBtn.dataset.unlock);
+            const genderSection = classBtn.closest('.gender-classes');
+            const gender = genderSection?.dataset.gender ?? null;
+            openClassLorePopup(classBtn.dataset.race, classBtn.dataset.class, classBtn.dataset.unlock, gender);
             return;
         }
 
