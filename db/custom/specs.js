@@ -4,6 +4,23 @@
 // inv_misc_questionmark
 
 export const SPECS = Object.freeze({
+    'Death Knight': {
+        Blood: {
+            icon: 'spell_deathknight_bloodpresence',
+            description: 'A dark guardian who manipulates and corrupts life energy to sustain himself in the face of an enemy onslaught',
+            keyAbilities: ['Blood Strike', 'Death Strike', 'Mark of Blood'],
+        },
+        Frost: {
+            icon: 'spell_deathknight_frostpresence',
+            description: 'An icy harbinger of doom, channeling runic power and delivering vicious weapon strikes.',
+            keyAbilities: ['Howling Blast', 'Frost Strike', 'Icebound Fortitude'],
+        },
+        Unholy: {
+            icon: 'spell_deathknight_unholypresence',
+            description: 'A master of death and decay, spreading disease and controlling undead minions to do his bidding.',
+            keyAbilities: ['Summon Gargoyle', 'Scourge Strike', 'Anti-Magic Zone'],
+        },
+    },
     Druid: {
         Balance: {
             icon: 'spell_nature_starfall',
@@ -30,7 +47,7 @@ export const SPECS = Object.freeze({
         Pursuit: {
             icon: 'ability_tracking',
             description: 'A relentless tracker who runs down fleeing prey and harries it until the chase is won.',
-            keyAbilities: ['Track Hidden', 'Track Humanoids', "Hunter's Mark", 'Raptor Strike', 'Auto Shot', 'Serpent Sting'],
+            keyAbilities: ['Track Hidden', 'Track Humanoids', "Hunter's Mark", 'Raptor Strike', 'Serpent Sting'],
         },
         Survival: {
             icon: 'spell_nature_slow',
@@ -53,6 +70,23 @@ export const SPECS = Object.freeze({
             icon: 'spell_frost_frostbolt02',
             description: 'Freezes enemies in their tracks and shatters them with Frost magic.',
             keyAbilities: ['Frostbolt', 'Cone of Cold', 'Blizzard', 'Cold Snap', 'Ice Barrier'],
+        },
+    },
+    Marksman: {
+        Attrition: {
+            icon: 'spell_frost_stun',
+            description: 'Wears the target down through relentless pressure, crippling their movement and chipping away at their will to fight with every shot fired.',
+            keyAbilities: ['Barbed Shot', 'Concussive Shot', 'Incendiary Shot', 'Brace', 'Scatter Shot', 'Crippling Shot'],
+        },
+        Cadence: {
+            icon: 'ability_hunter_runningshot',
+            description: 'A swift and mobile sharpshooter who keeps constantly on the move, firing in rapid bursts that overwhelm enemies before they can close the distance.',
+            keyAbilities: ['Rapid Fire', 'Barrage', 'Quick Shot', 'Multi-Shot', 'Retreat', 'Withdraw', 'Disengage', 'Readiness'],
+        },
+        Precision: {
+            icon: 'ability_hunter_snipershot',
+            description: 'Takes careful aim before each shot, delivering devastating critical blows that exploit every weakness and decide engagements with cold efficiency.',
+            keyAbilities: ['Auto Shot', 'Aimed Shot', 'Sniper Shot', 'Trueshot Aura',  'Target Lock', 'Dead Zone', 'Power Shot'],
         },
     },
     Paladin: {
@@ -155,6 +189,18 @@ export const SPECS = Object.freeze({
             icon: 'ability_warrior_defensivestance',
             description: 'A stalwart protector who uses a shield to safeguard themselves and their allies.',
             keyAbilities: ['Shield Slam', 'Sunder Armor', 'Shield Block', 'Revenge', 'Shield Wall'],
+        },
+    },
+    'Witch Doctor': {
+        Manifestation: {
+            icon: 'spell_totem_wardofdraining',
+            description: 'Channels voodoo power into wards and conjured items that damage enemies, watch over allies, mend their wounds, and ensnare those who trespass.',
+            keyAbilities: ['Sentry Ward', 'Healing Ward', 'Stasis Trap Ward'],
+        },
+        Manipulation: {
+            icon: 'spell_shadow_shadowpact',
+            description: 'Bends the life force of friend and foe alike, hexing enemies with debilitating curses while shielding and empowering allies through dark pacts.',
+            keyAbilities: ['Shadow Pact', 'Hex of Weakness', 'Shadowguard'],
         },
     },
 });

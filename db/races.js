@@ -84,7 +84,7 @@ export const availableClassesByRace = Object.freeze({
   tauren: [DRUID, HUNTER, SHAMAN, WARRIOR],
   troll: [HUNTER, MAGE, PRIEST, ROGUE, SHAMAN, WARRIOR],
   undead: [MAGE, PRIEST, ROGUE, WARLOCK, WARRIOR],
-  blood_elf: [HUNTER, MAGE, PALADIN, PRIEST, ROGUE, WARLOCK, WARRIOR],
+  blood_elf: [HUNTER, MAGE, PALADIN, PRIEST, ROGUE, WARLOCK],
 });
 
 export const wotlkExtraClassesByRace = Object.freeze(

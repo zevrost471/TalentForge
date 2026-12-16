@@ -231,6 +231,11 @@ export const ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION = {
             { type: CLASS_SKILLS.WEAPON_SKILLS.one_handed_axes },
         ],
     },
+    peoples: {
+        Priest: [
+            { type: CLASS_SKILLS.WEAPON_SKILLS.bows, requiresRace: ["night_elf"], requiresTalent: true },
+        ],
+    },
 };
 
 // Weapon skills a class LOSES in a given expansion, relative to the vanilla
@@ -245,6 +250,10 @@ export const ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION = {
             { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: ["orc"], requiresTalent: true },
             // { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["orc"], requiresTalent: true },
             { type: CLASS_SKILLS.ARMOR_SKILLS.shield, requiresRace: ["orc"], requiresTalent: true },
+        ],
+        Priest: [
+            { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: ["night_elf"], requiresTalent: true },
+            { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["night_elf"], requiresTalent: true },
         ],
     },
 };

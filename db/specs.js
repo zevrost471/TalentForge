@@ -3,6 +3,23 @@
 // Icon values match defaultIcons in tc/tree-icons.js.
 
 export const SPECS = Object.freeze({
+    'Death Knight': {
+        Blood: {
+            icon: 'spell_deathknight_bloodpresence',
+            description: 'A dark guardian who manipulates and corrupts life energy to sustain himself in the face of an enemy onslaught.',
+            keyAbilities: ['Blood Strike', 'Death Strike', 'Mark of Blood'],
+        },
+        Frost: {
+            icon: 'spell_deathknight_frostpresence',
+            description: 'An icy harbinger of doom, channeling runic power and delivering vicious weapon strikes.',
+            keyAbilities: ['Howling Blast', 'Frost Strike', 'Icebound Fortitude'],
+        },
+        Unholy: {
+            icon: 'spell_deathknight_unholypresence',
+            description: 'A master of death and decay, spreading disease and controlling undead minions to do his bidding.',
+            keyAbilities: ['Summon Gargoyle', 'Scourge Strike', 'Anti-Magic Zone'],
+        },
+    },
     Druid: {
         Balance: {
             icon: 'spell_nature_starfall',
