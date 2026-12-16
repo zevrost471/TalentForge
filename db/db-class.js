@@ -650,6 +650,10 @@ const RELATED_TABS = ['Spells', 'Races', 'Skills', 'Trainers', 'Items', 'Quests'
 
 // ——— Races related-list tab ———
 
+const RACE_DISPLAY_NAMES = {
+    darkfallen: 'Undead (Darkfallen)',
+};
+
 // Resolve a race-icon reference (zamimg name or local asset path) to a URL.
 function raceIconUrl(icon) {
     if (!icon) return FALLBACK_ICON;
@@ -687,7 +691,7 @@ function raceClassIconHTML({ name, locked }) {
     if (!locked) return `<span title="${name}" style="display:inline-flex;">${frame}</span>`;
     return `<span title="${name} (unlockable)" style="position:relative;display:inline-flex;">`
         + `<span style="opacity:0.4;">${frame}</span>`
-        + `<span style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:9999px;background:#111827;border:1px solid #4b5563;display:flex;align-items:center;justify-content:center;">`
+        + `<span class="metal-frame metal-frame-round" style="position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:9999px;display:flex;align-items:center;justify-content:center;">`
         + `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#facc15" style="width:9px;height:9px;"><path d="M12 1a5 5 0 00-5 5v3H6a2 2 0 00-2 2v9a2 2 0 002 2h12a2 2 0 002-2v-9a2 2 0 00-2-2h-1V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/></svg>`
         + `</span></span>`;
 }
@@ -738,7 +742,7 @@ function getRacesForClass(className) {
                 ...unlock.map(name => ({ name, locked: true })),
             ];
             const portraits = eligible.map(v => ({ gender: v.gender, url: raceIconUrl(v.icon) }));
-            rows.push({ id, name: base.name, side: raceToFaction[id], portraits, classes });
+            rows.push({ id, name: RACE_DISPLAY_NAMES[id] ?? base.name, side: raceToFaction[id], portraits, classes });
         }
         return rows;
     }
@@ -784,7 +788,7 @@ function buildRacesContent(rows) {
         const classes = r.classes.map(raceClassIconHTML).join('');
         return `<tr>
             <td><div style="display:flex;align-items:center;gap:10px;"><div style="display:flex;gap:6px;">${portraits}</div><div style="display:flex;flex-direction:column;line-height:1.3"><span class="db-item-name">${r.name}</span></div></div></td>
-            <td style="text-align:center;">${sideIconHTML(r.side)}</td>
+            <td><div style="display:flex;justify-content:center;align-items:center;">${sideIconHTML(r.side)}</div></td>
             <td><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;">${classes}</div></td>
         </tr>`;
     }).join('');
