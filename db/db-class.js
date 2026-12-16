@@ -747,7 +747,7 @@ function getRacesForClass(className) {
         return rows;
     }
 
-    if (exp === 'forever') return [];
+    if (exp === 'forever' || exp === 'cataclysm') return [];
 
     let ids, racesByFaction, extra = {};
     if (exp === 'tbc') {
