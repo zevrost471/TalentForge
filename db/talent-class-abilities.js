@@ -298,11 +298,216 @@ export const talentClassAbilities = {
             ],
             // hunter - vanilla
             Marksmanship: [
-
+                {
+                    id: "aimed_shot_1",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "An aimed shot that increases ranged damage by 70.",
+                    ],
+                    spentResource: 75,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19434/aimed-shot",
+                },
+                {
+                    id: "aimed_shot_2",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 2,
+                    requiresLevel: 28,
+                    description: [
+                        "An aimed shot that increases ranged damage by 125.",
+                    ],
+                    spentResource: 115,
+                    trainingCost: 400,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20900/aimed-shot",
+                },
+                {
+                    id: "aimed_shot_3",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 3,
+                    requiresLevel: 36,
+                    description: [
+                        "An aimed shot that increases ranged damage by 200.",
+                    ],
+                    spentResource: 160,
+                    trainingCost: 700,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20901/aimed-shot",
+                },
+                {
+                    id: "aimed_shot_4",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 4,
+                    requiresLevel: 44,
+                    description: [
+                        "An aimed shot that increases ranged damage by 330.",
+                    ],
+                    spentResource: 210,
+                    trainingCost: 1300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20902/aimed-shot",
+                },
+                {
+                    id: "aimed_shot_5",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 5,
+                    requiresLevel: 52,
+                    description: [
+                        "An aimed shot that increases ranged damage by 460.",
+                    ],
+                    spentResource: 260,
+                    trainingCost: 2000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20903/aimed-shot",
+                },
+                {
+                    id: "aimed_shot_6",
+                    ...talentAbilityMasterData.vanilla.Hunter.aimed_shot,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "An aimed shot that increases ranged damage by 600.",
+                    ],
+                    spentResource: 310,
+                    trainingCost: 2500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20904/aimed-shot",
+                },
+                {
+                    id: "trueshot_aura_1",
+                    ...talentAbilityMasterData.vanilla.Hunter.trueshot_aura,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "Increases the attack power of party members within 45 yards by 50. Lasts 30 min.",
+                    ],
+                    buffText: [
+                        "Attack Power increased by 50.",
+                    ],
+                    spentResource: 325,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19506/trueshot-aura",
+                },
+                {
+                    id: "trueshot_aura_2",
+                    ...talentAbilityMasterData.vanilla.Hunter.trueshot_aura,
+                    rank: 2,
+                    requiresLevel: 50,
+                    description: [
+                        "Increases the attack power of party members within 45 yards by 75. Lasts 30 min.",
+                    ],
+                    buffText: [
+                        "Attack Power increased by 75.",
+                    ],
+                    spentResource: 425,
+                    trainingCost: 1800,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20905/trueshot-aura",
+                },
+                {
+                    id: "trueshot_aura_3",
+                    ...talentAbilityMasterData.vanilla.Hunter.trueshot_aura,
+                    rank: 3,
+                    requiresLevel: 60,
+                    description: [
+                        "Increases the attack power of party members within 45 yards by 100. Lasts 30 min.",
+                    ],
+                    buffText: [
+                        "Attack Power increased by 100.",
+                    ],
+                    spentResource: 525,
+                    trainingCost: 2500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20906/trueshot-aura",
+                },
             ],
             // hunter - vanilla
             Survival: [
-
+                {
+                    id: "counterattack_1",
+                    ...talentAbilityMasterData.vanilla.Hunter.counterattack,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "A strike that becomes active after parrying an opponent's attack.  This attack deals 40 damage and immobilizes the target for 5 sec.  Counterattack cannot be blocked, dodged, or parried.",
+                    ],
+                    debuffText: [
+                        "Immobile.",
+                    ],
+                    spentResource: 45,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19306/counterattack",
+                },
+                {
+                    id: "counterattack_2",
+                    ...talentAbilityMasterData.vanilla.Hunter.counterattack,
+                    rank: 2,
+                    requiresLevel: 42,
+                    description: [
+                        "A strike that becomes active after parrying an opponent's attack.  This attack deals 70 damage and immobilizes the target for 5 sec.  Counterattack cannot be blocked, dodged, or parried.",
+                    ],
+                    debuffText: [
+                        "Immobile.",
+                    ],
+                    spentResource: 65,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20909/counterattack",
+                },
+                {
+                    id: "counterattack_3",
+                    ...talentAbilityMasterData.vanilla.Hunter.counterattack,
+                    rank: 3,
+                    requiresLevel: 54,
+                    description: [
+                        "A strike that becomes active after parrying an opponent's attack.  This attack deals 110 damage and immobilizes the target for 5 sec.  Counterattack cannot be blocked, dodged, or parried.",
+                    ],
+                    debuffText: [
+                        "Immobile.",
+                    ],
+                    spentResource: 85,
+                    trainingCost: 2100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20910/counterattack",
+                },
+                {
+                    id: "wyvern_sting_1",
+                    ...talentAbilityMasterData.vanilla.Hunter.wyvern_sting,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "A stinging shot that puts the target to sleep for 12 sec.  Any damage will cancel the effect.  When the target wakes up, the Sting causes 300 Nature damage over 6 sec.  Only usable out of combat.  Only one Sting per Hunter can be active on the target at a time.",
+                    ],
+                    debuffText: [
+                        "Asleep.",
+                    ],
+                    spentResource: 115,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19386/wyvern-sting",
+                },
+                {
+                    id: "wyvern_sting_2",
+                    ...talentAbilityMasterData.vanilla.Hunter.wyvern_sting,
+                    rank: 2,
+                    requiresLevel: 50,
+                    description: [
+                        "A stinging shot that puts the target to sleep for 12 sec.  Any damage will cancel the effect.  When the target wakes up, the Sting causes 420 Nature damage over 12 sec.  Only usable out of combat.  Only one Sting per Hunter can be active on the target at a time.",
+                    ],
+                    debuffText: [
+                        "Asleep.",
+                    ],
+                    spentResource: 155,
+                    trainingCost: 1800,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=24132/wyvern-sting",
+                },
+                {
+                    id: "wyvern_sting_3",
+                    ...talentAbilityMasterData.vanilla.Hunter.wyvern_sting,
+                    rank: 3,
+                    requiresLevel: 60,
+                    description: [
+                        "A stinging shot that puts the target to sleep for 12 sec.  Any damage will cancel the effect.  When the target wakes up, the Sting causes 600 Nature damage over 12 sec.  Only usable out of combat.  Only one Sting per Hunter can be active on the target at a time.",
+                    ],
+                    debuffText: [
+                        "Asleep.",
+                    ],
+                    spentResource: 205,
+                    trainingCost: 2500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=24133/wyvern-sting",
+                },
             ],
             // hunter - vanilla
             OTHER: [
@@ -348,15 +553,194 @@ export const talentClassAbilities = {
         [PRIEST]: {
             // priest - vanilla
             Discipline: [
-
+                {
+                    id: "power_infusion",
+                    ...talentAbilityMasterData.vanilla.Priest.power_infusion,
+                    rank: null,
+                    requiresLevel: null,
+                    description: [
+                        "Infuses the target with power, increasing their spell damage and healing by 20%.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Spell damage and healing done increased by 20%.",
+                    ],
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10060/power-infusion",
+                },
             ],
             // priest - vanilla
             Holy: [
-
+                {
+                    id: "lightwell_1",
+                    ...talentAbilityMasterData.vanilla.Priest.lightwell,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "Creates a holy Lightwell near the priest.  Members of your raid or party can click the Lightwell to restore 800 health over 10 sec.  Being attacked cancels the effect.  Lightwell lasts for 3 min or 5 charges.",
+                    ],
+                    spentResource: 225,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=724/lightwell",
+                },
+                {
+                    id: "lightwell_2",
+                    ...talentAbilityMasterData.vanilla.Priest.lightwell,
+                    rank: 2,
+                    requiresLevel: 50,
+                    description: [
+                        "Creates a holy Lightwell near the priest.  Members of your raid or party can click the Lightwell to restore 1165 health over 10 sec.  Being attacked cancels the effect.  Lightwell lasts for 3 min or 5 charges.",
+                    ],
+                    spentResource: 295,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=27870/lightwell",
+                },
+                {
+                    id: "lightwell_3",
+                    ...talentAbilityMasterData.vanilla.Priest.lightwell,
+                    rank: 3,
+                    requiresLevel: 60,
+                    description: [
+                        "Creates a holy Lightwell near the priest.  Members of your raid or party can click the Lightwell to restore 1600 health over 10 sec.  Being attacked cancels the effect.  Lightwell lasts for 3 min or 5 charges.",
+                    ],
+                    spentResource: 365,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=27871/lightwell",
+                },
             ],
             // priest - vanilla
             Shadow: [
-
+                {
+                    id: "mind_flay_1",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 1,
+                    requiresLevel: null,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 75 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 45,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15407/mind-flay",
+                },
+                {
+                    id: "mind_flay_2",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 2,
+                    requiresLevel: 28,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 126 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 70,
+                    trainingCost: 400,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=17311/mind-flay",
+                },
+                {
+                    id: "mind_flay_3",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 3,
+                    requiresLevel: 36,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 186 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 100,
+                    trainingCost: 700,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=17312/mind-flay",
+                },
+                {
+                    id: "mind_flay_4",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 4,
+                    requiresLevel: 44,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 261 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 135,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=17313/mind-flay",
+                },
+                {
+                    id: "mind_flay_5",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 5,
+                    requiresLevel: 52,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 330 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 165,
+                    trainingCost: 1900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=17314/mind-flay",
+                },
+                {
+                    id: "mind_flay_6",
+                    ...talentAbilityMasterData.vanilla.Priest.mind_flay,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "Assault the target's mind with Shadow energy, causing 426 Shadow damage over 3 sec and slowing their movement speed by 50%.",
+                    ],
+                    debuffText: [
+                        "Movement speed slowed by 50%.",
+                    ],
+                    spentResource: 205,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=18807/mind-flay",
+                },
+                {
+                    id: "shadowform",
+                    ...talentAbilityMasterData.vanilla.Priest.shadowform,
+                    rank: null,
+                    requiresLevel: null,
+                    description: [
+                        "Assume a Shadowform, increasing your Shadow damage by 15% and reducing Physical damage done to you by 15%.  However, you may not cast Holy spells while in this form.",
+                    ],
+                    buffText: [
+                        "Shadow damage you deal increased by 15%. Physical damage you take reduced by 15%.  You may not cast Holy spells.",
+                    ],
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15473/shadowform",
+                },
+                {
+                    id: "silence",
+                    ...talentAbilityMasterData.vanilla.Priest.silence,
+                    rank: null,
+                    requiresLevel: null,
+                    description: [
+                        "Silences the target, preventing them from casting spells for 5 sec.",
+                    ],
+                    debuffText: [
+                        "Silenced.",
+                    ],
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15487/silence",
+                },
+                {
+                    id: "vampiric_embrace",
+                    ...talentAbilityMasterData.vanilla.Priest.vampiric_embrace,
+                    rank: null,
+                    requiresLevel: null,
+                    description: [
+                        "Afflicts your target with Shadow energy that causes all party members to be healed for 20% of any Shadow spell damage you deal for 1 min.",
+                    ],
+                    debuffText: [
+                        "20% of Shadow spell damage caused by casting priest heals the priest's group.",
+                    ],
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15286/vampiric-embrace",
+                },
             ],
             // priest - vanilla
             OTHER: [
