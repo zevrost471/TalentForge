@@ -429,7 +429,7 @@ function renderRacialAbilities(raceId, hasDiff) {
             return available.includes(ab.class) || unlock.includes(ab.class);
         })
         .sort((a, b) => a.name.localeCompare(b.name));
-    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 bg-black border border-gray-600 rounded text-sm shadow-lg';
+    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 metal-frame rounded text-sm';
 
     const VALID_CLASSES = new Set([...Object.values(classes), ...Object.values(customClasses)]);
 
@@ -445,7 +445,7 @@ function renderRacialAbilities(raceId, hasDiff) {
         return `<div class="relative" data-has-tooltip style="flex-shrink:0;">
             <div class="db-clickable-icon" style="cursor:pointer;">${metalFrameIcon(iconUrl, { size: '2rem', radius: '4px', alt: ab.name, fallback: QUESTION_ICON })}</div>
             ${genderBadge}
-            <div data-tooltip class="${tooltipCls}" style="width:320px;">${tooltipHtml}</div>
+            <div data-tooltip class="${tooltipCls}" style="width:max-content;min-width:160px;max-width:340px;background:rgba(5,5,8,0.85)">${tooltipHtml}</div>
         </div>`;
     };
 
@@ -564,7 +564,7 @@ function init() {
             const rect = trigger.getBoundingClientRect();
             tip.classList.remove('hidden');
             const tipH = tip.offsetHeight || 160;
-            const tipW = 260;
+            const tipW = tip.offsetWidth || 340;
             const margin = 8;
             const leftRight = rect.right + margin;
             const leftLeft  = rect.left - tipW - margin;
