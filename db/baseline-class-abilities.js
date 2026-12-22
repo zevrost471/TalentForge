@@ -3226,10 +3226,10 @@ export const baselineClassAbilities = {
                     rank: 3,
                     requiresLevel: 50,
                     description: [
-                        "Regenerates all nearby group members for 211 every 2 seconds for 10 sec.  Druid must channel to maintain the spell.",
+                        "Regenerates all nearby group members for {{value}} every 2 seconds for 10 sec.  Druid must channel to maintain the spell.",
                     ],
                     buffText: [
-                        "Heals nearby party members for 211 every 2 seconds.",
+                        "Heals nearby party members for {{value}} every 2 seconds.",
                     ],
                     scaling: {
                         value: (level) => {
@@ -4400,7 +4400,7 @@ export const baselineClassAbilities = {
                     rank: 1,
                     requiresLevel: 34,
                     description: [
-                        "Place a fire trap that explodes when an enemy approaches, causing 104 to 135 Fire damage and 150 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
+                        "Place a fire trap that explodes when an enemy approaches, causing {{min}} to {{max}} Fire damage and 150 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
                     ],
                     scaling: {
                         min: (level) => {
@@ -4426,7 +4426,7 @@ export const baselineClassAbilities = {
                     rank: 2,
                     requiresLevel: 44,
                     description: [
-                        "Place a fire trap that explodes when an enemy approaches, causing 145 to 193 Fire damage and 240 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
+                        "Place a fire trap that explodes when an enemy approaches, causing {{min}} to {{max}} Fire damage and 240 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
                     ],
                     scaling: {
                         min: (level) => {
@@ -4452,7 +4452,7 @@ export const baselineClassAbilities = {
                     rank: 3,
                     requiresLevel: 54,
                     description: [
-                        "Place a fire trap that explodes when an enemy approaches, causing 208 to 265 Fire damage and 330 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
+                        "Place a fire trap that explodes when an enemy approaches, causing {{min}} to {{max}} Fire damage and 330 additional Fire damage over 20 sec to all within 10 yards.  Trap will exist for 1 min.  Traps can only be placed when out of combat.  Only one trap can be active at a time.",
                     ],
                     scaling: {
                         min: (level) => {
@@ -5500,15 +5500,2145 @@ export const baselineClassAbilities = {
         [PRIEST]: {
             // priest - vanilla
             Discipline: [
-
+                {
+                    id: "dispel_magic_1",
+                    ...abilityMasterData.vanilla.Priest.dispel_magic,
+                    rank: 1,
+                    requiresLevel: 18,
+                    description: [
+                        "Dispels magic on the target, removing 1 harmful spell from a friend or 1 beneficial spell from an enemy.",
+                    ],
+                    trainingCost: 2000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=527/dispel-magic",
+                },
+                {
+                    id: "dispel_magic_2",
+                    ...abilityMasterData.vanilla.Priest.dispel_magic,
+                    rank: 2,
+                    requiresLevel: 36,
+                    description: [
+                        "Dispels magic on the target, removing 2 harmful spells from a friend or 2 beneficial spells from an enemy.",
+                    ],
+                    trainingCost: 14000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=988/dispel-magic",
+                },
+                {
+                    id: "elunes_grace_1",
+                    ...abilityMasterData.vanilla.Priest.elunes_grace,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Reduces ranged damage taken by 21 and increases chance to dodge by 10% for 15 sec.",
+                    ],
+                    buffText: [
+                        "Ranged damage taken reduced by 21 and chance to dodge increased by 10%.",
+                    ],
+                    spentResource: 60,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2651/elunes-grace",
+                },
+                {
+                    id: "elunes_grace_2",
+                    ...abilityMasterData.vanilla.Priest.elunes_grace,
+                    rank: 2,
+                    requiresLevel: 30,
+                    description: [
+                        "Reduces ranged damage taken by 33 and increases chance to dodge by 10% for 15 sec.",
+                    ],
+                    buffText: [
+                        "Ranged damage taken reduced by 33 and chance to dodge increased by 10%.",
+                    ],
+                    spentResource: 105,
+                    trainingCost: 500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19289/elunes-grace",
+                },
+                {
+                    id: "elunes_grace_3",
+                    ...abilityMasterData.vanilla.Priest.elunes_grace,
+                    rank: 3,
+                    requiresLevel: 40,
+                    description: [
+                        "Reduces ranged damage taken by 52 and increases chance to dodge by 10% for 15 sec.",
+                    ],
+                    buffText: [
+                        "Ranged damage taken reduced by 52 and chance to dodge increased by 10%.",
+                    ],
+                    spentResource: 145,
+                    trainingCost: 900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19291/elunes-grace",
+                },
+                {
+                    id: "elunes_grace_4",
+                    ...abilityMasterData.vanilla.Priest.elunes_grace,
+                    rank: 4,
+                    requiresLevel: 50,
+                    description: [
+                        "Reduces ranged damage taken by 75 and increases chance to dodge by 10% for 15 sec.",
+                    ],
+                    buffText: [
+                        "Ranged damage taken reduced by 75 and chance to dodge increased by 10%.",
+                    ],
+                    spentResource: 195,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19292/elunes-grace",
+                },
+                {
+                    id: "elunes_grace_5",
+                    ...abilityMasterData.vanilla.Priest.elunes_grace,
+                    rank: 5,
+                    requiresLevel: 60,
+                    description: [
+                        "Reduces ranged damage taken by 95 and increases chance to dodge by 10% for 15 sec.",
+                    ],
+                    buffText: [
+                        "Ranged damage taken reduced by 95 and chance to dodge increased by 10%.",
+                    ],
+                    spentResource: 240,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19293/elunes-grace",
+                },
+                {
+                    id: "feedback_1",
+                    ...abilityMasterData.vanilla.Priest.feedback,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 18 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Anti-magic energy will burn 18 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.",
+                    ],
+                    spentResource: 140,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=13896/feedback",
+                },
+                {
+                    id: "feedback_2",
+                    ...abilityMasterData.vanilla.Priest.feedback,
+                    rank: 2,
+                    requiresLevel: 30,
+                    description: [
+                        "The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 35 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Anti-magic energy will burn 35 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.",
+                    ],
+                    spentResource: 245,
+                    trainingCost: 500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19271/feedback",
+                },
+                {
+                    id: "feedback_3",
+                    ...abilityMasterData.vanilla.Priest.feedback,
+                    rank: 3,
+                    requiresLevel: 40,
+                    description: [
+                        "The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 54 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Anti-magic energy will burn 54 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.",
+                    ],
+                    spentResource: 355,
+                    trainingCost: 900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19273/feedback",
+                },
+                {
+                    id: "feedback_4",
+                    ...abilityMasterData.vanilla.Priest.feedback,
+                    rank: 4,
+                    requiresLevel: 50,
+                    description: [
+                        "The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 77 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Anti-magic energy will burn 77 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.",
+                    ],
+                    spentResource: 470,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19274/feedback",
+                },
+                {
+                    id: "feedback_5",
+                    ...abilityMasterData.vanilla.Priest.feedback,
+                    rank: 5,
+                    requiresLevel: 60,
+                    description: [
+                        "The priest becomes surrounded with anti-magic energy.  Any successful spell cast against the priest will burn 105 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.  Lasts 15 sec.",
+                    ],
+                    buffText: [
+                        "Anti-magic energy will burn 105 of the attacker's Mana, causing 1 Shadow damage for each point of Mana burned.",
+                    ],
+                    spentResource: 580,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19275/feedback",
+                },
+                {
+                    id: "inner_fire_1",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 1,
+                    requiresLevel: 12,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 315.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 315.",
+                    ],
+                    spentResource: 30,
+                    trainingCost: 800,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=588/inner-fire",
+                },
+                {
+                    id: "inner_fire_2",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 2,
+                    requiresLevel: 20,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 495.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 495.",
+                    ],
+                    spentResource: 65,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=7128/inner-fire",
+                },
+                {
+                    id: "inner_fire_3",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 3,
+                    requiresLevel: 30,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 720.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 720.",
+                    ],
+                    spentResource: 105,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=602/inner-fire",
+                },
+                {
+                    id: "inner_fire_4",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 4,
+                    requiresLevel: 40,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 945.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 945.",
+                    ],
+                    spentResource: 165,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1006/inner-fire",
+                },
+                {
+                    id: "inner_fire_5",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 5,
+                    requiresLevel: 50,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 1170.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 1170.",
+                    ],
+                    spentResource: 235,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10951/inner-fire",
+                },
+                {
+                    id: "inner_fire_6",
+                    ...abilityMasterData.vanilla.Priest.inner_fire,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "A burst of Holy energy fills the caster, increasing armor by 1395.  Each melee or ranged damage hit against the priest will remove one charge.  Lasts 10 min or until 20 charges are used.",
+                    ],
+                    buffText: [
+                        "Increases armor by 1395.",
+                    ],
+                    spentResource: 315,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10952/inner-fire",
+                },
+                {
+                    id: "levitate",
+                    ...abilityMasterData.vanilla.Priest.levitate,
+                    rank: null,
+                    requiresLevel: 32,
+                    description: [
+                        "Allows the caster to levitate, floating a few feet above the ground.  While levitating, you will fall at a reduced speed and travel over water-like surfaces.  Any damage will cancel the effect.  Lasts 2 min.",
+                    ],
+                    buffText: [
+                        "Levitating.",
+                    ],
+                    trainingCost: 12000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1706/levitate",
+                },
+                {
+                    id: "power_word_fortitude_1",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 1,
+                    requiresLevel: 1,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 3 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 3.",
+                    ],
+                    spentResource: 60,
+                    trainingCost: 10,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1243/power-word-fortitude",
+                },
+                {
+                    id: "power_word_fortitude_2",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 2,
+                    requiresLevel: 12,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 8 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 8.",
+                    ],
+                    spentResource: 155,
+                    trainingCost: 800,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1244/power-word-fortitude",
+                },
+                {
+                    id: "power_word_fortitude_3",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 3,
+                    requiresLevel: 24,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 20 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 20.",
+                    ],
+                    spentResource: 400,
+                    trainingCost: 5000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1245/power-word-fortitude",
+                },
+                {
+                    id: "power_word_fortitude_4",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 4,
+                    requiresLevel: 36,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 32 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 32.",
+                    ],
+                    spentResource: 745,
+                    trainingCost: 14000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2791/power-word-fortitude",
+                },
+                {
+                    id: "power_word_fortitude_5",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 5,
+                    requiresLevel: 48,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 43 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 43.",
+                    ],
+                    spentResource: 1170,
+                    trainingCost: 28000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10937/power-word-fortitude",
+                },
+                {
+                    id: "power_word_fortitude_6",
+                    ...abilityMasterData.vanilla.Priest.power_word_fortitude,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "Power infuses the target, increasing their Stamina by 54 for 30 min.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 54.",
+                    ],
+                    spentResource: 1695,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10938/power-word-fortitude",
+                },
+                {
+                    id: "power_word_shield_1",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 1,
+                    requiresLevel: 6,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            6: 44, 7: 45, 8: 46, 9: 47,
+                            };
+                            return values[level] ?? 48; // 10+ = 48
+                        }
+                    },
+                    spentResource: 45,
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=17/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_2",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 2,
+                    requiresLevel: 12,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            12: 88, 13: 90, 14: 91, 15: 92, 16: 93,
+                            };
+                            return values[level] ?? 94; // 17+ = 94
+                        }
+                    },
+                    spentResource: 80,
+                    trainingCost: 800,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=592/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_3",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 3,
+                    requiresLevel: 18,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            18: 158, 19: 160, 20: 162, 21: 163, 22: 165,
+                            };
+                            return values[level] ?? 166; // 23+ = 166
+                        }
+                    },
+                    spentResource: 130,
+                    trainingCost: 2000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=600/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_4",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 4,
+                    requiresLevel: 24,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            24: 234, 25: 236, 26: 238, 27: 240, 28: 242,
+                            };
+                            return values[level] ?? 244; // 29+ = 244
+                        }
+                    },
+                    spentResource: 175,
+                    trainingCost: 5000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=3747/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_5",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 5,
+                    requiresLevel: 30,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            30: 301, 31: 304, 32: 306, 33: 308, 34: 311,
+                            };
+                            return values[level] ?? 313; // 35+ = 313
+                        }
+                    },
+                    spentResource: 210,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6065/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_6",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 6,
+                    requiresLevel: 36,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            36: 381, 37: 384, 38: 387, 39: 389, 40: 392,
+                            };
+                            return values[level] ?? 394; // 41+ = 394
+                        }
+                    },
+                    spentResource: 250,
+                    trainingCost: 14000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6066/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_7",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 7,
+                    requiresLevel: 42,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            42: 484, 43: 487, 44: 490, 45: 493, 46: 496,
+                            };
+                            return values[level] ?? 499; // 47+ = 499
+                        }
+                    },
+                    spentResource: 300,
+                    trainingCost: 22000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10898/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_8",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 8,
+                    requiresLevel: 48,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            48: 605, 49: 609, 50: 612, 51: 616, 52: 619,
+                            };
+                            return values[level] ?? 622; // 53+ = 622
+                        }
+                    },
+                    spentResource: 355,
+                    trainingCost: 28000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10899/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_9",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 9,
+                    requiresLevel: 54,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing {{value}} damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    scaling: {
+                        value: (level) => {
+                            const values = {
+                            54: 763, 55: 767, 56: 771, 57: 775, 58: 779,
+                            };
+                            return values[level] ?? 783; // 59+ = 783
+                        }
+                    },
+                    spentResource: 425,
+                    trainingCost: 40000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10900/power-word-shield",
+                },
+                {
+                    id: "power_word_shield_10",
+                    ...abilityMasterData.vanilla.Priest.power_word_shield,
+                    rank: 10,
+                    requiresLevel: 60,
+                    description: [
+                        "Draws on the soul of the party member to shield them, absorbing 942 damage.  Lasts 30 sec.  While the shield holds, spellcasting will not be interrupted by damage.  Once shielded, the target cannot be shielded again for 15 sec.",
+                    ],
+                    buffText: [
+                        "Absorbs damage.",
+                    ],
+                    spentResource: 500,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10901/power-word-shield",
+                },
+                {
+                    id: "prayer_of_fortitude_1",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_fortitude,
+                    rank: 1,
+                    requiresLevel: 48,
+                    description: [
+                        "Power infuses the target's party, increasing their Stamina by 43 for 1 hour.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 43.",
+                    ],
+                    spentResource: 2600,
+                    reagent: "Holy Candle",
+                    taughtBy: "Codex: Prayer of Fortitude",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=21562/prayer-of-fortitude",
+                },
+                {
+                    id: "prayer_of_fortitude_2",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_fortitude,
+                    rank: 2,
+                    requiresLevel: 60,
+                    description: [
+                        "Power infuses the target's party, increasing their Stamina by 54 for 1 hour.",
+                    ],
+                    buffText: [
+                        "Increases Stamina by 54.",
+                    ],
+                    spentResource: 3400,
+                    reagent: "Sacred Candle",
+                    taughtBy: "Codex: Prayer of Fortitude II",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=21564/prayer-of-fortitude",
+                },
+                {
+                    id: "prayer_of_spirit_1",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_spirit,
+                    rank: 1,
+                    requiresLevel: 60,
+                    description: [
+                        "Power infuses the target's party, increasing their Spirit by 40 for 1 hour.",
+                    ],
+                    buffText: [
+                        "Increases Spirit by 40.",
+                    ],
+                    spentResource: 1940,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=27681/prayer-of-spirit",
+                },
+                {
+                    id: "shackle_undead_1",
+                    ...abilityMasterData.vanilla.Priest.shackle_undead,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Shackles the target undead enemy for up to 30 sec.  The shackled unit is unable to move, attack or cast spells.  Any damage caused will release the target.  Only one target can be shackled at a time.",
+                    ],
+                    debuffText: [
+                        "Shackled.",
+                    ],
+                    spentResource: 90,
+                    duration: 30,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9484/shackle-undead",
+                },
+                {
+                    id: "shackle_undead_2",
+                    ...abilityMasterData.vanilla.Priest.shackle_undead,
+                    rank: 2,
+                    requiresLevel: 40,
+                    description: [
+                        "Shackles the target undead enemy for up to 40 sec.  The shackled unit is unable to move, attack or cast spells.  Any damage caused will release the target.  Only one target can be shackled at a time.",
+                    ],
+                    debuffText: [
+                        "Shackled.",
+                    ],
+                    spentResource: 120,
+                    duration: 40,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9485/shackle-undead",
+                },
+                {
+                    id: "shackle_undead_3",
+                    ...abilityMasterData.vanilla.Priest.shackle_undead,
+                    rank: 3,
+                    requiresLevel: 60,
+                    description: [
+                        "Shackles the target undead enemy for up to 50 sec.  The shackled unit is unable to move, attack or cast spells.  Any damage caused will release the target.  Only one target can be shackled at a time.",
+                    ],
+                    debuffText: [
+                        "Shackled.",
+                    ],
+                    spentResource: 150,
+                    duration: 50,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10955/shackle-undead",
+                },
+                {
+                    id: "starshards_1",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 84 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "84 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 50,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10797/starshards",
+                },
+                {
+                    id: "starshards_2",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 2,
+                    requiresLevel: 18,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 162 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "162 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 85,
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19296/starshards",
+                },
+                {
+                    id: "starshards_3",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 3,
+                    requiresLevel: 26,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 288 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "288 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 140,
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19299/starshards",
+                },
+                {
+                    id: "starshards_4",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 4,
+                    requiresLevel: 34,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 414 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "414 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 190,
+                    trainingCost: 600,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19302/starshards",
+                },
+                {
+                    id: "starshards_5",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 5,
+                    requiresLevel: 42,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 570 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "570 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 245,
+                    trainingCost: 1100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19303/starshards",
+                },
+                {
+                    id: "starshards_6",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 6,
+                    requiresLevel: 50,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 756 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "756 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 300,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19304/starshards",
+                },
+                {
+                    id: "starshards_7",
+                    ...abilityMasterData.vanilla.Priest.starshards,
+                    rank: 7,
+                    requiresLevel: 58,
+                    description: [
+                        "Rains starshards down on the enemy target's head, causing 936 Arcane damage over 6 sec.",
+                    ],
+                    debuffText: [
+                        "936 Arcane damage over 6 sec.",
+                    ],
+                    spentResource: 350,
+                    trainingCost: 2200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19305/starshards",
+                },
             ],
             // priest - vanilla
             Holy: [
-
+                {
+                    id: "abolish_disease",
+                    ...abilityMasterData.vanilla.Priest.abolish_disease,
+                    rank: null,
+                    requiresLevel: 32,
+                    description: [
+                        "Attempts to cure 1 disease effect on the target, and 1 more disease effect every 5 seconds for 20 sec.",
+                    ],
+                    buffText: [
+                        "Attempts to dispel 1 disease every 5 seconds.",
+                    ],
+                    trainingCost: 11000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=552/abolish-disease",
+                },
+                {
+                    id: "cure_disease",
+                    ...abilityMasterData.vanilla.Priest.cure_disease,
+                    rank: null,
+                    requiresLevel: 14,
+                    description: [
+                        "Removes 1 disease from the friendly target.",
+                    ],
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=528/cure-disease",
+                },
+                {
+                    id: "desperate_prayer_1",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            10: 134, 11: 136, 12: 138, 13: 141, 14: 143, 15: 146
+                            };
+                            return values[level] ?? 148; // 16+ = 148
+                        },
+                        max: (level) => {
+                            const values = {
+                            10: 170, 11: 173, 12: 175, 13: 178, 14: 180, 15: 182
+                            };
+                            return values[level] ?? 185; // 16+ = 185
+                        }
+                    },
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=13908/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_2",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 2,
+                    requiresLevel: 18,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            18: 263, 19: 266, 20: 269, 21: 273, 22: 276, 23: 280
+                            };
+                            return values[level] ?? 283; // 24+ = 283
+                        },
+                        max: (level) => {
+                            const values = {
+                            18: 325, 19: 329, 20: 332, 21: 336, 22: 339, 23: 342
+                            };
+                            return values[level] ?? 346; // 24+ = 346
+                        }
+                    },
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19236/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_3",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 3,
+                    requiresLevel: 26,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            26: 447, 27: 451, 28: 456, 29: 460, 30: 465, 31: 469
+                            };
+                            return values[level] ?? 570; // 32+ = 474
+                        },
+                        max: (level) => {
+                            const values = {
+                            26: 543, 27: 548, 28: 552, 29: 557, 30: 561, 31: 566
+                            };
+                            return values[level] ?? 570; // 32+ = 570
+                        }
+                    },
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19238/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_4",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 4,
+                    requiresLevel: 34,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            34: 588, 35: 593, 36: 598, 37: 603, 38: 609, 39: 614
+                            };
+                            return values[level] ?? 619; // 40+ = 619
+                        },
+                        max: (level) => {
+                            const values = {
+                            34: 708, 35: 714, 36: 719, 37: 724, 38: 730, 39: 735
+                            };
+                            return values[level] ?? 740; // 40+ = 740
+                        }
+                    },
+                    trainingCost: 600,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19240/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_5",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 5,
+                    requiresLevel: 42,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            42: 834, 43: 840, 44: 846, 45: 853, 46: 859, 47: 866
+                            };
+                            return values[level] ?? 872; // 48+ = 872
+                        },
+                        max: (level) => {
+                            const values = {
+                            42: 994, 43: 1001, 44: 1007, 45: 1014, 46: 1020, 47: 1026
+                            };
+                            return values[level] ?? 1033; // 48+ = 1033
+                        }
+                    },
+                    trainingCost: 1100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19241/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_6",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 6,
+                    requiresLevel: 50,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            50: 1101, 51: 1108, 52: 1115, 53: 1123, 54: 1130, 55: 1138
+                            };
+                            return values[level] ?? 1145; // 56+ = 1145
+                        },
+                        max: (level) => {
+                            const values = {
+                            50: 1305, 51: 1313, 52: 1320, 53: 1328, 54: 1335, 55: 1342
+                            };
+                            return values[level] ?? 1350; // 56+ = 1350
+                        }
+                    },
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19242/desperate-prayer",
+                },
+                {
+                    id: "desperate_prayer_7",
+                    ...abilityMasterData.vanilla.Priest.desperate_prayer,
+                    rank: 7,
+                    requiresLevel: 58,
+                    description: [
+                        "Instantly heals the caster for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            58: 1324, 59: 1332
+                            };
+                            return values[level] ?? 1340; // 60 = 1340
+                        },
+                        max: (level) => {
+                            const values = {
+                            58: 1562, 59: 1571
+                            };
+                            return values[level] ?? 1579; // 60 = 1579
+                        }
+                    },
+                    trainingCost: 2200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19243/desperate-prayer",
+                },
+                {
+                    id: "fear_ward",
+                    ...abilityMasterData.vanilla.Priest.fear_ward,
+                    rank: null,
+                    requiresLevel: 20,
+                    description: [
+                        "Wards the friendly target against Fear.  The next Fear effect used against the target will fail, using up the ward.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Warded against Fear.",
+                    ],
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6346/fear-ward",
+                },
+                {
+                    id: "heal_1",
+                    ...abilityMasterData.vanilla.Priest.heal,
+                    rank: 1,
+                    requiresLevel: 16,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            16: 295, 17: 297, 18: 299, 19: 302, 20: 304,
+                            };
+                            return values[level] ?? 307; // 21+ = 307
+                        },
+                        max: (level) => {
+                            const values = {
+                            16: 341, 17: 344, 18: 346, 19: 349, 20: 351,
+                            };
+                            return values[level] ?? 353; // 21+ = 353
+                        }
+                    },
+                    spentResource: 155,
+                    trainingCost: 1600,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2054/heal",
+                },
+                {
+                    id: "heal_2",
+                    ...abilityMasterData.vanilla.Priest.heal,
+                    rank: 2,
+                    requiresLevel: 22,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            22: 429, 23: 432, 24: 435, 25: 438, 26: 441,
+                            };
+                            return values[level] ?? 445; // 27+ = 445
+                        },
+                        max: (level) => {
+                            const values = {
+                            22: 491, 23: 495, 24: 498, 25: 501, 26: 504,
+                            };
+                            return values[level] ?? 507; // 27+ = 507
+                        }
+                    },
+                    spentResource: 205,
+                    trainingCost: 4000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2055/heal",
+                },
+                {
+                    id: "heal_3",
+                    ...abilityMasterData.vanilla.Priest.heal,
+                    rank: 3,
+                    requiresLevel: 28,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            28: 566, 29: 570, 30: 574, 31: 578, 32: 582,
+                            };
+                            return values[level] ?? 586; // 33+ = 586
+                        },
+                        max: (level) => {
+                            const values = {
+                            28: 642, 29: 646, 30: 650, 31: 654, 32: 658,
+                            };
+                            return values[level] ?? 662; // 33+ = 662
+                        }
+                    },
+                    spentResource: 255,
+                    trainingCost: 8000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6063/heal",
+                },
+                {
+                    id: "lesser_heal_1",
+                    ...abilityMasterData.vanilla.Priest.lesser_heal,
+                    rank: 1,
+                    requiresLevel: 1,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            1: 46, 2: 46,
+                            };
+                            return values[level] ?? 47; // 3+ = 47
+                        },
+                        max: (level) => {
+                            const values = {
+                            1: 56, 2: 57,
+                            };
+                            return values[level] ?? 58; // 3+ = 58
+                        }
+                    },
+                    castTime: 1.5,
+                    spentResource: 30,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2050/lesser-heal",
+                },
+                {
+                    id: "lesser_heal_2",
+                    ...abilityMasterData.vanilla.Priest.lesser_heal,
+                    rank: 2,
+                    requiresLevel: 4,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            4: 71, 5: 72, 6: 73, 7: 74, 8: 75,
+                            };
+                            return values[level] ?? 76; // 9+ = 76
+                        },
+                        max: (level) => {
+                            const values = {
+                            4: 85, 5: 87, 6: 88, 7: 89, 8: 90,
+                            };
+                            return values[level] ?? 91; // 9+ = 91
+                        }
+                    },
+                    castTime: 2,
+                    spentResource: 45,
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2052/lesser-heal",
+                },
+                {
+                    id: "lesser_heal_3",
+                    ...abilityMasterData.vanilla.Priest.lesser_heal,
+                    rank: 3,
+                    requiresLevel: 10,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            10: 135, 11: 136, 12: 138, 13: 139, 14: 141,
+                            };
+                            return values[level] ?? 143; // 15+ = 143
+                        },
+                        max: (level) => {
+                            const values = {
+                            10: 157, 11: 159, 12: 161, 13: 162, 14: 164,
+                            };
+                            return values[level] ?? 165; // 15+ = 165
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 75,
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2053/lesser-heal",
+                },
+                {
+                    id: "renew_1",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 1,
+                    requiresLevel: 8,
+                    description: [
+                        "Heals the target of 45 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 9 damage every 3 seconds.",
+                    ],
+                    spentResource: 30,
+                    trainingCost: 200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=139/renew",
+                },
+                {
+                    id: "renew_2",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 2,
+                    requiresLevel: 14,
+                    description: [
+                        "Heals the target of 100 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 20 damage every 3 seconds.",
+                    ],
+                    spentResource: 65,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6074/renew",
+                },
+                {
+                    id: "renew_3",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 3,
+                    requiresLevel: 20,
+                    description: [
+                        "Heals the target of 175 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 35 damage every 3 seconds.",
+                    ],
+                    spentResource: 105,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6075/renew",
+                },
+                {
+                    id: "renew_4",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 4,
+                    requiresLevel: 26,
+                    description: [
+                        "Heals the target of 245 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 49 damage every 3 seconds.",
+                    ],
+                    spentResource: 140,
+                    trainingCost: 6000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6076/renew",
+                },
+                {
+                    id: "renew_5",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 5,
+                    requiresLevel: 32,
+                    description: [
+                        "Heals the target of 315 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 63 damage every 3 seconds.",
+                    ],
+                    spentResource: 170,
+                    trainingCost: 11000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6077/renew",
+                },
+                {
+                    id: "renew_6",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 6,
+                    requiresLevel: 38,
+                    description: [
+                        "Heals the target of 400 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 80 damage every 3 seconds.",
+                    ],
+                    spentResource: 205,
+                    trainingCost: 16000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6078/renew",
+                },
+                {
+                    id: "renew_7",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 7,
+                    requiresLevel: 44,
+                    description: [
+                        "Heals the target of 510 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 102 damage every 3 seconds.",
+                    ],
+                    spentResource: 250,
+                    trainingCost: 24000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10927/renew",
+                },
+                {
+                    id: "renew_8",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 8,
+                    requiresLevel: 50,
+                    description: [
+                        "Heals the target of 650 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 130 damage every 3 seconds.",
+                    ],
+                    spentResource: 305,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10928/renew",
+                },
+                {
+                    id: "renew_9",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 9,
+                    requiresLevel: 56,
+                    description: [
+                        "Heals the target of 810 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 162 damage every 3 seconds.",
+                    ],
+                    spentResource: 365,
+                    trainingCost: 42000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10929/renew",
+                },
+                {
+                    id: "renew_10",
+                    ...abilityMasterData.vanilla.Priest.renew,
+                    rank: 10,
+                    requiresLevel: 60,
+                    description: [
+                        "Heals the target of 970 damage over 15 sec.",
+                    ],
+                    buffText: [
+                        "Healing 194 damage every 3 seconds.",
+                    ],
+                    spentResource: 410,
+                    taughtBy: "Codex of Renew X",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=25315/renew",
+                },
+                {
+                    id: "resurrection_1",
+                    ...abilityMasterData.vanilla.Priest.resurrection,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "Brings a dead player back to life with 70 health and 135 mana.  Cannot be cast when in combat.",
+                    ],
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2006/resurrection",
+                },
+                {
+                    id: "resurrection_2",
+                    ...abilityMasterData.vanilla.Priest.resurrection,
+                    rank: 2,
+                    requiresLevel: 22,
+                    description: [
+                        "Brings a dead player back to life with 160 health and 300 mana.  Cannot be cast when in combat.",
+                    ],
+                    trainingCost: 4000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2010/resurrection",
+                },
+                {
+                    id: "resurrection_3",
+                    ...abilityMasterData.vanilla.Priest.resurrection,
+                    rank: 3,
+                    requiresLevel: 34,
+                    description: [
+                        "Brings a dead player back to life with 300 health and 520 mana.  Cannot be cast when in combat.",
+                    ],
+                    trainingCost: 12000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10880/resurrection",
+                },
+                {
+                    id: "resurrection_4",
+                    ...abilityMasterData.vanilla.Priest.resurrection,
+                    rank: 4,
+                    requiresLevel: 46,
+                    description: [
+                        "Brings a dead player back to life with 500 health and 750 mana.  Cannot be cast when in combat.",
+                    ],
+                    trainingCost: 26000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10881/resurrection",
+                },
+                {
+                    id: "resurrection_5",
+                    ...abilityMasterData.vanilla.Priest.resurrection,
+                    rank: 5,
+                    requiresLevel: 58,
+                    description: [
+                        "Brings a dead player back to life with 750 health and 1000 mana.  Cannot be cast when in combat.",
+                    ],
+                    trainingCost: 44000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=20770/resurrection",
+                },
             ],
             // priest - vanilla
             Shadow: [
-
+                {
+                    id: "devouring_plague_1",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Afflicts the target with a disease that causes 152 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 19 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 215,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2944/devouring-plague",
+                },
+                {
+                    id: "devouring_plague_2",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 2,
+                    requiresLevel: 28,
+                    description: [
+                        "Afflicts the target with a disease that causes 272 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 34 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 350,
+                    trainingCost: 400,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19276/devouring-plague",
+                },
+                {
+                    id: "devouring_plague_3",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 3,
+                    requiresLevel: 36,
+                    description: [
+                        "Afflicts the target with a disease that causes 400 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 50 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 495,
+                    trainingCost: 700,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19277/devouring-plague",
+                },
+                {
+                    id: "devouring_plague_4",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 4,
+                    requiresLevel: 44,
+                    description: [
+                        "Afflicts the target with a disease that causes 544 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 68 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 645,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19278/devouring-plague",
+                },
+                {
+                    id: "devouring_plague_5",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 5,
+                    requiresLevel: 52,
+                    description: [
+                        "Afflicts the target with a disease that causes 712 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 89 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 810,
+                    trainingCost: 1900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19279/devouring-plague",
+                },
+                {
+                    id: "devouring_plague_6",
+                    ...abilityMasterData.vanilla.Priest.devouring_plague,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "Afflicts the target with a disease that causes 904 Shadow damage over 24 sec.  Damage caused by the Devouring Plague heals the caster.",
+                    ],
+                    debuffText: [
+                        "Causes 113 damage every 3 seconds, healing the caster.",
+                    ],
+                    spentResource: 985,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19280/devouring-plague",
+                },
+                {
+                    id: "fade_1",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 1,
+                    requiresLevel: 8,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 40,
+                    trainingCost: 200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=586/fade",
+                },
+                {
+                    id: "fade_2",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 2,
+                    requiresLevel: 20,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.  More effective than Fade (rank 1).",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 75,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9578/fade",
+                },
+                {
+                    id: "fade_3",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 3,
+                    requiresLevel: 30,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.  More effective than Fade (rank 2).",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 125,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9579/fade",
+                },
+                {
+                    id: "fade_4",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 4,
+                    requiresLevel: 40,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.  More effective than Fade (rank 3).",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 175,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9592/fade",
+                },
+                {
+                    id: "fade_5",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 5,
+                    requiresLevel: 50,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.  More effective than Fade (rank 4).",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 225,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10941/fade",
+                },
+                {
+                    id: "fade_6",
+                    ...abilityMasterData.vanilla.Priest.fade,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "Fade out, discouraging enemies from attacking you for 10 sec.  More effective than Fade (rank 5).",
+                    ],
+                    buffText: [
+                        "Reduced threat level.",
+                    ],
+                    spentResource: 275,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10942/fade",
+                },
+                {
+                    id: "hex_of_weakness_1",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 2 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 2 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 35,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9035/hex-of-weakness",
+                },
+                {
+                    id: "hex_of_weakness_2",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 2,
+                    requiresLevel: 20,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 4 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 4 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 55,
+                    trainingCost: 150,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19281/hex-of-weakness",
+                },
+                {
+                    id: "hex_of_weakness_3",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 3,
+                    requiresLevel: 30,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 7 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 7 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 90,
+                    trainingCost: 500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19282/hex-of-weakness",
+                },
+                {
+                    id: "hex_of_weakness_4",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 4,
+                    requiresLevel: 40,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 11 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 11 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 130,
+                    trainingCost: 900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19283/hex-of-weakness",
+                },
+                {
+                    id: "hex_of_weakness_5",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 5,
+                    requiresLevel: 50,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 15 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 15 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 180,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19284/hex-of-weakness",
+                },
+                {
+                    id: "hex_of_weakness_6",
+                    ...abilityMasterData.vanilla.Priest.hex_of_weakness,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "Weakens the target enemy, reducing damage caused by 20 and reducing the effectiveness of any healing by 20%.  Lasts 2 min.",
+                    ],
+                    debuffText: [
+                        "Physical damage done reduced by 20 and healing effectiveness reduced by 20%.",
+                    ],
+                    spentResource: 240,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19285/hex-of-weakness",
+                },
+                {
+                    id: "mind_soothe_1",
+                    ...abilityMasterData.vanilla.Priest.mind_soothe,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Soothes the target, reducing the range at which it will attack you by 10 yards.  Only affects Humanoid targets level 40 or lower.  Lasts 15 sec.",
+                    ],
+                    debuffText: [
+                        "Reduced distance at which target will attack.",
+                    ],
+                    spentResource: 50,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=453/mind-soothe",
+                },
+                {
+                    id: "mind_soothe_2",
+                    ...abilityMasterData.vanilla.Priest.mind_soothe,
+                    rank: 2,
+                    requiresLevel: 36,
+                    description: [
+                        "Soothes the target, reducing the range at which it will attack you by 10 yards.  Only affects Humanoid targets level 55 or lower.  Lasts 15 sec.",
+                    ],
+                    debuffText: [
+                        "Reduced distance at which target will attack.",
+                    ],
+                    spentResource: 70,
+                    trainingCost: 14000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8192/mind-soothe",
+                },
+                {
+                    id: "mind_soothe_3",
+                    ...abilityMasterData.vanilla.Priest.mind_soothe,
+                    rank: 3,
+                    requiresLevel: 52,
+                    description: [
+                        "Soothes the target, reducing the range at which it will attack you by 10 yards.  Only affects Humanoid targets level 70 or lower.  Lasts 15 sec.",
+                    ],
+                    debuffText: [
+                        "Reduced distance at which target will attack.",
+                    ],
+                    spentResource: 90,
+                    trainingCost: 38000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10953/mind-soothe",
+                },
+                {
+                    id: "mind_vision_1",
+                    ...abilityMasterData.vanilla.Priest.mind_vision,
+                    rank: 1,
+                    requiresLevel: 22,
+                    description: [
+                        "Allows the caster to see through the target's eyes for 1 min.",
+                    ],
+                    buffText: [
+                        "Sight granted through target's eyes.",
+                    ],
+                    range: 100,
+                    spentResource: 65,
+                    trainingCost: 4000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2096/mind-vision",
+                },
+                {
+                    id: "mind_vision_2",
+                    ...abilityMasterData.vanilla.Priest.mind_vision,
+                    rank: 2,
+                    requiresLevel: 44,
+                    description: [
+                        "Allows the caster to see through the target's eyes for 1 min.  Will not work if the target is in another instance or on another continent.",
+                    ],
+                    buffText: [
+                        "Sight granted through target's eyes.",
+                    ],
+                    range: 50000,  // "Unlimited range"
+                    spentResource: 150,
+                    trainingCost: 24000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10909/mind-vision",
+                },
+                {
+                    id: "prayer_of_shadow_protection_1",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_shadow_protection,
+                    rank: 1,
+                    requiresLevel: 56,
+                    description: [
+                        "Power infuses the target's party, increasing their Shadow resistance by 60 for 20 min.",
+                    ],
+                    buffText: [
+                        "Increases Shadow Resistance by 60.",
+                    ],
+                    spentResource: 1300,
+                    taughtBy: "Codex: Prayer of Shadow Protection",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=27683/prayer-of-shadow-protection",
+                },
+                {
+                    id: "psychic_scream_1",
+                    ...abilityMasterData.vanilla.Priest.psychic_scream,
+                    rank: 1,
+                    requiresLevel: 14,
+                    description: [
+                        "The caster lets out a psychic scream, causing 2 enemies within 8 yards to flee for 8 sec.  Damage caused may interrupt the effect.",
+                    ],
+                    debuffText: [
+                        "Running in Fear.",
+                    ],
+                    spentResource: 100,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8122/psychic-scream",
+                },
+                {
+                    id: "psychic_scream_2",
+                    ...abilityMasterData.vanilla.Priest.psychic_scream,
+                    rank: 2,
+                    requiresLevel: 28,
+                    description: [
+                        "The caster lets out a psychic scream, causing 3 enemies within 8 yards to flee for 8 sec.  Damage caused may interrupt the effect.",
+                    ],
+                    debuffText: [
+                        "Running in Fear.",
+                    ],
+                    spentResource: 140,
+                    trainingCost: 8000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8124/psychic-scream",
+                },
+                {
+                    id: "psychic_scream_3",
+                    ...abilityMasterData.vanilla.Priest.psychic_scream,
+                    rank: 3,
+                    requiresLevel: 42,
+                    description: [
+                        "The caster lets out a psychic scream, causing 4 enemies within 8 yards to flee for 8 sec.  Damage caused may interrupt the effect.",
+                    ],
+                    debuffText: [
+                        "Running in Fear.",
+                    ],
+                    spentResource: 180,
+                    trainingCost: 22000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10888/psychic-scream",
+                },
+                {
+                    id: "psychic_scream_4",
+                    ...abilityMasterData.vanilla.Priest.psychic_scream,
+                    rank: 4,
+                    requiresLevel: 56,
+                    description: [
+                        "The caster lets out a psychic scream, causing 5 enemies within 8 yards to flee for 8 sec.  Damage caused may interrupt the effect.",
+                    ],
+                    debuffText: [
+                        "Running in Fear.",
+                    ],
+                    spentResource: 210,
+                    trainingCost: 42000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10890/psychic-scream",
+                },
+                {
+                    id: "shadow_protection_1",
+                    ...abilityMasterData.vanilla.Priest.shadow_protection,
+                    rank: 1,
+                    requiresLevel: 30,
+                    description: [
+                        "Increases the target's resistance to Shadow spells by 30 for 10 min.",
+                    ],
+                    buffText: [
+                        "Shadow resistance increased by 30.",
+                    ],
+                    spentResource: 250,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=976/shadow-protection",
+                },
+                {
+                    id: "shadow_protection_2",
+                    ...abilityMasterData.vanilla.Priest.shadow_protection,
+                    rank: 2,
+                    requiresLevel: 42,
+                    description: [
+                        "Increases the target's resistance to Shadow spells by 45 for 10 min.",
+                    ],
+                    buffText: [
+                        "Shadow resistance increased by 45.",
+                    ],
+                    spentResource: 450,
+                    trainingCost: 22000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10957/shadow-protection",
+                },
+                {
+                    id: "shadow_protection_3",
+                    ...abilityMasterData.vanilla.Priest.shadow_protection,
+                    rank: 3,
+                    requiresLevel: 56,
+                    description: [
+                        "Increases the target's resistance to Shadow spells by 60 for 10 min.",
+                    ],
+                    buffText: [
+                        "Shadow resistance increased by 60.",
+                    ],
+                    spentResource: 650,
+                    trainingCost: 42000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10958/shadow-protection",
+                },
+                {
+                    id: "shadow_word_pain_1",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 1,
+                    requiresLevel: 4,
+                    description: [
+                        "A word of darkness that causes 30 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "5 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 25,
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=589/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_2",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 2,
+                    requiresLevel: 10,
+                    description: [
+                        "A word of darkness that causes 66 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "11 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 50,
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=594/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_3",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 3,
+                    requiresLevel: 18,
+                    description: [
+                        "A word of darkness that causes 132 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "22 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 95,
+                    trainingCost: 2000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=970/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_4",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 4,
+                    requiresLevel: 26,
+                    description: [
+                        "A word of darkness that causes 234 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "39 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 155,
+                    trainingCost: 6000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=992/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_5",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 5,
+                    requiresLevel: 34,
+                    description: [
+                        "A word of darkness that causes 366 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "61 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 230,
+                    trainingCost: 12000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2767/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_6",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 6,
+                    requiresLevel: 42,
+                    description: [
+                        "A word of darkness that causes 510 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "85 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 305,
+                    trainingCost: 22000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10892/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_7",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 7,
+                    requiresLevel: 50,
+                    description: [
+                        "A word of darkness that causes 672 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "112 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 385,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10893/shadow-word-pain",
+                },
+                {
+                    id: "shadow_word_pain_8",
+                    ...abilityMasterData.vanilla.Priest.shadow_word_pain,
+                    rank: 8,
+                    requiresLevel: 58,
+                    description: [
+                        "A word of darkness that causes 852 Shadow damage over 18 sec.",
+                    ],
+                    debuffText: [
+                        "142 Shadow damage every 3 seconds.",
+                    ],
+                    spentResource: 470,
+                    trainingCost: 44000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10894/shadow-word-pain",
+                },
+                {
+                    id: "shadowguard_1",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 20 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 20 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 50,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=18137/shadowguard",
+                },
+                {
+                    id: "shadowguard_2",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 2,
+                    requiresLevel: 28,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 35 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 35 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 85,
+                    trainingCost: 400,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19308/shadowguard",
+                },
+                {
+                    id: "shadowguard_3",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 3,
+                    requiresLevel: 36,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 51 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 51 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 120,
+                    trainingCost: 700,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19309/shadowguard",
+                },
+                {
+                    id: "shadowguard_4",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 4,
+                    requiresLevel: 44,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 70 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 70 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 160,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19310/shadowguard",
+                },
+                {
+                    id: "shadowguard_5",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 5,
+                    requiresLevel: 52,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 90 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 90 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 200,
+                    trainingCost: 1900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19311/shadowguard",
+                },
+                {
+                    id: "shadowguard_6",
+                    ...abilityMasterData.vanilla.Priest.shadowguard,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "The caster is surrounded by shadows.  When a spell, melee or ranged attack hits the caster, the attacker will be struck for 116 Shadow damage.  Attackers can only be damaged once every few seconds.  This damage causes no threat.  3 charges.  Lasts 10 min.",
+                    ],
+                    buffText: [
+                        "Causes 116 Shadow damage to attacker on hit.  This damage causes no threat.  3 charges.",
+                    ],
+                    spentResource: 250,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19312/shadowguard",
+                },
+                {
+                    id: "touch_of_weakness_1",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "The next melee attack against the caster will cause 8 Shadow damage and reduce the damage caused by the attacker by 2 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 25,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2652/touch-of-weakness",
+                },
+                {
+                    id: "touch_of_weakness_2",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 2,
+                    requiresLevel: 20,
+                    description: [
+                        "The next melee attack against the caster will cause 15 Shadow damage and reduce the damage caused by the attacker by 4 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 45,
+                    trainingCost: 150,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19261/touch-of-weakness",
+                },
+                {
+                    id: "touch_of_weakness_3",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 3,
+                    requiresLevel: 30,
+                    description: [
+                        "The next melee attack against the caster will cause 24 Shadow damage and reduce the damage caused by the attacker by 7 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 75,
+                    trainingCost: 500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19262/touch-of-weakness",
+                },
+                {
+                    id: "touch_of_weakness_4",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 4,
+                    requiresLevel: 40,
+                    description: [
+                        "The next melee attack against the caster will cause 35 Shadow damage and reduce the damage caused by the attacker by 11 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 105,
+                    trainingCost: 900,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19264/touch-of-weakness",
+                },
+                {
+                    id: "touch_of_weakness_5",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 5,
+                    requiresLevel: 50,
+                    description: [
+                        "The next melee attack against the caster will cause 48 Shadow damage and reduce the damage caused by the attacker by 15 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 145,
+                    trainingCost: 1500,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19265/touch-of-weakness",
+                },
+                {
+                    id: "touch_of_weakness_6",
+                    ...abilityMasterData.vanilla.Priest.touch_of_weakness,
+                    rank: 6,
+                    requiresLevel: 60,
+                    description: [
+                        "The next melee attack against the caster will cause 64 Shadow damage and reduce the damage caused by the attacker by 20 for 2 min.",
+                    ],
+                    buffText: [
+                        "The next damaging melee attack against you will damage and weaken the target.",
+                    ],
+                    spentResource: 195,
+                    trainingCost: 2300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=19266/touch-of-weakness",
+                },
             ],
             // priest - vanilla
             OTHER: [
