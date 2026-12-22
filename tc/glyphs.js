@@ -47,7 +47,7 @@ function initCurrentGlyphs() {
 function positionGlyphTooltip(tooltip, cursorX, cursorY) {
     const offset = 14;
     const margin = 8;
-    const preferredWidth = 288;
+    const preferredWidth = 340;
 
     const left = cursorX + offset;
     const maxWidth = Math.max(120, Math.min(preferredWidth, window.innerWidth - left - margin));
@@ -423,7 +423,8 @@ function selectGlyph(glyphType, slotIndex, glyphData) {
 
     const tooltipDiv = document.createElement("div");
     tooltipDiv.setAttribute("data-glyph-tooltip", "");
-    tooltipDiv.className = "hidden fixed z-50 p-2 bg-black border border-gray-600 rounded text-sm shadow-lg pointer-events-none";
+    tooltipDiv.className = "hidden fixed z-50 p-2 metal-frame rounded text-sm pointer-events-none";
+    tooltipDiv.style.cssText = "width:max-content;min-width:160px;max-width:340px;background:rgba(5,5,8,0.85)";
     tooltipDiv.innerHTML = getGlyphTooltip(glyphData, typeKey, currentState.class);
 
     slot.appendChild(img);
