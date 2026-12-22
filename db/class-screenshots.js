@@ -14,9 +14,9 @@ const CLASS_SCREENSHOTS = Object.freeze({
         forever: ['1138465-hunter.jpg', '1040831-hunter.jpg', '1076491-hunter.jpg'],
     },
     Mage: {
-        vanilla: ['1074886-mage.jpg', '1173459-mage.jpg'],
+        vanilla: ['1349346-mage.jpg', '1074886-mage.jpg', '1173459-mage.jpg'],
         tbc: ['1262493-mage.jpg'],
-        wotlk: ['1349346-mage.jpg'],
+        wotlk: [],
         forever: ['1074886-mage.jpg', '1173459-mage.jpg'],
     },
     Paladin: {
@@ -25,7 +25,7 @@ const CLASS_SCREENSHOTS = Object.freeze({
         wotlk: ['1320485-paladin.jpg'],
     },
     Priest: {
-        vanilla: ['1134752-priest.jpg', '1087354-priest.jpg'],
+        vanilla: ['1134752-priest.jpg', '1087354-priest.jpg', '1097344-priest.jpg'],
         tbc: ['1279435-priest.jpg', '1279745-priest.jpg', '1269343-priest.jpg'],
         forever: ['1134752-priest.jpg', '1087354-priest.jpg'],
     },

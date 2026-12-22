@@ -11,6 +11,7 @@ function formatCooldown(cooldown) {
 function getRangeText(range, minRange, maxRange) {
     if (range === null && minRange && maxRange) return `${minRange} - ${maxRange} yd range`;
     if (range === 0) return 'Melee Range';
+    if (range > 200) return 'Unlimited range';
     if (range > 0)   return `${range} yd range`;
     return '';
 }
@@ -116,9 +117,10 @@ function buildActiveRows(ab, classKey, expansion) {
     } else if (ab.isInstant || !ab.castTime) {
         castText = 'Instant'; // 'Instant cast'
     } else if (ab.isChanneled) {
-        castText = `Channeled (${ab.castTime} sec cast)`;
+        const castDur = ab.castTime % 60 === 0 ? `${ab.castTime / 60} min` : `${ab.castTime} sec`;
+        castText = `Channeled (${castDur} cast)`;
     } else {
-        castText = `${ab.castTime} sec cast`;
+        castText = ab.castTime % 60 === 0 ? `${ab.castTime / 60} min cast` : `${ab.castTime} sec cast`;
     }
     const cooldownText = formatCooldown(ab.cooldown);
     lines.push(`<div class="flex justify-between text-sm text-white"><span>${castText}</span><span>${cooldownText}</span></div>`);
@@ -154,9 +156,10 @@ export function buildAbilityTooltip(ab, className, expansion) {
 
     if (ab.description) {
         const raw = Array.isArray(ab.description) ? ab.description.join('<br>') : ab.description;
-        const level = ab.requiresLevel ?? 1;
         let descHtml = raw;
         if (ab.scaling) {
+            const maxLevelByExpansion = { vanilla: 60, tbc: 70, wotlk: 80, cataclysm: 85 };
+            const level = maxLevelByExpansion[expansion] ?? 60;
             for (const [key, fn] of Object.entries(ab.scaling)) {
                 if (typeof fn === 'function') {
                     descHtml = descHtml.replace(new RegExp(`\\{\\{${key}\\}\\}`, 'g'), fn(level) ?? '?');

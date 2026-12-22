@@ -31,7 +31,7 @@ const SCREENSHOTS_BASE = '../assets/db-screenshots/';
 const ICON_BASE = 'https://wow.zamimg.com/images/wow/icons';
 const FALLBACK_ICON = `${ICON_BASE}/medium/inv_misc_questionmark.jpg`;
 const PAGE_SIZE = 50;
-const TOOLTIP_W = 360;
+const TOOLTIP_W = 372;
 const NUMERIC_FILTER_COLS = new Set(['level']);
 const FILTER_OPERATORS = ['>', '>=', '=', '<=', '<'];
 const COL_FIELD_MAP = { level: 'requiresLevel' };
@@ -240,6 +240,10 @@ function buildSpecGrid(className, meta) {
     const iconByName = new Map(masterEntries.map(e => [e.name.toLowerCase(), e.icon]));
 
     // Build name → rank-1 ability lookup for tooltips (baseline + talent abilities)
+    const talentNames = new Set(
+        Object.values(talentClassAbilities[currentExpansion]?.[className] ?? {})
+            .flat().map(ab => ab.name.toLowerCase())
+    );
     const allSpecArrays = [
         ...Object.values(baselineClassAbilities[currentExpansion]?.[className] ?? {}),
         ...Object.values(talentClassAbilities[currentExpansion]?.[className] ?? {}),
@@ -255,7 +259,7 @@ function buildSpecGrid(className, meta) {
         }
     }
 
-    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 bg-black border border-gray-600 rounded text-sm shadow-lg';
+    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 metal-frame rounded text-sm';
 
     return meta.specs.map(specName => {
         const specData = classSpecs[specName] ?? {};
@@ -269,17 +273,20 @@ function buildSpecGrid(className, meta) {
                    ${keyAbilities.map(name => {
                        const icon = iconByName.get(name.toLowerCase());
                        const abData = rank1Map.get(name.toLowerCase());
-                       const tooltipHtml = abData ? buildAbilityTooltip(abData, className, currentExpansion) : '';
+                       const abForTooltip = abData && talentNames.has(name.toLowerCase())
+                           ? { ...abData, type: 'talent' }
+                           : abData;
+                       const tooltipHtml = abForTooltip ? buildAbilityTooltip(abForTooltip, className, currentExpansion) : '';
                        const iconSrc = icon ? iconURL(icon, 'large') : null;
                        return `<li class="flex items-center gap-2">
                            <div data-has-tooltip style="cursor:pointer">
                                ${icon ? metalIcon(icon, 'small', name) : ''}
-                               ${abData ? `<div data-tooltip class="${tooltipCls}" style="width:${TOOLTIP_W}px">${tooltipHtml}</div>` : ''}
+                               ${abData ? `<div data-tooltip class="${tooltipCls}" style="width:max-content;min-width:160px;max-width:${TOOLTIP_W}px;background:rgba(5,5,8,0.85)">${tooltipHtml}</div>` : ''}
                            </div>
                            <div class="relative" data-has-tooltip style="line-height:1.3;cursor:pointer">
                                <span class="text-sm db-item-name">${name}</span>
-                               ${abData ? `<div data-tooltip class="${tooltipCls}" style="width:${TOOLTIP_W}px">
-                                   ${iconSrc ? `<img src="${iconSrc}" alt="${name}" class="w-10 h-10 rounded border border-gray-600 absolute top-0 -left-11 z-50 pointer-events-none">` : ''}
+                               ${abData ? `<div data-tooltip class="${tooltipCls}" style="width:max-content;min-width:160px;max-width:${TOOLTIP_W}px;background:rgba(5,5,8,0.85)">
+                                   ${iconSrc ? `<div class="metal-frame absolute top-0 -left-11 z-50 pointer-events-none" style="width:40px;height:40px;border-radius:3px;overflow:hidden"><img src="${iconSrc}" alt="${name}" style="width:100%;height:100%;object-fit:cover;display:block"></div>` : ''}
                                    <div>${tooltipHtml}</div>
                                </div>` : ''}
                            </div>
@@ -347,22 +354,29 @@ function buildSpellRow(ab) {
     const className = getClassFromHash() ?? '';
     const tooltipHtml = buildAbilityTooltip(ab, className, currentExpansion);
     const iconSrc = iconURL(ab.icon, 'large');
-    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 bg-black border border-gray-600 rounded text-sm shadow-lg';
+    const tooltipCls = 'hidden fixed z-[9999] pointer-events-none p-2 metal-frame rounded text-sm';
+    const raceReq = ab.requiresRace
+        ? (Array.isArray(ab.requiresRace) ? [...ab.requiresRace] : [ab.requiresRace])
+            .sort((a, b) => a.localeCompare(b)).join(', ')
+        : '';
     return `<tr data-name="${ab.name.toLowerCase()}">
         <td>
-            <div style="display:flex;align-items:center;gap:8px">
-                <div class="relative" data-has-tooltip>
-                    ${metalIcon(ab.icon, 'medium', ab.name)}
-                    <div data-tooltip class="${tooltipCls}" style="width:${TOOLTIP_W}px">${tooltipHtml}</div>
-                </div>
-                <div class="relative" data-has-tooltip style="display:flex;flex-direction:column;line-height:1.3">
-                    <span class="db-item-name">${ab.name}</span>
-                    ${spellSubLabel(ab) ? `<span class="text-xs" style="color:var(--tf-text-soft)">${spellSubLabel(ab)}</span>` : ''}
-                    <div data-tooltip class="${tooltipCls}" style="width:${TOOLTIP_W}px">
-                        <img src="${iconSrc}" alt="${ab.name}" class="w-10 h-10 rounded border border-gray-600 absolute top-0 -left-11 z-50 pointer-events-none">
-                        <div>${tooltipHtml}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <div style="display:flex;align-items:center;gap:8px">
+                    <div class="relative" data-has-tooltip>
+                        ${metalIcon(ab.icon, 'medium', ab.name)}
+                        <div data-tooltip class="${tooltipCls}" style="width:max-content;min-width:160px;max-width:${TOOLTIP_W}px;background:rgba(5,5,8,0.85)">${tooltipHtml}</div>
+                    </div>
+                    <div class="relative" data-has-tooltip style="display:flex;flex-direction:column;line-height:1.3">
+                        <span class="db-item-name">${ab.name}</span>
+                        ${spellSubLabel(ab) ? `<span class="text-xs" style="color:var(--tf-text-soft)">${spellSubLabel(ab)}</span>` : ''}
+                        <div data-tooltip class="${tooltipCls}" style="width:max-content;min-width:160px;max-width:${TOOLTIP_W}px;background:rgba(5,5,8,0.85)">
+                            <div class="metal-frame absolute top-0 -left-11 z-50 pointer-events-none" style="width:40px;height:40px;border-radius:3px;overflow:hidden"><img src="${iconSrc}" alt="${ab.name}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+                            <div>${tooltipHtml}</div>
+                        </div>
                     </div>
                 </div>
+                ${raceReq ? `<em style="color:#ffffff;font-size:0.8em;white-space:nowrap">${raceReq}</em>` : ''}
             </div>
         </td>
         <td style="text-align:center">${ab.requiresLevel ?? '—'}</td>
@@ -477,7 +491,7 @@ function buildSpellsContent(className, meta) {
             (REMOVED_ARMOR_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
         );
         const armorExpAdditions = ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? [];
-        for (const { type: def, learnedAt, requiresTalent } of [...(classDef.armorTypes ?? []), ...armorExpAdditions]) {
+        for (const { type: def, learnedAt, requiresTalent, requiresRace } of [...(classDef.armorTypes ?? []), ...armorExpAdditions]) {
             if (removedArmor.has(def)) continue;
             const id = proficiencyId(def);
             if (seenIds.has(id)) continue;
@@ -490,6 +504,7 @@ function buildSpellsContent(className, meta) {
                 isActive: false,
                 requiresLevel: learnedAt ?? null,
                 requiresTalent: requiresTalent ?? false,
+                requiresRace: requiresRace ?? null,
                 type: 'proficiency',
                 profKind: 'armor',
                 className,
@@ -502,7 +517,7 @@ function buildSpellsContent(className, meta) {
             (REMOVED_WEAPON_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
         );
         const weaponExpAdditions = ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION[currentExpansion]?.[className] ?? [];
-        for (const { type: def, requiresTalent } of [...(classDef.weaponTypes ?? []), ...weaponExpAdditions]) {
+        for (const { type: def, requiresTalent, requiresRace } of [...(classDef.weaponTypes ?? []), ...weaponExpAdditions]) {
             if (removedWeapon.has(def)) continue;
             const id = proficiencyId(def);
             if (seenIds.has(id)) continue;
@@ -515,6 +530,7 @@ function buildSpellsContent(className, meta) {
                 isActive: false,
                 requiresLevel: null,
                 requiresTalent: requiresTalent ?? false,
+                requiresRace: requiresRace ?? null,
                 type: 'proficiency',
                 profKind: 'weapon',
                 className,
@@ -526,13 +542,13 @@ function buildSpellsContent(className, meta) {
     // General combat abilities (base + expansion additions)
     const abilityKeyMap = new Map(Object.entries(COMBAT_ABILITY_DEFS).map(([k, v]) => [v, k]));
     const baseAbilities = (GENERAL_COMBAT_ABILITIES_PER_CLASS[className] ?? [])
-        .map(({ type: def, requiresTalent }) => ({ def, requiresTalent: requiresTalent ?? false }));
+        .map(({ type: def, requiresTalent, requiresRace }) => ({ def, requiresTalent: requiresTalent ?? false, requiresRace: requiresRace ?? null }));
     const expAbilityAdditions = (ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION[currentExpansion]?.[className] ?? [])
-        .map(({ type: def, requiresTalent }) => ({ def, requiresTalent: requiresTalent ?? false }));
+        .map(({ type: def, requiresTalent, requiresRace }) => ({ def, requiresTalent: requiresTalent ?? false, requiresRace: requiresRace ?? null }));
     const removedGeneral = new Set(
         (REMOVED_GENERAL_ABILITIES_PER_EXPANSION[currentExpansion]?.[className] ?? []).map(({ type }) => type)
     );
-    for (const { def, requiresTalent } of [...baseAbilities, ...expAbilityAdditions]) {
+    for (const { def, requiresTalent, requiresRace } of [...baseAbilities, ...expAbilityAdditions]) {
         if (removedGeneral.has(def)) continue;
         const id = abilityKeyMap.get(def) ?? def.name.toLowerCase().replace(/\s+/g, '_');
         if (seenIds.has(id)) continue;
@@ -551,6 +567,7 @@ function buildSpellsContent(className, meta) {
             minRange: def.minRange ?? null,
             maxRange: def.maxRange ?? null,
             requiresTalent,
+            requiresRace: requiresRace ?? null,
             requiresWeapon: def.requiresWeapon ?? null,
             requires1HWeapon: def.requires1HWeapon ?? false,
             // Tooltip flag: only the Shield requirement is surfaced for now.
@@ -1477,7 +1494,7 @@ function wireDbTooltips(root) {
             const rect = trigger.getBoundingClientRect();
             tip.classList.remove('hidden');
             const tipH = tip.offsetHeight || 180;
-            const tipW = TOOLTIP_W;
+            const tipW = tip.offsetWidth || TOOLTIP_W;
             const margin = 8;
             // Horizontal: prefer right of trigger, flip left if it would overflow
             const leftRight = rect.right + margin;
