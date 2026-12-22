@@ -3,6 +3,25 @@
 import { classes, customClasses } from "../classes.js";
 import { newFactions } from "./factions.js";
 
+export const customRaces = Object.freeze({
+    HUMAN: "Human",
+    DWARF: "Dwarf",
+    HIGHELF: "High Elf",
+    GNOME: "Gnome",
+    ORC: "Orc",
+    TAUREN: "Tauren",
+    TROLL: "Troll",
+    OGRE: "Ogre",
+    UNDEAD: "Undead",
+    DARKFALLEN: "Undead (Darkfallen)",
+    NIGHTELF: "Night Elf",
+    FURBOLG: "Furbolg",
+    BLOODELF: "Blood Elf",
+    NAGA: "Naga",
+    DRAENEI: "Draenei",
+    GOBLIN: "Goblin",
+});
+
 // const ARTISAN = classes.ARTISAN;
 const DEATH_KNIGHT = classes.DEATH_KNIGHT;
 const DRUID = classes.DRUID;
@@ -346,11 +365,11 @@ export const customRacesByFaction = Object.freeze({
 
 export const customClassesByRace = Object.freeze({
   human: {
-    availableAtStart: [MAGE, ROGUE, MARKSMAN],
+    availableAtStart: [MAGE, ROGUE, MARKSMAN, WARRIOR],
     availableThroughUnlock: [WARLOCK],
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [PRIEST, PALADIN, WARRIOR],
+        additionalAvailableAtStart: [PRIEST, PALADIN],
         additionalAvailableThroughUnlock: [],
       },
       female: {
@@ -360,12 +379,12 @@ export const customClassesByRace = Object.freeze({
     },
   },
   dwarf: {
-    availableAtStart: [HUNTER, ROGUE, /*, ARTISAN*/],
-    availableThroughUnlock: [MAGE /*, RUNEMASTER*/], // runebinder from alpha. priest could be considered as earth-speaker
+    availableAtStart: [HUNTER, MARKSMAN, ROGUE, WARRIOR /*, ARTISAN*/],
+    availableThroughUnlock: [/*, RUNEMASTER*/], // runebinder from alpha. priest could be considered as earth-speaker
     genderVariants: {
       male: {
-        additionalAvailableAtStart: [MARKSMAN, PRIEST, WARRIOR],
-        additionalAvailableThroughUnlock: [],
+        additionalAvailableAtStart: [PRIEST],
+        additionalAvailableThroughUnlock: [MAGE],
       },
       female: {
         additionalAvailableAtStart: [],
