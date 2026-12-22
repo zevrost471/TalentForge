@@ -1073,7 +1073,7 @@ function renderSpecSelectionPanel() {
                             <img src="${iconPath}" alt="${p.name}" class="w-5 h-5 rounded border border-gray-600 cursor-pointer">
                             <!-- Tooltip -->
                             <div data-tooltip class="hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 pointer-events-none
-                                        p-2 bg-black border border-gray-600 rounded w-80">
+                                        p-2 metal-frame rounded w-[340px] text-sm" style="width:max-content;min-width:250px;max-width:340px;background:rgba(5,5,8,0.85)">
                                 ${tooltip}
                             </div>
                         </div>` : ""}
@@ -1082,10 +1082,9 @@ function renderSpecSelectionPanel() {
                             <strong class="text-sm font-normal cursor-pointer" style="color:#e4cc81;">${p.name}</strong>
                             <!-- Tooltip -->
                             <div data-tooltip class="hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 pointer-events-none
-                                        p-2 bg-black border border-gray-600 rounded w-80">
+                                        p-2 metal-frame rounded w-[340px] text-sm" style="width:max-content;min-width:250px;max-width:340px;background:rgba(5,5,8,0.85)">
                                 ${iconPath ? `
-                                <img src="${iconPath}"
-                                        class="w-10 h-10 rounded border border-gray-600 absolute -top-0 -left-11 z-50 pointer-events-none">
+                                <div class="metal-frame absolute -top-0 -left-11 z-50 pointer-events-none" style="width:40px;height:40px;border-radius:3px;overflow:hidden"><img src="${iconPath}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
                                 ` : ""}
                                 <div>
                                     ${tooltip}
@@ -1139,7 +1138,7 @@ function renderSpecSelectionPanel() {
                                 class="w-10 h-10 rounded border border-gray-600 cursor-pointer"/>
                         <!-- Tooltip -->
                         <div data-tooltip class="hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 pointer-events-none
-                                    p-2 bg-black border border-gray-600 rounded w-80">
+                                    p-2 metal-frame rounded w-[340px] text-sm" style="width:max-content;min-width:250px;max-width:340px;background:rgba(5,5,8,0.85)">
                             ${getCataBaseTalentTooltip(primary, classKey)}
                         </div>
                     </div>` : ""}
@@ -1149,10 +1148,9 @@ function renderSpecSelectionPanel() {
                         <strong class="text-lg font-normal cursor-pointer" style="color:#e4cc81;">${primary.name || ""}</strong>
                         <!-- Tooltip -->
                         <div data-tooltip class="hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 pointer-events-none
-                                    p-2 bg-black border border-gray-600 rounded w-80">
+                                    p-2 metal-frame rounded w-[340px] text-sm" style="width:max-content;min-width:250px;max-width:340px;background:rgba(5,5,8,0.85)">
                             ${primary.icon ? `
-                            <img src="https://wow.zamimg.com/images/wow/icons/large/${primary.icon}.jpg"
-                                    class="w-10 h-10 rounded border border-gray-600 absolute -top-0 -left-11 z-50 pointer-events-none">
+                            <div class="metal-frame absolute -top-0 -left-11 z-50 pointer-events-none" style="width:40px;height:40px;border-radius:3px;overflow:hidden"><img src="https://wow.zamimg.com/images/wow/icons/large/${primary.icon}.jpg" style="width:100%;height:100%;object-fit:cover;display:block"></div>
                             ` : ""}
                             <div>
                                 ${getCataBaseTalentTooltip(primary, classKey)}
@@ -1218,7 +1216,7 @@ function resolveIconUrl(icon, talentId) {
 // const talents = getTalents(currentState.version, currentState.class, treeName);
 
 // Shared classes for inline tooltips in the talent-trees header
-const HEADER_TOOLTIP_CLS = "hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 p-2 bg-black border border-gray-600 rounded text-sm text-white shadow-lg pointer-events-none";
+const HEADER_TOOLTIP_CLS = "hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 p-2 metal-frame rounded text-sm text-white pointer-events-none";
 
 function renderTalentTrees() {
     talentTrees.innerHTML = "";
@@ -1350,7 +1348,7 @@ function renderTalentTrees() {
                                     value="${plannedLevel}"
                                     class="bg-gray-600 text-white text-sm font-bold border border-gray-500 rounded px-1 h-8 w-11 text-center" />
                                 <div id="planned-level-tooltip"
-                                    class="${HEADER_TOOLTIP_CLS} w-64">
+                                    class="${HEADER_TOOLTIP_CLS} w-64" style="background:rgba(5,5,8,0.85)">
                                     The level this build is planned for. It sets how many talent points there are to spend.
                                 </div>
                             </div>
@@ -1360,7 +1358,7 @@ function renderTalentTrees() {
                             <button id="header-reset-build-btn" ${totalPoints === 0 ? "disabled" : ""} class="bg-gray-700 hover:enabled:bg-gray-600 disabled:opacity-40 text-white w-8 h-8 rounded border border-gray-600 flex items-center justify-center">
                                 <i class="fas fa-redo text-sm"></i>
                             </button>
-                            <div id="header-reset-tooltip" class="${HEADER_TOOLTIP_CLS} whitespace-nowrap">
+                            <div id="header-reset-tooltip" class="${HEADER_TOOLTIP_CLS} whitespace-nowrap" style="background:rgba(5,5,8,0.85)">
                                 Reset build
                             </div>
                         </div>
@@ -1549,7 +1547,7 @@ function renderTalentTrees() {
 
                         <!-- Tooltip -->
                         <div class="hidden group-hover:block absolute right-0 top-0 translate-x-full -translate-y-full z-50
-                                    p-2 bg-black border border-gray-600 rounded w-80 text-sm shadow-lg pointer-events-none">
+                                    p-2 metal-frame rounded w-[340px] text-sm pointer-events-none" style="width:max-content;min-width:250px;max-width:340px;background:rgba(5,5,8,0.85)">
                             ${tooltipText}
                         </div>
                     </div>
@@ -3254,7 +3252,8 @@ function renderLevelTimeline(container) {
             // because dynamically-set className with leading whitespace is not reliably
             // picked up by Tailwind CDN's MutationObserver scanner.
             const tooltipEl = document.createElement("div");
-            tooltipEl.className = "hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 p-2 bg-black border border-gray-600 rounded w-80 text-sm shadow-lg pointer-events-none";
+            tooltipEl.className = "hidden absolute right-0 top-0 translate-x-full -translate-y-full z-50 p-2 metal-frame rounded w-[340px] text-sm pointer-events-none";
+            tooltipEl.style.cssText = "width:max-content;min-width:160px;max-width:340px;background:rgba(5,5,8,0.85)";
             tooltipEl.innerHTML = tooltipText;
 
             hoverContainer.append(iconEl, nameEl, tooltipEl);
