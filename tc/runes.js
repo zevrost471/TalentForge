@@ -5,7 +5,7 @@
 // and the post-change URL refresh comes from url-sync.js (a leaf module), so this
 // module never imports the calculator back.
 
-import { currentState } from './state.js';
+import { currentState, talentTreeData } from './state.js';
 import { runes } from '../db/sod-runes.js';
 import { SOD_PHASE_SLOTS, getSoDPhaseIndex, formatSlotName } from './sod-data.js';
 import { capitalize } from './tooltip-format.js';
@@ -36,6 +36,32 @@ function initCurrentRunes() {
             delete currentState.runes[slot];
         }
     });
+}
+
+function positionRuneTooltip(tooltip, cursorX, cursorY) {
+    const offset = 14;
+    const margin = 8;
+    const left = cursorX + offset;
+    tooltip.style.left = left + "px";
+    tooltip.style.maxWidth = Math.max(120, Math.min(340, window.innerWidth - left - margin)) + "px";
+    const tooltipHeight = tooltip.offsetHeight || 120;
+    const top = (cursorY + offset + tooltipHeight <= window.innerHeight - margin)
+        ? cursorY + offset
+        : Math.max(margin, cursorY - offset - tooltipHeight);
+    tooltip.style.top = top + "px";
+}
+
+function getRuneTooltip(rune, phaseIndex) {
+    const lines = [];
+    lines.push(`<div class="text-[15px] text-white">${rune.name}</div>`);
+    const classKey = currentState.class;
+    const classDisplayName =
+        talentTreeData[currentState.version]?.classes?.[classKey]?.name ||
+        (classKey.charAt(0).toUpperCase() + classKey.slice(1));
+    lines.push(`<div class="text-sm text-white">Requires ${classDisplayName}</div>`);
+    const desc = rune.description?.[phaseIndex];
+    if (desc) lines.push(`<div class="mt-1 text-sm text-yellow-300">${desc}</div>`);
+    return lines.join("\n");
 }
 
 export function renderRunesContainer() {
@@ -102,6 +128,23 @@ export function renderRunesContainer() {
 
             slot.addEventListener("click", () => {
                 openRuneSelection(slotKey, playerClass);
+            });
+
+            slot.addEventListener("mouseenter", (e) => {
+                const tooltip = slot.querySelector("[data-rune-tooltip]");
+                if (!tooltip) return;
+                tooltip.classList.remove("hidden");
+                positionRuneTooltip(tooltip, e.clientX, e.clientY);
+            });
+            slot.addEventListener("mousemove", (e) => {
+                const tooltip = slot.querySelector("[data-rune-tooltip]");
+                if (tooltip && !tooltip.classList.contains("hidden")) {
+                    positionRuneTooltip(tooltip, e.clientX, e.clientY);
+                }
+            });
+            slot.addEventListener("mouseleave", () => {
+                const tooltip = slot.querySelector("[data-rune-tooltip]");
+                if (tooltip) tooltip.classList.add("hidden");
             });
 
             row.appendChild(slot);
@@ -401,6 +444,13 @@ function selectRune(slotKey, runeId) {
 
     slot.appendChild(img);
     slot.appendChild(textWrapper);
+
+    const tooltipDiv = document.createElement("div");
+    tooltipDiv.setAttribute("data-rune-tooltip", "");
+    tooltipDiv.className = "hidden fixed z-50 p-2 metal-frame rounded text-sm pointer-events-none";
+    tooltipDiv.style.cssText = "width:max-content;min-width:160px;max-width:340px;background:rgba(5,5,8,0.85)";
+    tooltipDiv.innerHTML = getRuneTooltip(rune, phaseIndex);
+    slot.appendChild(tooltipDiv);
 
     updateURLHash();
 }

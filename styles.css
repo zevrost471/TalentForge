@@ -206,7 +206,9 @@ body.tf-page {
 /* Shared WoW-style metal icon frame (class database, character creation, and
    playable-races pages). Visual only — border/shadow/background; each call site
    keeps its own size, radius, overflow, etc. */
-.metal-frame {
+.metal-frame,
+.glyph-slot img,
+.glyph-selection-popup .glyph-icon {
     background: #050508;
     border: 1.5px solid #9a9897;
     border-bottom-color: #4e4e4c;
@@ -826,7 +828,6 @@ border-bottom-right-radius: 4px;
 .glyph-slot img {
     width: 48px;
     height: 48px;
-    border: 2px solid #444;
     border-radius: 4px;
     object-fit: contain;
 }
@@ -1315,8 +1316,7 @@ border-bottom-right-radius: 4px;
 }
 
 .glyph-selection-popup .glyph-icon {
-    border: 1px solid #3d3c40;
-    flex-shrink: 0; /* keep icon from shrinking on narrow screens */
+    flex-shrink: 0;
     border-radius: 4px;
     width: 50%;
     height: 50%;
