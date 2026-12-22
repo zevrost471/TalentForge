@@ -2,6 +2,18 @@
 
 import { ARMOR_SKILLS } from './armor-proficiencies.js';
 import { WEAPON_SKILLS } from './weapon-proficiencies.js';
+import { races } from "./races.js";
+
+let HUMAN    = races.HUMAN;
+let DWARF    = races.DWARF;
+let NIGHTELF = races.NIGHTELF;
+let GNOME    = races.GNOME;
+let DRAENEI  = races.DRAENEI;
+let ORC      = races.ORC;
+let TAUREN   = races.TAUREN;
+let TROLL    = races.TROLL;
+let UNDEAD   = races.UNDEAD;
+let BLOODELF = races.BLOODELF;
 
 const CLASS_SKILLS = {
     ARMOR_SKILLS,
@@ -233,7 +245,7 @@ export const ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION = {
     },
     peoples: {
         Priest: [
-            { type: CLASS_SKILLS.WEAPON_SKILLS.bows, requiresRace: ["night_elf"], requiresTalent: true },
+            { type: CLASS_SKILLS.WEAPON_SKILLS.bows, requiresRace: [NIGHTELF], requiresTalent: true },
         ],
     },
 };
@@ -247,13 +259,13 @@ export const REMOVED_WEAPON_SKILLS_PER_EXPANSION = {};
 export const ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION = {
     peoples: {
         Warlock: [
-            { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: ["orc"], requiresTalent: true },
-            // { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["orc"], requiresTalent: true },
-            { type: CLASS_SKILLS.ARMOR_SKILLS.shield, requiresRace: ["orc"], requiresTalent: true },
+            { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: [ORC], requiresTalent: true },
+            // { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: [ORC], requiresTalent: true },
+            { type: CLASS_SKILLS.ARMOR_SKILLS.shield, requiresRace: [ORC], requiresTalent: true },
         ],
         Priest: [
-            { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: ["night_elf"], requiresTalent: true },
-            { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: ["night_elf"], requiresTalent: true },
+            { type: CLASS_SKILLS.ARMOR_SKILLS.leather, requiresRace: [NIGHTELF], requiresTalent: true },
+            { type: CLASS_SKILLS.ARMOR_SKILLS.mail, requiresRace: [NIGHTELF], requiresTalent: true },
         ],
     },
 };

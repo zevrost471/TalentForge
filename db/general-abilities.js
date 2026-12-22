@@ -2,6 +2,18 @@
 
 import { WEAPON_SKILLS } from './weapon-proficiencies.js';
 import { ARMOR_SKILLS } from './armor-proficiencies.js';
+import { races } from "./races.js";
+
+let HUMAN    = races.HUMAN;
+let DWARF    = races.DWARF;
+let NIGHTELF = races.NIGHTELF;
+let GNOME    = races.GNOME;
+let DRAENEI  = races.DRAENEI;
+let ORC      = races.ORC;
+let TAUREN   = races.TAUREN;
+let TROLL    = races.TROLL;
+let UNDEAD   = races.UNDEAD;
+let BLOODELF = races.BLOODELF;
 
 export const COMBAT_ABILITY_DEFS = {
     parry: {
@@ -161,12 +173,12 @@ export const ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION = {
     },
     cataclysm: {
         Shaman: [
-            { type: COMBAT_ABILITY_DEFS.dual_wield, requiresTalent: true },
+            { type: COMBAT_ABILITY_DEFS.dual_wield },
         ],
     },
     peoples: {
         Warlock: [
-            { type: COMBAT_ABILITY_DEFS.block, requiresRace: ["orc"], requiresTalent: true },
+            { type: COMBAT_ABILITY_DEFS.block, requiresRace: [ORC], requiresTalent: true },
         ],
     },
 };

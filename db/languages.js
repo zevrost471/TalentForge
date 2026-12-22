@@ -1,16 +1,29 @@
 // languages.js
 
+import { races } from "./races.js";
+
+let HUMAN    = races.HUMAN;
+let DWARF    = races.DWARF;
+let NIGHTELF = races.NIGHTELF;
+let GNOME    = races.GNOME;
+let DRAENEI  = races.DRAENEI;
+let ORC      = races.ORC;
+let TAUREN   = races.TAUREN;
+let TROLL    = races.TROLL;
+let UNDEAD   = races.UNDEAD;
+let BLOODELF = races.BLOODELF;
+
 export const languages = Object.freeze({
     common: {
         name: 'Common',
         description: ['Allows you to speak in Common.'],
-        availableToRaces: ["human", "night_elf", "dwarf", "gnome"],
+        availableToRaces: [HUMAN, DWARF, GNOME, NIGHTELF],
         linkToWowhead: "https://www.wowhead.com/classic/spell=668/language-common",
     },
     darnassian: {
         name: 'Darnassian',
         description: ['Allows you to speak in Darnassian.'],
-        availableToRaces: ["night_elf"],
+        availableToRaces: [NIGHTELF],
         linkToWowhead: "https://www.wowhead.com/classic/spell=671/language-darnassian",
     },
     demon_tongue: {
@@ -28,19 +41,19 @@ export const languages = Object.freeze({
     dwarven: {
         name: 'Dwarven',
         description: ['Allows you to speak in Dwarven.'],
-        availableToRaces: ["dwarf"],
+        availableToRaces: [DWARF],
         linkToWowhead: "https://www.wowhead.com/classic/spell=672/language-dwarven",
     },
     gnomish: {
         name: 'Gnomish',
         description: ['Allows you to speak in Gnomish.'],
-        availableToRaces: ["gnome"],
+        availableToRaces: [GNOME],
         linkToWowhead: "https://www.wowhead.com/classic/spell=7340/language-gnomish",
     },
     gutterspeak: {
         name: 'Gutterspeak',
         description: ['Allows you to speak in Gutterspeak.'],
-        availableToRaces: ["undead"],
+        availableToRaces: [UNDEAD],
         linkToWowhead: "https://www.wowhead.com/classic/spell=17737/language-gutterspeak",
     },
     old_tongue: {
@@ -52,13 +65,13 @@ export const languages = Object.freeze({
     orcish: {
         name: 'Orcish',
         description: ['Allows you to speak in Orcish.'],
-        availableToRaces: ["orc", "tauren", "troll", "undead"],
+        availableToRaces: [ORC, TAUREN, TROLL, UNDEAD],
         linkToWowhead: "https://www.wowhead.com/classic/spell=669/language-orcish",
     },
     taurahe: {
         name: 'Taurahe',
         description: ['Allows you to speak in Taurahe.'],
-        availableToRaces: ["tauren"],
+        availableToRaces: [TAUREN],
         linkToWowhead: "https://www.wowhead.com/classic/spell=670/language-taurahe",
     },
     thalassian: {
@@ -76,7 +89,7 @@ export const languages = Object.freeze({
     troll: {
         name: 'Troll',
         description: ['Allows you to speak in Troll.'],
-        availableToRaces: ["troll"],
+        availableToRaces: [TROLL],
         linkToWowhead: "https://www.wowhead.com/classic/spell=7341/language-troll",
     },
 });
