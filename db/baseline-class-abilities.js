@@ -5777,6 +5777,136 @@ export const baselineClassAbilities = {
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=1706/levitate",
                 },
                 {
+                    id: "mana_burn_1",
+                    ...abilityMasterData.vanilla.Priest.mana_burn,
+                    rank: 1,
+                    requiresLevel: 24,
+                    description: [
+                        "Drains {{min}} to {{max}} mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            24: 191, 25: 192, 26: 194, 27: 195, 28: 197,
+                            };
+                            return values[level] ?? 198; // 29+ = 198
+                        },
+                        max: (level) => {
+                            const values = {
+                            24: 203, 25: 205, 26: 206, 27: 208, 28: 209,
+                            };
+                            return values[level] ?? 211; // 29+ = 211
+                        }
+                    },
+                    spentResource: 95,
+                    trainingCost: 5000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8129/mana-burn",
+                },
+                {
+                    id: "mana_burn_2",
+                    ...abilityMasterData.vanilla.Priest.mana_burn,
+                    rank: 2,
+                    requiresLevel: 32,
+                    description: [
+                        "Drains {{min}} to {{max}} mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            32: 309, 33: 310, 34: 311, 35: 312, 36: 314,
+                            };
+                            return values[level] ?? 315; // 37+ = 315
+                        },
+                        max: (level) => {
+                            const values = {
+                            32: 329, 33: 331, 34: 332, 35: 333, 36: 335,
+                            };
+                            return values[level] ?? 336; // 37+ = 336
+                        }
+                    },
+                    spentResource: 140,
+                    trainingCost: 11000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8131/mana-burn",
+                },
+                {
+                    id: "mana_burn_3",
+                    ...abilityMasterData.vanilla.Priest.mana_burn,
+                    rank: 3,
+                    requiresLevel: 40,
+                    description: [
+                        "Drains {{min}} to {{max}} mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            40: 442, 41: 443, 42: 445, 43: 446, 44: 448,
+                            };
+                            return values[level] ?? 450; // 45+ = 450
+                        },
+                        max: (level) => {
+                            const values = {
+                            40: 468, 41: 470, 42: 472, 43: 473, 44: 475,
+                            };
+                            return values[level] ?? 476; // 45+ = 476
+                        }
+                    },
+                    spentResource: 185,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10874/mana-burn",
+                },
+                {
+                    id: "mana_burn_4",
+                    ...abilityMasterData.vanilla.Priest.mana_burn,
+                    rank: 4,
+                    requiresLevel: 48,
+                    description: [
+                        "Drains {{min}} to {{max}} mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            48: 576, 49: 577, 50: 579, 51: 581, 52: 583,
+                            };
+                            return values[level] ?? 585; // 53+ = 585
+                        },
+                        max: (level) => {
+                            const values = {
+                            48: 610, 49: 612, 50: 614, 51: 616, 52: 618,
+                            };
+                            return values[level] ?? 620; // 53+ = 620
+                        }
+                    },
+                    spentResource: 225,
+                    trainingCost: 28000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10875/mana-burn",
+                },
+                {
+                    id: "mana_burn_5",
+                    ...abilityMasterData.vanilla.Priest.mana_burn,
+                    rank: 5,
+                    requiresLevel: 56,
+                    description: [
+                        "Drains {{min}} to {{max}} mana from a target. For each mana drained in this way, the target takes 0.5 Shadow damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            56: 738, 57: 740, 58: 742, 59: 744,
+                            };
+                            return values[level] ?? 746; // 60+ = 746
+                        },
+                        max: (level) => {
+                            const values = {
+                            56: 780, 57: 783, 58: 785, 59: 787,
+                            };
+                            return values[level] ?? 789; // 60+ = 789
+                        }
+                    },
+                    spentResource: 270,
+                    trainingCost: 42000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10876/mana-burn",
+                },
+                {
                     id: "power_word_fortitude_1",
                     ...abilityMasterData.vanilla.Priest.power_word_fortitude,
                     rank: 1,
@@ -6506,6 +6636,304 @@ export const baselineClassAbilities = {
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=6346/fear-ward",
                 },
                 {
+                    id: "flash_heal_1",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            20: 193, 21: 194, 22: 196, 23: 198, 24: 200,
+                            };
+                            return values[level] ?? 202; // 25+ = 202
+                        },
+                        max: (level) => {
+                            const values = {
+                            20: 237, 21: 239, 22: 241, 23: 243, 24: 245,
+                            };
+                            return values[level] ?? 247; // 25+ = 247
+                        }
+                    },
+                    spentResource: 125,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2061/flash-heal",
+                },
+                {
+                    id: "flash_heal_2",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 2,
+                    requiresLevel: 26,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            26: 258, 27: 260, 28: 262, 29: 264, 30: 266,
+                            };
+                            return values[level] ?? 269; // 31+ = 269
+                        },
+                        max: (level) => {
+                            const values = {
+                            26: 314, 27: 317, 28: 319, 29: 321, 30: 323,
+                            };
+                            return values[level] ?? 325; // 31+ = 325
+                        }
+                    },
+                    spentResource: 155,
+                    trainingCost: 6000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9472/flash-heal",
+                },
+                {
+                    id: "flash_heal_3",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 3,
+                    requiresLevel: 32,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            32: 327, 33: 329, 34: 332, 35: 334, 36: 337,
+                            };
+                            return values[level] ?? 339; // 37+ = 339
+                        },
+                        max: (level) => {
+                            const values = {
+                            32: 393, 33: 396, 34: 398, 35: 401, 36: 403,
+                            };
+                            return values[level] ?? 406; // 37+ = 406
+                        }
+                    },
+                    spentResource: 185,
+                    trainingCost: 11000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9473/flash-heal",
+                },
+                {
+                    id: "flash_heal_4",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 4,
+                    requiresLevel: 38,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            38: 400, 39: 402, 40: 405, 41: 408, 42: 411,
+                            };
+                            return values[level] ?? 414; // 43+ = 414
+                        },
+                        max: (level) => {
+                            const values = {
+                            38: 478, 39: 481, 40: 484, 41: 487, 42: 490,
+                            };
+                            return values[level] ?? 492; // 43+ = 492
+                        }
+                    },
+                    spentResource: 215,
+                    trainingCost: 16000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=9474/flash-heal",
+                },
+                {
+                    id: "flash_heal_5",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 5,
+                    requiresLevel: 44,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            44: 518, 45: 521, 46: 524, 47: 527, 48: 531,
+                            };
+                            return values[level] ?? 534; // 49+ = 534
+                        },
+                        max: (level) => {
+                            const values = {
+                            44: 616, 45: 620, 46: 623, 47: 626, 48: 630,
+                            };
+                            return values[level] ?? 633; // 49+ = 633
+                        }
+                    },
+                    spentResource: 265,
+                    trainingCost: 24000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10915/flash-heal",
+                },
+                {
+                    id: "flash_heal_6",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 6,
+                    requiresLevel: 50,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            50: 644, 51: 647, 52: 651, 53: 655, 54: 658,
+                            };
+                            return values[level] ?? 662; // 55+ = 662
+                        },
+                        max: (level) => {
+                            const values = {
+                            50: 764, 51: 768, 52: 772, 53: 776, 54: 779,
+                            };
+                            return values[level] ?? 783; // 55+ = 783
+                        }
+                    },
+                    spentResource: 315,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10916/flash-heal",
+                },
+                {
+                    id: "flash_heal_7",
+                    ...abilityMasterData.vanilla.Priest.flash_heal,
+                    rank: 7,
+                    requiresLevel: 56,
+                    description: [
+                        "Heals a friendly target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            56: 812, 57: 816, 58: 820, 59: 824, 60: 828,
+                            };
+                            return values[level] ?? 828;
+                        },
+                        max: (level) => {
+                            const values = {
+                            56: 958, 57: 963, 58: 967, 59: 971, 60: 975,
+                            };
+                            return values[level] ?? 975;
+                        }
+                    },
+                    spentResource: 380,
+                    trainingCost: 42000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10917/flash-heal",
+                },
+                {
+                    id: "greater_heal_1",
+                    ...abilityMasterData.vanilla.Priest.greater_heal,
+                    rank: 1,
+                    requiresLevel: 40,
+                    description: [
+                        "A slow casting spell that heals a single target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            40: 899, 41: 904, 42: 909, 43: 914, 44: 919,
+                            };
+                            return values[level] ?? 924; // 45+ = 924
+                        },
+                        max: (level) => {
+                            const values = {
+                            40: 1013, 41: 1019, 42: 1024, 43: 1029, 44: 1034,
+                            };
+                            return values[level] ?? 1039; // 45+ = 1039
+                        }
+                    },
+                    spentResource: 370,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=2060/greater-heal",
+                },
+                {
+                    id: "greater_heal_2",
+                    ...abilityMasterData.vanilla.Priest.greater_heal,
+                    rank: 2,
+                    requiresLevel: 46,
+                    description: [
+                        "A slow casting spell that heals a single target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            46: 1149, 47: 1154, 48: 1160, 49: 1166, 50: 1172,
+                            };
+                            return values[level] ?? 1178; // 51+ = 1178
+                        },
+                        max: (level) => {
+                            const values = {
+                            46: 1289, 47: 1295, 48: 1301, 49: 1307, 50: 1313,
+                            };
+                            return values[level] ?? 1318; // 51+ = 1318
+                        }
+                    },
+                    spentResource: 455,
+                    trainingCost: 26000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10963/greater-heal",
+                },
+                {
+                    id: "greater_heal_3",
+                    ...abilityMasterData.vanilla.Priest.greater_heal,
+                    rank: 3,
+                    requiresLevel: 52,
+                    description: [
+                        "A slow casting spell that heals a single target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            52: 1437, 53: 1443, 54: 1450, 55: 1456, 56: 1463,
+                            };
+                            return values[level] ?? 1470; // 57+ = 1470
+                        },
+                        max: (level) => {
+                            const values = {
+                            52: 1609, 53: 1616, 54: 1623, 55: 1629, 56: 1636,
+                            };
+                            return values[level] ?? 1642; // 57+ = 1642
+                        }
+                    },
+                    spentResource: 545,
+                    trainingCost: 38000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10964/greater-heal",
+                },
+                {
+                    id: "greater_heal_4",
+                    ...abilityMasterData.vanilla.Priest.greater_heal,
+                    rank: 4,
+                    requiresLevel: 58,
+                    description: [
+                        "A slow casting spell that heals a single target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            58: 1798, 59: 1805, 60: 1813,
+                            };
+                            return values[level] ?? 1813;
+                        },
+                        max: (level) => {
+                            const values = {
+                            58: 2006, 59: 2014, 60: 2021,
+                            };
+                            return values[level] ?? 2021;
+                        }
+                    },
+                    spentResource: 655,
+                    trainingCost: 44000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10965/greater-heal",
+                },
+                {
+                    id: "greater_heal_5",
+                    ...abilityMasterData.vanilla.Priest.greater_heal,
+                    rank: 5,
+                    requiresLevel: 60,
+                    description: [
+                        "A slow casting spell that heals a single target for 1966 to 2194.",
+                    ],
+                    spentResource: 710,
+                    taughtBy: "Codex of Greater Heal V",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=25314/greater-heal",
+                },
+                {
                     id: "heal_1",
                     ...abilityMasterData.vanilla.Priest.heal,
                     rank: 1,
@@ -6582,6 +7010,250 @@ export const baselineClassAbilities = {
                     spentResource: 255,
                     trainingCost: 8000,
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=6063/heal",
+                },
+                {
+                    id: "heal_4",
+                    ...abilityMasterData.vanilla.Priest.heal,
+                    rank: 4,
+                    requiresLevel: 34,
+                    description: [
+                        "Heal your target for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            34: 712, 35: 716, 36: 721, 37: 725, 38: 730,
+                            };
+                            return values[level] ?? 734; // 39+ = 734
+                        },
+                        max: (level) => {
+                            const values = {
+                            34: 804, 35: 809, 36: 813, 37: 818, 38: 822,
+                            };
+                            return values[level] ?? 827; // 39+ = 827
+                        }
+                    },
+                    spentResource: 305,
+                    trainingCost: 12000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6064/heal",
+                },
+                {
+                    id: "holy_fire_1",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 1,
+                    requiresLevel: 20,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 30 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "6 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            20: 78, 21: 79, 22: 81, 23: 82,
+                            };
+                            return values[level] ?? 84; // 24+ = 84
+                        },
+                        max: (level) => {
+                            const values = {
+                            20: 98, 21: 100, 22: 101, 23: 103,
+                            };
+                            return values[level] ?? 104; // 24+ = 104
+                        }
+                    },
+                    spentResource: 85,
+                    trainingCost: 3000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=14914/holy-fire",
+                },
+                {
+                    id: "holy_fire_2",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 2,
+                    requiresLevel: 24,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 40 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "8 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            24: 96, 25: 97, 26: 99, 27: 101, 28: 102, 29: 104,
+                            };
+                            return values[level] ?? 106; // 30+ = 106
+                        },
+                        max: (level) => {
+                            const values = {
+                            24: 120, 25: 122, 26: 124, 27: 126, 28: 127, 29: 129,
+                            };
+                            return values[level] ?? 131; // 30+ = 131
+                        }
+                    },
+                    spentResource: 95,
+                    trainingCost: 5000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15262/holy-fire",
+                },
+                {
+                    id: "holy_fire_3",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 3,
+                    requiresLevel: 30,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 55 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "11 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            30: 132, 31: 134, 32: 136, 33: 138, 34: 140, 35: 142,
+                            };
+                            return values[level] ?? 144; // 36+ = 144
+                        },
+                        max: (level) => {
+                            const values = {
+                            30: 166, 31: 168, 32: 170, 33: 172, 34: 174, 35: 176,
+                            };
+                            return values[level] ?? 178; // 36+ = 178
+                        }
+                    },
+                    spentResource: 125,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15263/holy-fire",
+                },
+                {
+                    id: "holy_fire_4",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 4,
+                    requiresLevel: 36,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 65 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "13 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            36: 165, 37: 167, 38: 169, 39: 171, 40: 173, 41: 176,
+                            };
+                            return values[level] ?? 178; // 42+ = 178
+                        },
+                        max: (level) => {
+                            const values = {
+                            36: 209, 37: 212, 38: 214, 39: 216, 40: 218, 41: 220,
+                            };
+                            return values[level] ?? 223; // 42+ = 223
+                        }
+                    },
+                    spentResource: 145,
+                    trainingCost: 14000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15264/holy-fire",
+                },
+                {
+                    id: "holy_fire_5",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 5,
+                    requiresLevel: 42,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 85 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "17 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            42: 204, 43: 206, 44: 209, 45: 211, 46: 214, 47: 216,
+                            };
+                            return values[level] ?? 219; // 48+ = 219
+                        },
+                        max: (level) => {
+                            const values = {
+                            42: 258, 43: 261, 44: 263, 45: 266, 46: 268, 47: 271,
+                            };
+                            return values[level] ?? 273; // 48+ = 273
+                        }
+                    },
+                    spentResource: 170,
+                    trainingCost: 22000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15265/holy-fire",
+                },
+                {
+                    id: "holy_fire_6",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 6,
+                    requiresLevel: 48,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 100 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "20 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            48: 254, 49: 256, 50: 259, 51: 262, 52: 265, 53: 268,
+                            };
+                            return values[level] ?? 271; // 54+ = 271
+                        },
+                        max: (level) => {
+                            const values = {
+                            48: 322, 49: 325, 50: 328, 51: 331, 52: 334, 53: 337,
+                            };
+                            return values[level] ?? 340; // 54+ = 340
+                        }
+                    },
+                    spentResource: 200,
+                    trainingCost: 28000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15266/holy-fire",
+                },
+                {
+                    id: "holy_fire_7",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 7,
+                    requiresLevel: 54,
+                    description: [
+                        "Consumes the enemy in holy flames that cause {{min}} to {{max}} Holy damage and an additional 125 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "25 Holy damage every 2 seconds.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            54: 304, 55: 307, 56: 310, 57: 313, 58: 316, 59: 320,
+                            };
+                            return values[level] ?? 323; // 60+ = 323
+                        },
+                        max: (level) => {
+                            const values = {
+                            54: 386, 55: 390, 56: 393, 57: 396, 58: 399, 59: 402,
+                            };
+                            return values[level] ?? 406; // 60+ = 406
+                        }
+                    },
+                    spentResource: 230,
+                    trainingCost: 40000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15267/holy-fire",
+                },
+                {
+                    id: "holy_fire_8",
+                    ...abilityMasterData.vanilla.Priest.holy_fire,
+                    rank: 8,
+                    requiresLevel: 60,
+                    description: [
+                        "Consumes the enemy in holy flames that cause 355 to 449 Holy damage and an additional 145 Holy damage over 10 sec.",
+                    ],
+                    debuffText: [
+                        "29 Holy damage every 2 seconds.",
+                    ],
+                    spentResource: 255,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=15261/holy-fire",
                 },
                 {
                     id: "lesser_heal_1",
@@ -6663,6 +7335,108 @@ export const baselineClassAbilities = {
                     spentResource: 75,
                     trainingCost: 300,
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=2053/lesser-heal",
+                },
+                {
+                    id: "prayer_of_healing_1",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_healing,
+                    rank: 1,
+                    requiresLevel: 30,
+                    description: [
+                        "A powerful prayer heals party members within 30 yards for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            30: 301, 31: 302, 32: 303, 33: 304, 34: 306, 35: 307, 36: 308, 37: 310, 38: 311,
+                            };
+                            return values[level] ?? 312; // 39+ = 312
+                        },
+                        max: (level) => {
+                            const values = {
+                            30: 321, 31: 323, 32: 324, 33: 325, 34: 327, 35: 328, 36: 329, 37: 331, 38: 332,
+                            };
+                            return values[level] ?? 333; // 39+ = 333
+                        }
+                    },
+                    spentResource: 410,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=596/prayer-of-healing",
+                },
+                {
+                    id: "prayer_of_healing_2",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_healing,
+                    rank: 2,
+                    requiresLevel: 40,
+                    description: [
+                        "A powerful prayer heals party members within 30 yards for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            40: 444, 41: 445, 42: 447, 43: 448, 44: 450, 45: 452, 46: 453, 47: 455, 48: 456,
+                            };
+                            return values[level] ?? 458; // 49+ = 458
+                        },
+                        max: (level) => {
+                            const values = {
+                            40: 472, 41: 474, 42: 476, 43: 477, 44: 479, 45: 480, 46: 482, 47: 484, 48: 485,
+                            };
+                            return values[level] ?? 487; // 49+ = 487
+                        }
+                    },
+                    spentResource: 560,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=996/prayer-of-healing",
+                },
+                {
+                    id: "prayer_of_healing_3",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_healing,
+                    rank: 3,
+                    requiresLevel: 50,
+                    description: [
+                        "A powerful prayer heals party members within 30 yards for {{min}} to {{max}}.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            50: 657, 51: 659, 52: 661, 53: 663, 54: 665, 55: 667, 56: 669, 57: 671, 58: 673,
+                            };
+                            return values[level] ?? 675; // 59+ = 675
+                        },
+                        max: (level) => {
+                            const values = {
+                            50: 695, 51: 697, 52: 699, 53: 701, 54: 703, 55: 705, 56: 707, 57: 709, 58: 711,
+                            };
+                            return values[level] ?? 713; // 59+ = 713
+                        }
+                    },
+                    spentResource: 770,
+                    trainingCost: 30000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10960/prayer-of-healing",
+                },
+                {
+                    id: "prayer_of_healing_4",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_healing,
+                    rank: 4,
+                    requiresLevel: 60,
+                    description: [
+                        "A powerful prayer heals party members within 30 yards for 939 to 991.",
+                    ],
+                    spentResource: 1030,
+                    trainingCost: 46000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10961/prayer-of-healing",
+                },
+                {
+                    id: "prayer_of_healing_5",
+                    ...abilityMasterData.vanilla.Priest.prayer_of_healing,
+                    rank: 5,
+                    requiresLevel: 60,
+                    description: [
+                        "A powerful prayer heals party members within 30 yards for 1041 to 1099.",
+                    ],
+                    spentResource: 1070,
+                    taughtBy: "Codex of Prayer of Healing V",
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=25316/prayer-of-healing",
                 },
                 {
                     id: "renew_1",
@@ -6868,6 +7642,222 @@ export const baselineClassAbilities = {
                     ],
                     trainingCost: 44000,
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=20770/resurrection",
+                },
+                {
+                    id: "smite_1",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 1,
+                    requiresLevel: 1,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            1: 13, 2: 13, 3: 14, 4: 14, 5: 15,
+                            };
+                            return values[level] ?? 15; // 6+ = 15
+                        },
+                        max: (level) => {
+                            const values = {
+                            1: 17, 2: 18, 3: 18, 4: 19, 5: 19,
+                            };
+                            return values[level] ?? 20; // 6+ = 20
+                        }
+                    },
+                    castTime: 1.5,
+                    spentResource: 20,
+                    trainingCost: null,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=585/smite",
+                },
+                {
+                    id: "smite_2",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 2,
+                    requiresLevel: 6,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            6: 25, 7: 25, 8: 26, 9: 26, 10: 27,
+                            };
+                            return values[level] ?? 28; // 11+ = 28
+                        },
+                        max: (level) => {
+                            const values = {
+                            6: 31, 7: 32, 8: 33, 9: 33, 10: 34,
+                            };
+                            return values[level] ?? 34; // 11+ = 34
+                        }
+                    },
+                    castTime: 2,
+                    spentResource: 30,
+                    trainingCost: 100,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=591/smite",
+                },
+                {
+                    id: "smite_3",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 3,
+                    requiresLevel: 14,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            14: 54, 15: 54, 16: 55, 17: 56, 18: 57,
+                            };
+                            return values[level] ?? 58; // 19+ = 58
+                        },
+                        max: (level) => {
+                            const values = {
+                            14: 62, 15: 63, 16: 64, 17: 65, 18: 66,
+                            };
+                            return values[level] ?? 67; // 19+ = 67
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 60,
+                    trainingCost: 1200,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=598/smite",
+                },
+                {
+                    id: "smite_4",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 4,
+                    requiresLevel: 22,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            22: 91, 23: 92, 24: 93, 25: 94, 26: 96,
+                            };
+                            return values[level] ?? 97; // 27+ = 97
+                        },
+                        max: (level) => {
+                            const values = {
+                            22: 105, 23: 107, 24: 108, 25: 109, 26: 111,
+                            };
+                            return values[level] ?? 112; // 27+ = 112
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 95,
+                    trainingCost: 4000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=984/smite",
+                },
+                {
+                    id: "smite_5",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 5,
+                    requiresLevel: 30,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            30: 150, 31: 151, 32: 153, 33: 154, 34: 156,
+                            };
+                            return values[level] ?? 158; // 35+ = 158
+                        },
+                        max: (level) => {
+                            const values = {
+                            30: 170, 31: 172, 32: 174, 33: 175, 34: 177,
+                            };
+                            return values[level] ?? 178; // 35+ = 178
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 140,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=1004/smite",
+                },
+                {
+                    id: "smite_6",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 6,
+                    requiresLevel: 38,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            38: 212, 39: 214, 40: 216, 41: 218, 42: 220,
+                            };
+                            return values[level] ?? 222; // 43+ = 222
+                        },
+                        max: (level) => {
+                            const values = {
+                            38: 240, 39: 242, 40: 244, 41: 246, 42: 248,
+                            };
+                            return values[level] ?? 250; // 43+ = 250
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 185,
+                    trainingCost: 16000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=6060/smite",
+                },
+                {
+                    id: "smite_7",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 7,
+                    requiresLevel: 46,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            46: 287, 47: 289, 48: 291, 49: 293, 50: 296,
+                            };
+                            return values[level] ?? 298; // 51+ = 298
+                        },
+                        max: (level) => {
+                            const values = {
+                            46: 323, 47: 326, 48: 328, 49: 330, 50: 333,
+                            };
+                            return values[level] ?? 335; // 51+ = 335
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 230,
+                    trainingCost: 26000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10933/smite",
+                },
+                {
+                    id: "smite_8",
+                    ...abilityMasterData.vanilla.Priest.smite,
+                    rank: 8,
+                    requiresLevel: 54,
+                    description: [
+                        "Smite an enemy for {{min}} to {{max}} Holy damage.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            54: 371, 55: 373, 56: 376, 57: 379, 58: 381,
+                            };
+                            return values[level] ?? 384; // 59+ = 384
+                        },
+                        max: (level) => {
+                            const values = {
+                            54: 415, 55: 418, 56: 421, 57: 424, 58: 426,
+                            };
+                            return values[level] ?? 429; // 59+ = 429
+                        }
+                    },
+                    castTime: 2.5,
+                    spentResource: 280,
+                    trainingCost: 40000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10934/smite",
                 },
             ],
             // priest - vanilla
@@ -7141,6 +8131,311 @@ export const baselineClassAbilities = {
                     spentResource: 240,
                     trainingCost: 2300,
                     linkToWoWHead: "https://www.wowhead.com/classic/spell=19285/hex-of-weakness",
+                },
+                {
+                    id: "mind_blast_1",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 1,
+                    requiresLevel: 10,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            10: 39, 11: 39, 12: 40, 13: 40, 14: 41,
+                            };
+                            return values[level] ?? 42; // 15+ = 42
+                        },
+                        max: (level) => {
+                            const values = {
+                            10: 43, 11: 44, 12: 45, 13: 45, 14: 46,
+                            };
+                            return values[level] ?? 46; // 15+ = 46
+                        }
+                    },
+                    spentResource: 50,
+                    trainingCost: 300,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8092/mind-blast",
+                },
+                {
+                    id: "mind_blast_2",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 2,
+                    requiresLevel: 16,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            16: 72, 17: 72, 18: 73, 19: 74, 20: 75,
+                            };
+                            return values[level] ?? 76; // 21+ = 76
+                        },
+                        max: (level) => {
+                            const values = {
+                            16: 78, 17: 79, 18: 80, 19: 81, 20: 82,
+                            };
+                            return values[level] ?? 83; // 21+ = 83
+                        }
+                    },
+                    spentResource: 80,
+                    trainingCost: 1600,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8102/mind-blast",
+                },
+                {
+                    id: "mind_blast_3",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 3,
+                    requiresLevel: 22,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            22: 112, 23: 113, 24: 114, 25: 115, 26: 116,
+                            };
+                            return values[level] ?? 117; // 27+ = 117
+                        },
+                        max: (level) => {
+                            const values = {
+                            22: 120, 23: 122, 24: 123, 25: 124, 26: 125,
+                            };
+                            return values[level] ?? 126; // 27+ = 126
+                        }
+                    },
+                    spentResource: 110,
+                    trainingCost: 4000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8103/mind-blast",
+                },
+                {
+                    id: "mind_blast_4",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 4,
+                    requiresLevel: 28,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            28: 167, 29: 168, 30: 169, 31: 171, 32: 172,
+                            };
+                            return values[level] ?? 174; // 33+ = 174
+                        },
+                        max: (level) => {
+                            const values = {
+                            28: 177, 29: 179, 30: 180, 31: 182, 32: 183,
+                            };
+                            return values[level] ?? 184; // 33+ = 184
+                        }
+                    },
+                    spentResource: 150,
+                    trainingCost: 8000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8104/mind-blast",
+                },
+                {
+                    id: "mind_blast_5",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 5,
+                    requiresLevel: 34,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            34: 217, 35: 218, 36: 220, 37: 221, 38: 223,
+                            };
+                            return values[level] ?? 225; // 39+ = 225
+                        },
+                        max: (level) => {
+                            const values = {
+                            34: 231, 35: 233, 36: 235, 37: 236, 38: 238,
+                            };
+                            return values[level] ?? 239; // 39+ = 239
+                        }
+                    },
+                    spentResource: 185,
+                    trainingCost: 12000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8105/mind-blast",
+                },
+                {
+                    id: "mind_blast_6",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 6,
+                    requiresLevel: 40,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            40: 279, 41: 280, 42: 282, 43: 284, 44: 286,
+                            };
+                            return values[level] ?? 288; // 45+ = 288
+                        },
+                        max: (level) => {
+                            const values = {
+                            40: 297, 41: 299, 42: 301, 43: 303, 44: 305,
+                            };
+                            return values[level] ?? 307; // 45+ = 307
+                        }
+                    },
+                    spentResource: 225,
+                    trainingCost: 18000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=8106/mind-blast",
+                },
+                {
+                    id: "mind_blast_7",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 7,
+                    requiresLevel: 46,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            46: 346, 47: 348, 48: 350, 49: 352, 50: 354,
+                            };
+                            return values[level] ?? 356; // 51+ = 356
+                        },
+                        max: (level) => {
+                            const values = {
+                            46: 366, 47: 369, 48: 371, 49: 373, 50: 375,
+                            };
+                            return values[level] ?? 377; // 51+ = 377
+                        }
+                    },
+                    spentResource: 265,
+                    trainingCost: 26000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10945/mind-blast",
+                },
+                {
+                    id: "mind_blast_8",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 8,
+                    requiresLevel: 52,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            52: 425, 53: 427, 54: 429, 55: 432, 56: 434,
+                            };
+                            return values[level] ?? 437; // 57+ = 437
+                        },
+                        max: (level) => {
+                            const values = {
+                            52: 449, 53: 452, 54: 454, 55: 457, 56: 459,
+                            };
+                            return values[level] ?? 461; // 57+ = 461
+                        }
+                    },
+                    spentResource: 310,
+                    trainingCost: 38000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10946/mind-blast",
+                },
+                {
+                    id: "mind_blast_9",
+                    ...abilityMasterData.vanilla.Priest.mind_blast,
+                    rank: 9,
+                    requiresLevel: 58,
+                    description: [
+                        "Blasts the target for {{min}} to {{max}} Shadow damage, but causes a high amount of threat.",
+                    ],
+                    scaling: {
+                        min: (level) => {
+                            const values = {
+                            58: 503, 59: 505,
+                            };
+                            return values[level] ?? 508; // 60+ = 508
+                        },
+                        max: (level) => {
+                            const values = {
+                            58: 531, 59: 534,
+                            };
+                            return values[level] ?? 537; // 60+ = 537
+                        }
+                    },
+                    spentResource: 350,
+                    trainingCost: 44000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10947/mind-blast",
+                },
+                {
+                    id: "mind_control_1",
+                    ...abilityMasterData.vanilla.Priest.mind_control,
+                    rank: 1,
+                    requiresLevel: 30,
+                    description: [
+                        "Controls a humanoid mind up to level {{lvl}}, but increases the time between its attacks by 25%.  Lasts up to 1 min.",
+                    ],
+                    debuffText: [
+                        "Charmed.  Time between attacks increased by 25%.",
+                    ],
+                    scaling: {
+                        lvl: (level) => {
+                            const values = {
+                            30: 32, 31: 33, 32: 34, 33: 35, 34: 36, 35: 37, 36: 38,
+                            37: 39, 38: 40, 39: 41, 40: 42, 41: 43,
+                            };
+                            return values[level] ?? 44; // 42+ = 44
+                        },
+                    },
+                    spentResource: 350,
+                    trainingCost: 10000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=605/mind-control",
+                },
+                {
+                    id: "mind_control_2",
+                    ...abilityMasterData.vanilla.Priest.mind_control,
+                    rank: 2,
+                    requiresLevel: 44,
+                    description: [
+                        "Controls a humanoid mind up to level {{lvl}}, but increases the time between its attacks by 25%.  Lasts up to 1 min.",
+                    ],
+                    debuffText: [
+                        "Charmed.  Time between attacks increased by 25%.",
+                    ],
+                    scaling: {
+                        lvl: (level) => {
+                            const values = {
+                            44: 47, 45: 48, 46: 49, 47: 50, 48: 51, 49: 52, 50: 53,
+                            51: 54, 52: 55, 53: 56, 54: 57, 55: 58,
+                            };
+                            return values[level] ?? 59; // 56+ = 59
+                        },
+                    },
+                    spentResource: 550,
+                    trainingCost: 24000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10911/mind-control",
+                },
+                {
+                    id: "mind_control_3",
+                    ...abilityMasterData.vanilla.Priest.mind_control,
+                    rank: 3,
+                    requiresLevel: 58,
+                    description: [
+                        "Controls a humanoid mind up to level {{lvl}}, but increases the time between its attacks by 25%.  Lasts up to 1 min.",
+                    ],
+                    debuffText: [
+                        "Charmed.  Time between attacks increased by 25%.",
+                    ],
+                    scaling: {
+                        lvl: (level) => {
+                            const values = {
+                            58: 62, 59: 63,
+                            };
+                            return values[level] ?? 64; // 60+ = 64
+                        },
+                    },
+                    spentResource: 750,
+                    trainingCost: 44000,
+                    linkToWoWHead: "https://www.wowhead.com/classic/spell=10912/mind-control",
                 },
                 {
                     id: "mind_soothe_1",
