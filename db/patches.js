@@ -50,6 +50,9 @@ export const patchOptions = Object.freeze({
         { value: "1.60.1.70707", label: "Beta 1.60.1.70707" },
         { value: "1.60.1.70755", label: "Beta 1.60.1.70755" },
         { value: "1.60.1.70888", label: "Beta 1.60.1.70888" },
+        { value: "1.60.1.71037", label: "Beta 1.60.1.71037" },
+        { value: "1.60.1.71139", label: "Beta 1.60.1.71139" },
+        { value: "1.60.1.71309", label: "Beta 1.60.1.71309" },
         // { value: "1.60.2", label: "Patch 1.60.2: ?" }
     ],
     peoples: [

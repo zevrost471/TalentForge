@@ -7511,16 +7511,23 @@ replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "quietus", {
   ],
 });
 
-// Subtlety: Cutthroat → Boot Knife; now empowers Shank.
-replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "cutthroat", {
+// Subtlety: Cutthroat replaced by Boot Knife (new id); now empowers Shank.
+removeTalentsByIdFrom("1.60.1.70755", "rogue", "Subtlety", ["cutthroat"]);
+insertTalentFrom("1.60.1.70755", "rogue", "Subtlety", {
+  id: "boot_knife",
   name: "Boot Knife",
   icon: "inv_sword_32",
+  row: 5,
+  col: 2,
+  ranks: 5,
+  requiresTalents: null,
   description: [
     "Grants your Shank ability a {value}% chance to add 2 Combo Points to the target.",
     {
       value: [20, 40, 60, 80, 100],
     },
   ],
+  isActive: false,
 });
 
 // Subtlety: Thousand Cuts → Death Mark; now an active finishing move.
@@ -7598,27 +7605,41 @@ replaceTalentFrom("1.60.1.70755", "shaman", "Elemental", "lightning_overload", {
   ],
 });
 
-// Elemental: Lava Burst → Call of Thunder; now a passive that boosts Lightning Bolt/Chain Lightning crit.
-replaceTalentFrom("1.60.1.70755", "shaman", "Elemental", "lava_burst", {
+// Elemental: Lava Burst replaced by Call of Thunder (new id); now a passive that boosts Lightning Bolt/Chain Lightning crit.
+removeTalentsByIdFrom("1.60.1.70755", "shaman", "Elemental", ["lava_burst"]);
+insertTalentFrom("1.60.1.70755", "shaman", "Elemental", {
+  id: "call_of_thunder",
   name: "Call of Thunder",
   icon: "spell_nature_callstorm",
-  isActive: false,
-  castTime: null,
-  cooldown: null,
-  spentResource: null,
-  range: null,
+  row: 4,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
   description: [
     "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5%.",
   ],
+  isActive: false,
 });
 
-// Elemental: Elemental Mastery → Lightning Mastery; now lightning-focused (prerequisite now displays as Call of Thunder).
-replaceTalentFrom("1.60.1.70755", "shaman", "Elemental", "elemental_mastery", {
+// Elemental: Elemental Mastery replaced by Lightning Mastery (new id); now lightning-focused.
+removeTalentsByIdFrom("1.60.1.70755", "shaman", "Elemental", ["elemental_mastery"]);
+insertTalentFrom("1.60.1.70755", "shaman", "Elemental", {
+  id: "lightning_mastery",
   name: "Lightning Mastery",
   icon: "spell_nature_unrelentingstorm",
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "call_of_thunder",
   description: [
     "Gain mastery over Lightning, reducing the cast time of your Lightning Bolt spell by 0.5 sec, and removing the cooldown from your Chain Lightning spell. Lasts 15 sec.",
   ],
+  isActive: true,
+  castTime: null,
+  cooldown: 180,
+  spentResource: null,
+  range: null,
+  requiresWeapon: 0,
 });
 
 // --- Enhancement ---
@@ -7651,6 +7672,7 @@ replaceTalentFrom("1.60.1.70755", "shaman", "Enhancement", "flurry", {
 
 // Enhancement: Stormstrike now deals 150% weapon damage.
 replaceTalentFrom("1.60.1.70755", "shaman", "Enhancement", "stormstrike", {
+  cooldown: 6,
   description: [
     "Instantly strike for 150% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.",
   ],
@@ -7789,3 +7811,310 @@ replaceTalentFrom("1.60.1.70888", "druid", "Restoration", "swiftmend", {
   ],
 });
 
+// ==================== PATCH 1.60.1.71037 ====================
+
+// === PRIEST ===
+
+// Shadow: Vampiric Embrace party healing reduced from 20% to 10%; Priest receives 100% increased healing.
+replaceTalentFrom("1.60.1.71037", "priest", "Shadow", "vampiric_embrace", {
+  description: [
+    "Afflicts your target with Shadow energy that causes all party members to be healed for 10% of any Shadow spell damage you deal for 30 sec. You receive 100% increased healing on yourself from this effect.",
+  ],
+});
+
+// === SHAMAN ===
+
+// Enhancement: Mental Dexterity Intellect-to-Attack-Power conversion reduced (50/100/150% → 33/66/100%).
+replaceTalentFrom("1.60.1.71037", "shaman", "Enhancement", "mental_dexterity", {
+  description: [
+    "Increases your Attack Power by an amount equal to {value}% of your Intellect.",
+    {
+      value: [33, 66, 100],
+    },
+  ],
+});
+
+// Enhancement: Stormstrike weapon damage reduced from 150% to 100%; cooldown increased from 6 to 8 sec.
+replaceTalentFrom("1.60.1.71037", "shaman", "Enhancement", "stormstrike", {
+  cooldown: 8,
+  description: [
+    "Instantly strike for 100% weapon damage and increase the damage you deal to the target with your next Lightning Bolt, Chain Lightning, or Earth Shock spell by 20% for 12 sec.",
+  ],
+});
+
+// ==================== PATCH 1.60.1.71139 ====================
+
+// === PALADIN ===
+
+// Holy: Oath of Light duration increased from 5 to 60 minutes.
+replaceTalentFrom("1.60.1.71139", "paladin", "Holy", "oath_of_light", {
+  description: [
+    "Swear an Oath to protect target ally for 60 min, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at any one time.",
+  ],
+});
+
+// === DRUID ===
+
+// Balance: Improved Wrath renamed to Starlight Wrath; cast-time reduction now also applies to Starfire.
+removeTalentsByIdFrom("1.60.1.71139", "druid", "Balance", ["improved_wrath"]);
+insertTalentFrom("1.60.1.71139", "druid", "Balance", {
+  id: "starlight_wrath",
+  name: "Starlight Wrath",
+  icon: "spell_nature_abolishmagic",
+  row: 0,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Reduces the cast time of your Wrath and Starfire spells by {value1} sec and the Mana cost of your Wrath spell by {value2}%.",
+    {
+      value1: [0.1, 0.2, 0.3, 0.4, 0.5],
+      value2: [10, 20, 30, 40, 50],
+    },
+  ],
+  isActive: false,
+});
+
+// Balance: Improved Moonfire replaced by Moon and Stars at same position.
+removeTalentsByIdFrom("1.60.1.71139", "druid", "Balance", ["improved_moonfire"]);
+insertTalentFrom("1.60.1.71139", "druid", "Balance", {
+  id: "moon_and_stars",
+  name: "Moon and Stars",
+  icon: "spell_nature_starfall",
+  row: 1,
+  col: 1,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Increases the damage and critical strike chance of your Moonfire spell by {value1}% and gives your Starfire spell a {value2}% chance not to lose casting time from taking damage.",
+    {
+      value1: [5, 10],
+      value2: [50, 100],
+    },
+  ],
+  isActive: false,
+});
+
+// Balance: Vengeance prerequisite updated from improved_moonfire to moon_and_stars.
+replaceTalentFrom("1.60.1.71139", "druid", "Balance", "vengeance", {
+  requiresTalents: "moon_and_stars",
+});
+
+// Balance: Improved Starfire reduced from 5 to 2 ranks; cast-time reduction removed.
+replaceTalentFrom("1.60.1.71139", "druid", "Balance", "improved_starfire", {
+  ranks: 2,
+  description: [
+    "Your Starfire spell has a {value}% chance to stun its target for 3 sec.",
+    {
+      value: [8, 15],
+    },
+  ],
+});
+
+// Balance: Eclipse gains a Wrath critical strike chance bonus.
+replaceTalentFrom("1.60.1.71139", "druid", "Balance", "eclipse", {
+  description: [
+    "Increases the critical strike chance of your Wrath spell by {value1}%, and your Wrath spell reduces the cast time of your next 2 Starfire spells by {value2} sec. Stores up to 4 charges. Lasts 15 sec.",
+    {
+      value1: [7, 13, 20],
+      value2: [0.17, 0.33, 0.50],
+    },
+  ],
+});
+
+// Balance: Moonfury replaced by Dreamstate at row 5, col 1.
+removeTalentsByIdFrom("1.60.1.71139", "druid", "Balance", ["moonfury"]);
+insertTalentFrom("1.60.1.71139", "druid", "Balance", {
+  id: "dreamstate",
+  name: "Dreamstate",
+  icon: "ability_druid_dreamstate",
+  row: 5,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "When you cast Innervate on a target other than yourself, you gain {value}% of the effect as well.",
+    {
+      value: [20, 40, 60, 80, 100],
+    },
+  ],
+  isActive: false,
+});
+
+// Balance: Moonkin Form now explicitly lists the 10% Arcane and Nature damage bonus.
+replaceTalentFrom("1.60.1.71139", "druid", "Balance", "moonkin_form", {
+  description: [
+    "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by 10%, Omen of Clarity's chance to trigger by 100%, Armor contribution from items by 360%, and all party or raid members within 45 yards have their Critical Strike chance increased by 3%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\n\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+  ],
+});
+
+// ===========================================================================
+// 1.60.1.71309
+// ===========================================================================
+
+// Paladin Holy: Oath of Light healing values increased.
+replaceTalentFrom("1.60.1.71309", "paladin", "Holy", "oath_of_light", {
+  description: [
+    "Swear an Oath to protect target ally for 60 min, increasing the healing of your Holy Light on them by up to 600, your Flash of Light by up to 175, and your Holy Shock by up to 345. Only one Oath of Light may be sworn by the Paladin at any one time.",
+  ],
+});
+
+// Paladin Holy: Holy Shock healing increased.
+replaceTalentFrom("1.60.1.71309", "paladin", "Holy", "holy_shock", {
+  description: [
+    "Blasts the target with Holy energy, causing 129 to 139 Holy damage to an enemy, or 132 to 142 healing to an ally.",
+  ],
+});
+
+// Paladin Protection: Improved Righteous Fury damage reduction increased.
+replaceTalentFrom("1.60.1.71309", "paladin", "Protection", "improved_righteous_fury", {
+  description: [
+    "While Righteous Fury is active, all damage taken is reduced by {value}%.",
+    {
+      value: [4, 8, 12],
+    },
+  ],
+});
+
+// Paladin Protection: Holy Shield damage per block decreased.
+replaceTalentFrom("1.60.1.71309", "paladin", "Protection", "holy_shield", {
+  description: [
+    "Increases chance to block by 30% for 10 sec, and deals 62 Holy damage for each attack blocked while active. Damage caused by Holy Shield causes 20% additional threat. Each block expends a charge. 4 charges.",
+  ],
+});
+
+// --- Hunter ---
+
+// Beast Mastery: Summon Hawk damage decreased.
+replaceTalentFrom("1.60.1.71309", "hunter", "Beast Mastery", "summon_hawk", {
+  description: [
+    "Command a hawk to dive-bomb your targeted enemy, dealing 24 Physical damage and continuing its assault for 18 sec. Only 2 hawks can be active at once. Summon Hawk shares its cooldown with Arcane Shot.",
+  ],
+});
+
+// Marksmanship: Lone Wolf damage bonus decreased.
+replaceTalentFrom("1.60.1.71309", "hunter", "Marksmanship", "lone_wolf", {
+  description: [
+    "You deal 15% increased damage with all attacks while you do not have an active pet.",
+  ],
+});
+
+// Marksmanship: Trueshot Aura RAP bonus decreased.
+replaceTalentFrom("1.60.1.71309", "hunter", "Marksmanship", "trueshot_aura", {
+  description: [
+    "Increases the Ranged Attack Power of party or raid members within 45 yds by 15.",
+  ],
+});
+
+// Survival: Strider Kick now shares cooldown with Aimed Shot and Multi-Shot.
+replaceTalentFrom("1.60.1.71309", "hunter", "Survival", "strider_kick", {
+  description: [
+    "A powerful kick that deals 100% melee weapon damage and increases movement speed by 30% for 3 sec. Strider Kick shares its cooldown with Aimed Shot and Multi-Shot.",
+  ],
+});
+
+// --- Rogue ---
+
+// Assassination: Mutilate damage and Poisoned target bonus increased.
+replaceTalentFrom("1.60.1.71309", "rogue", "Assassination", "mutilate", {
+  description: [
+    "Instantly attacks with both weapons for 100% weapon damage plus an additional 44 with each weapon. Damage increased by 50% against Poisoned targets. Awards 2 Combo Points.",
+  ],
+});
+
+// Combat: Aggression damage bonus increased.
+replaceTalentFrom("1.60.1.71309", "rogue", "Combat", "aggression", {
+  description: [
+    "Increases the damage of your Sinister Strike and Eviscerate abilities by {value}%.",
+    {
+      value: [10, 20, 30],
+    },
+  ],
+});
+
+// Combat: Dual Wield Specialization off-hand bonus increased.
+replaceTalentFrom("1.60.1.71309", "rogue", "Combat", "dual_wield_specialization", {
+  description: [
+    "Increases the damage done by your off-hand weapon by {value}%.",
+    {
+      value: [50, 100],
+    },
+  ],
+});
+
+// Subtlety: Hemorrhage damage and Rupture/Garrote bonus increased.
+replaceTalentFrom("1.60.1.71309", "rogue", "Subtlety", "hemorrhage", {
+  description: [
+    "An instant strike that deals 145% weapon damage (210% if a Dagger is equipped) and causes the target to take 40% increased Rupture and Garrote damage from the Rogue. Lasts 15 sec. Awards 1 Combo Point.",
+  ],
+});
+
+// Subtlety: Boot Knife now also makes the next Finishing Move cost 10 less Energy.
+replaceTalentFrom("1.60.1.71309", "rogue", "Subtlety", "boot_knife", {
+  description: [
+    "Grants your Shank ability a {value}% chance to add 2 Combo Points to the target and cause your next Finishing Move to cost 10 less Energy.",
+    {
+      value: [20, 40, 60, 80, 100],
+    },
+  ],
+});
+
+// --- Priest ---
+
+// Shadow: Improved Mind Flay per-instance damage bonus increased.
+replaceTalentFrom("1.60.1.71309", "priest", "Shadow", "improved_mind_flay", {
+  description: [
+    "Each instance of damage of Mind Flay deals {value}% more damage than its previous instance of damage.",
+    {
+      value: [18, 35],
+    },
+  ],
+});
+
+// Shadow: Shadow Weaving Shadow damage debuff increased from 2% to 3%.
+replaceTalentFrom("1.60.1.71309", "priest", "Shadow", "shadow_weaving", {
+  description: [
+    "Your Shadow damage spells have a {value}% chance to increase the Shadow damage the target takes from you by 3% for 15 sec, stacking up to 5 times.",
+    {
+      value: [33, 66, 100],
+    },
+  ],
+});
+
+// --- Shaman ---
+
+// Elemental: Call of Thunder now also reduces Mana cost of Lightning Bolt and Chain Lightning by 50%.
+replaceTalentFrom("1.60.1.71309", "shaman", "Elemental", "call_of_thunder", {
+  description: [
+    "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by 5% and reduces their Mana cost by 50%.",
+  ],
+});
+
+// Elemental: Lightning Mastery cooldown reduced from 180 to 120 sec.
+replaceTalentFrom("1.60.1.71309", "shaman", "Elemental", "lightning_mastery", {
+  cooldown: 120,
+});
+
+// Enhancement: Maelstrom Weapon tooltip updated.
+
+// --- Druid ---
+
+// Feral Combat: Thick Hide tooltip updated.
+
+// Feral Combat: Lacerate weapon damage per application doubled.
+replaceTalentFrom("1.60.1.71309", "druid", "Feral Combat", "lacerate", {
+  description: [
+    "Lacerates the enemy target, making them bleed for 20 damage over 15 sec plus 20% weapon damage per existing application of Lacerate on the target. Causes a high amount of threat. This effect stacks up to 5 times on the same target.",
+  ],
+});
+
+// Feral Combat: Natural Reaction dodge chance doubled.
+replaceTalentFrom("1.60.1.71309", "druid", "Feral Combat", "natural_reaction", {
+  description: [
+    "Increases your dodge chance by {value1}%, and gives you a {value2}% chance to gain 5 Rage each time you dodge.",
+    {
+      value1: [2, 4, 6, 8, 10],
+      value2: [20, 40, 60, 80, 100],
+    },
+  ],
+});
