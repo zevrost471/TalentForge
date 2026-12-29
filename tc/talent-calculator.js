@@ -1548,13 +1548,13 @@ function renderTalentTrees() {
                     const reachedMax = unlocked && maxPointsReached && points === 0;
 
                     if (reachedMax || (!unlocked && !isMaxed) || (isLocked && !isMaxed)) {
-                        borderClass = "border-gray-600 grayscale-[100%] brightness-[100%]";
+                        borderClass = "talent-locked grayscale-[100%] brightness-[100%]";
                         rankTextColor = "text-gray-400";
                     } else if (!isMaxed) {
-                        borderClass = "border-green-500 cursor-pointer";
+                        borderClass = "talent-available cursor-pointer";
                         rankTextColor = "text-green-400";
                     } else {
-                        borderClass = "border-yellow-500 cursor-pointer";
+                        borderClass = "talent-maxed cursor-pointer";
                         rankTextColor = "text-yellow-300";
                     }
 
@@ -1569,7 +1569,7 @@ function renderTalentTrees() {
                         class="relative group w-full h-full"
                         data-tree="${treeName}" data-id="${talent.id}"
                     >
-                        <div class="talent-icon w-full h-full border rounded ${borderClass} hover:brightness-110"
+                        <div class="talent-icon w-full h-full rounded ${borderClass} hover:brightness-110"
                                 data-tree="${treeName}" data-id="${talent.id}">
                             <img
                                 src="${resolveIconUrl(talent.icon, talent.id)}"
@@ -1701,19 +1701,19 @@ function updateTalentTreesInPlace(classKey) {
 
         let borderClasses, rankTextColor;
         if (reachedMax || (!unlocked && !isMaxed) || (isTreeLocked && !isMaxed)) {
-            borderClasses = ['border-gray-600', 'grayscale-[100%]', 'brightness-[100%]'];
+            borderClasses = ['talent-locked', 'grayscale-[100%]', 'brightness-[100%]'];
             rankTextColor = 'text-gray-400';
         } else if (!isMaxed) {
-            borderClasses = ['border-green-500', 'cursor-pointer'];
+            borderClasses = ['talent-available', 'cursor-pointer'];
             rankTextColor = 'text-green-400';
         } else {
-            borderClasses = ['border-yellow-500', 'cursor-pointer'];
+            borderClasses = ['talent-maxed', 'cursor-pointer'];
             rankTextColor = 'text-yellow-300';
         }
 
         iconEl.classList.remove(
-            'border-gray-600', 'grayscale-[100%]', 'brightness-[100%]',
-            'border-green-500', 'border-yellow-500', 'cursor-pointer'
+            'talent-locked', 'talent-available', 'talent-maxed',
+            'grayscale-[100%]', 'brightness-[100%]', 'cursor-pointer'
         );
         iconEl.classList.add(...borderClasses);
 
@@ -4167,6 +4167,22 @@ function syncRaceDropdown() {
     }
 }
 
+function _syncClassSelectorVisibility() {
+    const selectClassContainer = document.getElementById('select-class-container');
+    const dropdownBar = document.getElementById('class-dropdown-bar');
+    const classMode = localStorage.getItem('tc_classSelector') ?? 'buttons';
+    if (!currentState.version) {
+        selectClassContainer?.classList.add('hidden');
+        dropdownBar?.classList.add('hidden');
+    } else if (classMode === 'dropdown') {
+        selectClassContainer?.classList.add('hidden');
+        dropdownBar?.classList.remove('hidden');
+    } else {
+        selectClassContainer?.classList.remove('hidden');
+        dropdownBar?.classList.add('hidden');
+    }
+}
+
 function applyTCPrefs() {
     delete document.documentElement.dataset.tcClass;
     delete document.documentElement.dataset.tcSidebar;
@@ -4175,16 +4191,8 @@ function applyTCPrefs() {
     const classMode  = localStorage.getItem('tc_classSelector')  ?? 'buttons';
     const sidebarPos = localStorage.getItem('tc_sidebarPosition') ?? 'inline';
 
-    const selectClassContainer = document.getElementById('select-class-container');
-    const dropdownBar = document.getElementById('class-dropdown-bar');
-    if (classMode === 'dropdown') {
-        selectClassContainer?.classList.add('hidden');
-        dropdownBar?.classList.remove('hidden');
-        syncClassDropdown();
-    } else {
-        selectClassContainer?.classList.remove('hidden');
-        dropdownBar?.classList.add('hidden');
-    }
+    _syncClassSelectorVisibility();
+    if (classMode === 'dropdown') syncClassDropdown();
 
     if (sidebarPos === 'fixed') {
         sidebar.classList.add('tc-sidebar-fixed');
