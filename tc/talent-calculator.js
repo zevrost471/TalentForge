@@ -15,14 +15,7 @@ import {
     raceBaseData, 
     customRacesByFaction 
 } from '../db/custom/races.js';
-import {
-    getResourceText,
-    getRangeText,
-    formatCooldown,
-    getRequirementText,
-    formatTalentTooltipDescription,
-    capitalize,
-} from './tooltip-format.js';
+import { formatCooldown, getRangeText, getResourceText, getRequirementText, formatTalentTooltipDescription } from '../db/tooltip-format.js';
 import {
     generateBuildStringFromBuild,
 } from './build-codec.js';
@@ -457,7 +450,7 @@ function getTalentTooltip(talent, currentRank, classKey, treeName, showNextRank 
         let castText = "";
         if (talent.isInstant || !talent.castTime) {
             // Instant cast
-            castText = "Instant cast";
+            castText = "Instant";
         } else if (talent.isChanneled) {
             // Has cast time + flagged channeled
             castText = `Channeled (${talent.castTime} sec cast)`;
@@ -626,7 +619,7 @@ function getCataBaseTalentTooltip(talent, classKey) {
         let castText = "";
         if (talent.isInstant || !talent.castTime) {
             // Instant cast
-            castText = "Instant cast";
+            castText = "Instant";
         } else if (talent.isChanneled) {
             // Has cast time + flagged channeled
             castText = `Channeled (${talent.castTime} sec cast)`;

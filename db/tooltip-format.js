@@ -1,14 +1,16 @@
-// ability-tooltip.js
+// tooltip-format.js
 // Builds tooltip HTML for db related list items, matching the TC tooltip visual format.
 
-function formatCooldown(cooldown) {
-    if (!cooldown) return '';
-    if (cooldown >= 3600) return `${cooldown / 3600} hr cooldown`;
-    if (cooldown >= 60)   return `${cooldown / 60} min cooldown`;
-    return `${cooldown} sec cooldown`;
+// Cooldown line (e.g. "6 sec cooldown", "1.5 min cooldown").
+export function formatCooldown(cd) {
+    if (!cd) return '';
+    if (cd >= 3600) return cd % 3600 === 0 ? `${cd / 3600} hr cooldown` : `${(cd / 3600).toFixed(1)} hr cooldown`;
+    if (cd >= 60)   return cd % 60 === 0   ? `${cd / 60} min cooldown`  : `${(cd / 60).toFixed(1)} min cooldown`;
+    return `${cd} sec cooldown`;
 }
 
-function getRangeText(range, minRange, maxRange) {
+// Range line (e.g. "Melee Range", "30 yd range", "5 - 30 yd range").
+export function getRangeText(range, minRange, maxRange) {
     if (range === null && minRange && maxRange) return `${minRange} - ${maxRange} yd range`;
     if (range === 0) return 'Melee Range';
     if (range > 200) return 'Unlimited range';
@@ -16,8 +18,10 @@ function getRangeText(range, minRange, maxRange) {
     return '';
 }
 
-// Mirrors TC's getResourceText — classKey uses underscores ('death_knight'), not camelCase.
-function getResourceText(classKey, spentResource, percentageOfBaseMana, resourceType, expansion) {
+// Resource cost line (e.g. "15 Rage", "80 Mana", "11% of base mana").
+// For talent data: use exported getResourceText (reads absoluteSpent).
+// For ability/spell data: use this internal variant (reads percentageOfBaseMana).
+function getResourceTextForAbility(classKey, spentResource, percentageOfBaseMana, resourceType, expansion) {
     if (!spentResource) return '';
     switch (classKey) {
         case 'warrior':
@@ -30,7 +34,7 @@ function getResourceText(classKey, spentResource, percentageOfBaseMana, resource
             if (expansion === 'cataclysm') return `${spentResource} Focus`;
             break; // fall through to mana default
         case 'druid':
-            if (resourceType === 2) return `${spentResource} Rage`;
+            if (resourceType === 2) return `${spentResource} Rage`; // Rage for druids (Feral)
             if (resourceType === 3) return `${spentResource} Energy`;
             break; // fall through to mana default
     }
@@ -39,8 +43,33 @@ function getResourceText(classKey, spentResource, percentageOfBaseMana, resource
         : `${spentResource} Mana`;
 }
 
-// Mirrors TC's getRequirementText — classKey uses underscores ('death_knight').
-function getRequirementText(ab, classKey) {
+// Resource cost line for talent data (reads absoluteSpent from base-talents.js).
+// absoluteSpent: false (or absent) → "X% of base mana"; true → "X Mana".
+export function getResourceText(expansion, classKey, spentResource, absoluteSpent, resourceType) {
+    if (!spentResource) return "";
+    switch (classKey) {
+        case "warrior":
+            return `${spentResource} Rage`;
+        case "rogue":
+            return `${spentResource} Energy`;
+        case "death_knight":
+            return `${spentResource} Runic Power`;
+        case "hunter":
+            if (expansion === "cataclysm") return `${spentResource} Focus`;
+            break; // fall through to mana default
+        case "druid":
+            if (resourceType === 2) return `${spentResource} Rage`; // Rage for druids (Feral)
+            if (resourceType === 3) return `${spentResource} Energy`;
+            break; // fall through to mana default
+    }
+    // If absoluteSpent is true → show absolute mana cost
+    if (absoluteSpent) return `${spentResource} Mana`;
+    // Otherwise → show percentage-based mana cost
+    return `${spentResource}% of base mana`;
+}
+
+// Weapon / form / stance / reagent requirement lines. `classKey` uses underscores ('death_knight').
+export function getRequirementText(ab, classKey) {
     const requirements = [];
 
     // Weapon requirements
@@ -80,8 +109,8 @@ function getRequirementText(ab, classKey) {
     if (classKey === 'warlock' && ab.requiresSoulShard) requirements.push('Reagents:<br>&nbsp;&nbsp;Soul Shard');
 
     // Item reagents. Each entry is a string, or { name, count } for quantities > 1.
-    if (ab.reagent) {
-        const reagents = (Array.isArray(ab.reagent) ? ab.reagent : [ab.reagent]).map(r =>
+    if (ab.reagents) {
+        const reagents = (Array.isArray(ab.reagents) ? ab.reagents : [ab.reagents]).map(r =>
             typeof r === 'string' ? r : (r.count > 1 ? `${r.name} (${r.count})` : r.name)
         );
         if (reagents.length) {
@@ -102,7 +131,8 @@ function getRequirementText(ab, classKey) {
 
 function buildActiveRows(ab, classKey, expansion) {
     const lines = [];
-    const resourceText = getResourceText(classKey, ab.spentResource, ab.percentageOfBaseMana, ab.resourceType, expansion);
+    const isPercentageMana = ab.percentageOfBaseMana ?? (ab.absoluteSpent === false);
+    const resourceText = getResourceTextForAbility(classKey, ab.spentResource, isPercentageMana, ab.resourceType, expansion);
     const rangeText = getRangeText(ab.range, ab.minRange, ab.maxRange);
     if (resourceText && rangeText) {
         lines.push(`<div class="flex justify-between text-sm text-white"><span>${resourceText}</span><span>${rangeText}</span></div>`);
@@ -166,8 +196,36 @@ export function buildAbilityTooltip(ab, className, expansion) {
                 }
             }
         }
-        lines.push(`<div class="mt-1 text-sm text-yellow-300">${descHtml}</div>`);
+        lines.push(formatTalentTooltipDescription(descHtml, expansion));
     }
 
     return lines.join('\n');
+}
+
+function parseTooltipLines(html) {
+    return html.replace(/<br\s*\/?>/gi, '\n')
+               .split('\n')
+               .map(l => l.trim());
+}
+
+function isSubheaderLine(line, expansion) {
+    if (expansion !== 'cataclysm') return false;
+    if (/[.!?:]$/.test(line)) return false;
+    if (line.startsWith('-')) return false;
+    if (/^\d/.test(line)) return false;
+    if (!/[a-zA-Z]/.test(line)) return false;
+    if (line.length > 55) return false;
+    return true;
+}
+
+export function formatTalentTooltipDescription(html, expansion) {
+    const lines = parseTooltipLines(html);
+    const out = [];
+    for (const line of lines) {
+        if (!line) { out.push('<br>'); continue; }
+        out.push(isSubheaderLine(line, expansion)
+            ? `<div class="text-sm text-white">${line}</div>`
+            : `<div class="text-sm text-yellow-300">${line}</div>`);
+    }
+    return out.join('\n');
 }

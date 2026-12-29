@@ -13,7 +13,7 @@ import { abilityData } from './ability-data.js';
 import { classColors } from '../tc/class-colors.js';
 import { getClassScreenshots } from './class-screenshots.js';
 import { expansionIcon, EXPANSION_COLORS } from './expansions.js';
-import { buildAbilityTooltip } from './ability-tooltip.js';
+import { buildAbilityTooltip } from './tooltip-format.js';
 import { CLASS_SKILLS_PER_CLASS, ADDITIONAL_WEAPON_SKILLS_PER_EXPANSION, ADDITIONAL_ARMOR_SKILLS_PER_EXPANSION, REMOVED_ARMOR_SKILLS_PER_EXPANSION, REMOVED_WEAPON_SKILLS_PER_EXPANSION } from './class-skills.js';
 import { GENERAL_COMBAT_ABILITIES_PER_CLASS, ADDITIONAL_GENERAL_ABILITIES_PER_EXPANSION, REMOVED_GENERAL_ABILITIES_PER_EXPANSION, COMBAT_ABILITY_DEFS } from './general-abilities.js';
 import { ARMOR_SKILLS } from './armor-proficiencies.js';
