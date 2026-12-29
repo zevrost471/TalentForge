@@ -41,30 +41,31 @@ export const baseTreeData = {
 // Define versions that share the same data
 export const sharedVersions = [
     "0.12",
-    "1.1",
-    "1.2",
-    "1.3",
-    "1.4",
-    "1.5",
-    "1.6",
-    "1.7",
-    "1.8",
-    "1.9",
-    "1.10",
-    "1.11",
-    "1.12",
-    "1.13",
-    "1.14",
-    "1.15",
-    "2.4",
+    "1.1.0",
+    "1.2.0",
+    "1.3.0",
+    "1.4.0",
+    "1.5.0",
+    "1.6.0",
+    "1.7.0",
+    "1.8.0",
+    "1.9.0",
+    "1.10.0",
+    "1.11.0",
+    "1.12.0",
+    "1.13.0",
+    "1.14.1",
+    "1.15.0",
+    "2.5.0",
     "3.2.0",
-    "3.3.5",
-    "4.3.5",
+    "3.4.0",
+    "4.4.2",
     "custom1",
     "1.0.0e",
     "1.16.0t",
     "1.16.1t",
     "1.17.2t",
+    "1.18.1t",
     "1.60.0",
     "1.60.1.69876",
     "1.60.1.70009",
@@ -96,8 +97,8 @@ sharedVersions.forEach((version) => {
     }
 });
 
-// Modify just 1.11 (e.g., remove one tree from Priest)
-// talentTreeData["1.11"].classes.priest.trees = ["Discipline", "Holy"];  // Shadow not yet available
+// Modify just 1.11.0 (e.g., remove one tree from Priest)
+// talentTreeData["1.11.0"].classes.priest.trees = ["Discipline", "Holy"];  // Shadow not yet available
 
 talentTreeData["0.12"].classes.hunter.trees = [
     "Beast Mastery",
@@ -107,6 +108,7 @@ talentTreeData["0.12"].classes.hunter.trees = [
 
 const mageTrees = ["Arcane", "Frost", "Fire"];
 
-["0.12", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9", "1.10"].forEach(version => {
+["0.12", "1.1.0", "1.2.0", "1.3.0", "1.4.0", "1.5.0", "1.6.0", 
+    "1.7.0", "1.8.0", "1.9.0", "1.10.0"].forEach(version => {
     talentTreeData[version].classes.mage.trees = mageTrees;
 });

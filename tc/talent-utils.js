@@ -140,21 +140,35 @@ export function replaceTalentTreeOld(version, classKey, treeName, talentSpecs) {
     talentsAttributedByVersion[version][classKey][treeName] = replacedTree;
 }
 
+function compareVersionTuples(a, b) {
+    const pa = a.split('.').map(s => parseInt(s, 10) || 0);
+    const pb = b.split('.').map(s => parseInt(s, 10) || 0);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff;
+    }
+    return 0;
+}
+
+// Returns the non-numeric trailing suffix of a version string's last segment,
+// e.g. "1.0.0e" → "e", "1.16.1t" → "t", "1.6.0" → "".
+function getBranchSuffix(version) {
+    return version.split('.').pop().replace(/^\d+/, '');
+}
+
 function getVersionsUpTo(versionParam) {
-    const targetParts = versionParam.split('.');        // e.g. ["1","10"]
-    const major = targetParts[0];                        // "1"
-    const targetPartsCount = targetParts.length;        // 2 for "1.10"
-    const patchNumber = parseInt(targetParts[targetParts.length - 1], 10); // 10
+    const targetParts = versionParam.split('.');
+    const major = targetParts[0];
+    const targetPartsCount = targetParts.length;
+    const targetSuffix = getBranchSuffix(versionParam);
 
     return Object.keys(talentsAttributedByVersion).filter(v => {
         const parts = v.split('.');
-        if (parts.length !== targetPartsCount) return false;     // same number of parts
-        if (parts[0] !== major) return false;                     // same major number
-
-        const lastNum = parseInt(parts[parts.length - 1], 10);
-        if (isNaN(lastNum)) return false;
-
-        return lastNum <= patchNumber;
+        if (parts.length !== targetPartsCount) return false;
+        if (parts[0] !== major) return false;
+        if (getBranchSuffix(v) !== targetSuffix) return false;
+        return compareVersionTuples(v, versionParam) <= 0;
     });
 }
 
@@ -162,17 +176,14 @@ function getVersionsFrom(versionParam) {
     const targetParts = versionParam.split('.');
     const major = targetParts[0];
     const targetPartsCount = targetParts.length;
-    const patchNumber = parseInt(targetParts[targetParts.length - 1], 10);
+    const targetSuffix = getBranchSuffix(versionParam);
 
     return Object.keys(talentsAttributedByVersion).filter(v => {
         const parts = v.split('.');
         if (parts.length !== targetPartsCount) return false;
         if (parts[0] !== major) return false;
-
-        const lastNum = parseInt(parts[parts.length - 1], 10);
-        if (isNaN(lastNum)) return false;
-
-        return lastNum >= patchNumber;
+        if (getBranchSuffix(v) !== targetSuffix) return false;
+        return compareVersionTuples(v, versionParam) >= 0;
     });
 }
 

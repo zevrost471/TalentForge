@@ -27,29 +27,29 @@ import {
  *   - Replacing existing talents with updated versions
  *
  * Changes may apply to:
- *   - A specific patch (e.g., "1.10")
+ *   - A specific patch (e.g., "1.10.0")
  *   - Multiple patches up to a target patch, as handled by getVersionsUpTo(versionParam)
  */
 
-// Remove "Moonkin Form" from 1.12 Balance tree
+// Remove "Moonkin Form" from 1.12.0 Balance tree
 /*
-talentsAttributedByVersion["1.12"].druid.Balance = talentsAttributedByVersion["1.12"].druid.Balance.filter(
+talentsAttributedByVersion["1.12.0"].druid.Balance = talentsAttributedByVersion["1.12.0"].druid.Balance.filter(
     t => t.id !== "moonkin_form"
 );
 */
 
-removeTalentsById("1.7", "druid", "Balance", [
+removeTalentsById("1.7.0", "druid", "Balance", [
   "natural_shapeshifter",
   "natural_weapons",
   "moonkin_form",
 ]);
 
-moveTalent("1.7", "druid", "Balance", "natures_reach", 1, 2);
-moveTalent("1.7", "druid", "Balance", "vengeance", 5, 1);
-moveTalent("1.7", "druid", "Balance", "improved_starfire", 2, 0);
-moveTalent("1.7", "druid", "Balance", "moonfury", 4, 0);
+moveTalent("1.7.0", "druid", "Balance", "natures_reach", 1, 2);
+moveTalent("1.7.0", "druid", "Balance", "vengeance", 5, 1);
+moveTalent("1.7.0", "druid", "Balance", "improved_starfire", 2, 0);
+moveTalent("1.7.0", "druid", "Balance", "moonfury", 4, 0);
 
-replaceTalent("1.7", "druid", "Balance", "improved_thorns", {
+replaceTalent("1.7.0", "druid", "Balance", "improved_thorns", {
   row: 3,
   col: 0,
   ranks: 5,
@@ -61,25 +61,25 @@ replaceTalent("1.7", "druid", "Balance", "improved_thorns", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Balance", "omen_of_clarity", {
+replaceTalent("1.7.0", "druid", "Balance", "omen_of_clarity", {
   icon: "spell_shadow_manaburn",
   requiresTalents: null,
 });
 
-replaceTalent("1.7", "druid", "Balance", "vengeance", {
+replaceTalent("1.7.0", "druid", "Balance", "vengeance", {
   row: 5,
   col: 1,
   requiresTalents: "natures_grace",
 });
 
-replaceTalent("1.7", "druid", "Balance", "moonglow", {
+replaceTalent("1.7.0", "druid", "Balance", "moonglow", {
   row: 3,
   col: 1,
   ranks: 5,
   requiresTalents: "improved_moonfire",
 });
 
-bulkInsertTalents("1.7", "druid", "Balance", [
+bulkInsertTalents("1.7.0", "druid", "Balance", [
   {
     id: "swiftshifting",
     name: "Swiftshifting",
@@ -124,12 +124,12 @@ bulkInsertTalents("1.7", "druid", "Balance", [
   },
 ]);
 
-removeTalentsById("1.7", "druid", "Feral Combat", [
+removeTalentsById("1.7.0", "druid", "Feral Combat", [
   "faerie_fire_feral",
   "leader_of_the_pack",
 ]);
 
-replaceTalent("1.7", "druid", "Feral Combat", "feral_aggression_old", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "feral_aggression_old", {
   description: [
     "Increases the Attack Power reduction of your Demoralizing Roar by {value}%.",
     {
@@ -138,7 +138,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "feral_aggression_old", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "feral_instinct", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "feral_instinct", {
   name: "Improved Prowl",
   row: 2,
   col: 0,
@@ -151,7 +151,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "feral_instinct", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "brutal_impact", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "brutal_impact", {
   name: "Improved Bash",
   description: [
     "Increases the stun duration of your Bash ability by 0.5 seconds.",
@@ -159,7 +159,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "brutal_impact", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "thick_hide", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "thick_hide", {
   row: 4,
   col: 0,
   description: [
@@ -170,7 +170,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "thick_hide", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "feline_swiftness", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "feline_swiftness", {
   row: 4,
   col: 2,
   ranks: 1,
@@ -179,13 +179,13 @@ replaceTalent("1.7", "druid", "Feral Combat", "feline_swiftness", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "feral_charge", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "feral_charge", {
   description: [
     "Causes you to charge an enemy, stopping its movement and interrupting any spell being cast for 4 seconds.",
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "sharpened_claws", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "sharpened_claws", {
   row: 1,
   col: 2,
   ranks: 5,
@@ -197,7 +197,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "sharpened_claws", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "blood_frenzy", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "blood_frenzy", {
   row: 2,
   col: 2,
   ranks: 5,
@@ -209,7 +209,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "blood_frenzy", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "primal_fury", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "primal_fury", {
   row: 2,
   col: 3,
   ranks: 5,
@@ -221,7 +221,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "primal_fury", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "improved_shred", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "improved_shred", {
   description: [
     "Reduces the Energy cost of your Shred ability by {value}.",
     {
@@ -230,7 +230,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "improved_shred", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "predatory_strikes", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "predatory_strikes", {
   ranks: 5,
   description: [
     "Increases the Attack Power bonus from your Cat form ability by {value}%.",
@@ -240,7 +240,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "predatory_strikes", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "savage_fury", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "savage_fury", {
   name: "Improved Ravage",
   row: 5,
   col: 2,
@@ -252,7 +252,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "savage_fury", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Feral Combat", "heart_of_the_wild", {
+replaceTalent("1.7.0", "druid", "Feral Combat", "heart_of_the_wild", {
   name: "Strength of the Wild",
   ranks: 4,
   description: [
@@ -263,7 +263,7 @@ replaceTalent("1.7", "druid", "Feral Combat", "heart_of_the_wild", {
   ],
 });
 
-bulkInsertTalents("1.7", "druid", "Feral Combat", [
+bulkInsertTalents("1.7.0", "druid", "Feral Combat", [
   {
     id: "faerie_fire_cat",
     name: "Faerie Fire (Cat)",
@@ -317,13 +317,13 @@ bulkInsertTalents("1.7", "druid", "Feral Combat", [
   },
 ]);
 
-removeTalentsById("1.7", "druid", "Restoration", [
+removeTalentsById("1.7.0", "druid", "Restoration", [
   "insect_swarm",
   "tranquil_spirit",
   "swiftmend",
 ]);
 
-replaceTalent("1.7", "druid", "Restoration", "improved_mark_of_the_wild", {
+replaceTalent("1.7.0", "druid", "Restoration", "improved_mark_of_the_wild", {
   description: [
     "Increases the effects of your Mark of the Wild spell by {value}%.",
     {
@@ -332,7 +332,7 @@ replaceTalent("1.7", "druid", "Restoration", "improved_mark_of_the_wild", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "furor", {
+replaceTalent("1.7.0", "druid", "Restoration", "furor", {
   description: [
     "Gives you a {value}% chance to gain 10 Rage when you shapeshift into Bear Form.",
     {
@@ -341,7 +341,7 @@ replaceTalent("1.7", "druid", "Restoration", "furor", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "natures_focus", {
+replaceTalent("1.7.0", "druid", "Restoration", "natures_focus", {
   row: 1,
   col: 0,
   description: [
@@ -352,7 +352,7 @@ replaceTalent("1.7", "druid", "Restoration", "natures_focus", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "improved_healing_touch", {
+replaceTalent("1.7.0", "druid", "Restoration", "improved_healing_touch", {
   row: 1,
   col: 1,
   description: [
@@ -363,11 +363,11 @@ replaceTalent("1.7", "druid", "Restoration", "improved_healing_touch", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "natures_swiftness", {
+replaceTalent("1.7.0", "druid", "Restoration", "natures_swiftness", {
   requiresTalents: "natures_focus",
 });
 
-replaceTalent("1.7", "druid", "Restoration", "improved_enrage", {
+replaceTalent("1.7.0", "druid", "Restoration", "improved_enrage", {
   requiresTalents: "furor",
   description: [
     "Reduces the time required to generate Rage from your Enrage ability by {value} seconds and slightly reduces the Armor penalty.",
@@ -377,7 +377,7 @@ replaceTalent("1.7", "druid", "Restoration", "improved_enrage", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "reflection", {
+replaceTalent("1.7.0", "druid", "Restoration", "reflection", {
   row: 3,
   col: 1,
   ranks: 5,
@@ -389,7 +389,7 @@ replaceTalent("1.7", "druid", "Restoration", "reflection", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "gift_of_nature", {
+replaceTalent("1.7.0", "druid", "Restoration", "gift_of_nature", {
   row: 2,
   col: 2,
   ranks: 1,
@@ -399,7 +399,7 @@ replaceTalent("1.7", "druid", "Restoration", "gift_of_nature", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "improved_rejuvenation", {
+replaceTalent("1.7.0", "druid", "Restoration", "improved_rejuvenation", {
   ranks: 5,
   description: [
     "Increases the effect of your Rejuvenation spell by {value}%.",
@@ -409,7 +409,7 @@ replaceTalent("1.7", "druid", "Restoration", "improved_rejuvenation", {
   ],
 });
 
-replaceTalent("1.7", "druid", "Restoration", "subtlety", {
+replaceTalent("1.7.0", "druid", "Restoration", "subtlety", {
   row: 4,
   col: 2,
   requiresTalents: "gift_of_nature",
@@ -421,7 +421,7 @@ replaceTalent("1.7", "druid", "Restoration", "subtlety", {
   ],
 });
 
-bulkInsertTalents("1.7", "druid", "Restoration", [
+bulkInsertTalents("1.7.0", "druid", "Restoration", [
   {
     id: "combat_endurance",
     name: "Combat Endurance",
@@ -466,9 +466,9 @@ bulkInsertTalents("1.7", "druid", "Restoration", [
   },
 ]);
 
-removeTalentsById("1.6", "hunter", "Beast Mastery", ["bestial_wrath"]);
+removeTalentsById("1.6.0", "hunter", "Beast Mastery", ["bestial_wrath"]);
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "thick_hide", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "thick_hide", {
   row: 3,
   col: 0,
   ranks: 5,
@@ -480,7 +480,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "thick_hide", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "improved_revive_pet", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "improved_revive_pet", {
   row: 2,
   col: 0,
   description: [
@@ -491,7 +491,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "improved_revive_pet", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "pathfinding", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "pathfinding", {
   icon: "ability_mount_whitetiger",
   row: 2,
   col: 3,
@@ -505,7 +505,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "pathfinding", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "improved_mend_pet", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "improved_mend_pet", {
   description: [
     "Increases the amount healed by your Mend Pet spell by {value}%.",
     {
@@ -514,7 +514,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "improved_mend_pet", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "intimidation", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "intimidation", {
   row: 4,
   col: 0,
   description: [
@@ -522,7 +522,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "intimidation", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "spirit_bond_old", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "spirit_bond_old", {
   row: 6,
   col: 1,
   ranks: 1,
@@ -530,7 +530,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "spirit_bond_old", {
   description: ["Every time your pet strikes an enemy, you gain 20 health."],
 });
 
-replaceTalent("1.6", "hunter", "Beast Mastery", "bestial_discipline", {
+replaceTalent("1.6.0", "hunter", "Beast Mastery", "bestial_discipline", {
   row: 1,
   col: 2,
   ranks: 5,
@@ -543,7 +543,7 @@ replaceTalent("1.6", "hunter", "Beast Mastery", "bestial_discipline", {
 });
 
 /*
-insertTalent("1.6", "hunter", "Beast Mastery", {
+insertTalent("1.6.0", "hunter", "Beast Mastery", {
     id: "spirit_bond_old",
     name: "Spirit Bond",
     icon: "classic_ability_druid_demoralizingroar",
@@ -558,7 +558,7 @@ insertTalent("1.6", "hunter", "Beast Mastery", {
 */
 
 /*
-bulkInsertTalents("1.6", "hunter", "Beast Mastery", [
+bulkInsertTalents("1.6.0", "hunter", "Beast Mastery", [
 {
     id: "improved_raptor_strike",
     name: "Improved Raptor Strike",
@@ -589,12 +589,12 @@ bulkInsertTalents("1.6", "hunter", "Beast Mastery", [
 ]);
 */
 
-replaceTalent("1.6", "hunter", "Marksmanship", "hawk_eye", {
+replaceTalent("1.6.0", "hunter", "Marksmanship", "hawk_eye", {
   row: 4,
   col: 1,
 });
 
-replaceTalent("1.6", "hunter", "Marksmanship", "barrage", {
+replaceTalent("1.6.0", "hunter", "Marksmanship", "barrage", {
   row: 2,
   col: 3,
   ranks: 2,
@@ -606,25 +606,25 @@ replaceTalent("1.6", "hunter", "Marksmanship", "barrage", {
   ],
 });
 
-replaceTalent("1.6", "hunter", "Marksmanship", "trueshot_aura", {
+replaceTalent("1.6.0", "hunter", "Marksmanship", "trueshot_aura", {
   requiresTalents: "hawk_eye",
 });
 
-replaceTalent("1.6", "hunter", "Marksmanship", "scatter_shot", {
+replaceTalent("1.6.0", "hunter", "Marksmanship", "scatter_shot", {
   description: [
     "A short-range shot that deals 50% weapon damage and confuses the target for 4 sec. Any damage caused will remove the effect.",
   ],
 });
 
 /*
-const survival = talentsAttributedByVersion["1.6"].hunter.Survival;
+const survival = talentsAttributedByVersion["1.6.0"].hunter.Survival;
 
-talentsAttributedByVersion["1.6"].hunter.Survival = survival.filter(
+talentsAttributedByVersion["1.6.0"].hunter.Survival = survival.filter(
     t => t.id !== "monster_slaying" && t.id !== "humanoid_slaying" && t.id !== "killer_instinct"
 );
 */
 
-removeTalentsById("1.6", "hunter", "Survival", [
+removeTalentsById("1.6.0", "hunter", "Survival", [
   "monster_slaying",
   "humanoid_slaying",
   "savage_strikes",
@@ -640,7 +640,7 @@ removeTalentsById("1.6", "hunter", "Survival", [
 
 /*
 const moveTalent = (id, row, col) => {
-    const talent = talentsAttributedByVersion["1.6"].hunter.Survival.find(t => t.id === id);
+    const talent = talentsAttributedByVersion["1.6.0"].hunter.Survival.find(t => t.id === id);
     if (talent) {
         talent.row = row;
         talent.col = col;
@@ -651,7 +651,7 @@ moveTalent("deflection", 3, 3);
 */
 
 /*
-replaceTalent("1.6", "hunter", "Survival", "savage_strikes", {
+replaceTalent("1.6.0", "hunter", "Survival", "savage_strikes", {
     row: 5,
     col: 2,
     icon: "ability_gouge",
@@ -659,16 +659,16 @@ replaceTalent("1.6", "hunter", "Survival", "savage_strikes", {
     });
 */
 
-// moveTalent("1.6", "hunter", "Survival", "deflection", 3, 3);
+// moveTalent("1.6.0", "hunter", "Survival", "deflection", 3, 3);
 
-replaceTalent("1.6", "hunter", "Survival", "deflection", {
+replaceTalent("1.6.0", "hunter", "Survival", "deflection", {
   row: 3,
   col: 3,
   requiresTalents: "deterrence",
 });
 
 /*
-insertTalent("1.6", "hunter", "Survival", {
+insertTalent("1.6.0", "hunter", "Survival", {
 id: "precision",
 name: "Precision",
 icon: "ability_rogue_ambush",
@@ -683,7 +683,7 @@ description: [
 });
 */
 
-bulkInsertTalents("1.6", "hunter", "Survival", [
+bulkInsertTalents("1.6.0", "hunter", "Survival", [
   {
     id: "precision",
     name: "Precision",
@@ -860,15 +860,16 @@ bulkInsertTalents("1.6", "hunter", "Survival", [
     description: [
       "Wounds the target, causing them to bleed for 77 damage over 21 seconds.",
     ],
+    isActive: true,
   },
 ]);
 
-removeTalentsById("1.10", "mage", "Arcane", [
+removeTalentsById("1.10.0", "mage", "Arcane", [
   "magic_absorption",
   "arcane_resilience",
 ]);
 
-bulkInsertTalents("1.10", "mage", "Arcane", [
+bulkInsertTalents("1.10.0", "mage", "Arcane", [
   {
     id: "evocation",
     name: "Evocation",
@@ -883,7 +884,7 @@ bulkInsertTalents("1.10", "mage", "Arcane", [
   },
 ]);
 
-replaceTalent("1.10", "mage", "Arcane", "arcane_subtlety", {
+replaceTalent("1.10.0", "mage", "Arcane", "arcane_subtlety", {
   ranks: 3,
   description: [
     "Reduces the threat generated by your offensive arcane spells by {value}%.",
@@ -893,7 +894,7 @@ replaceTalent("1.10", "mage", "Arcane", "arcane_subtlety", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "arcane_focus", {
+replaceTalent("1.10.0", "mage", "Arcane", "arcane_focus", {
   description: [
     "Reduces the chance that the opponent can resist your arcane spells by {value}%.",
     {
@@ -902,7 +903,7 @@ replaceTalent("1.10", "mage", "Arcane", "arcane_focus", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "wand_specialization", {
+replaceTalent("1.10.0", "mage", "Arcane", "wand_specialization", {
   row: 1,
   col: 1,
   ranks: 5,
@@ -914,7 +915,7 @@ replaceTalent("1.10", "mage", "Arcane", "wand_specialization", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "magic_attunement", {
+replaceTalent("1.10.0", "mage", "Arcane", "magic_attunement", {
   name: "Improved Dampen Magic",
   description: [
     "Increases the effect of your Dampen Magic spell by {value}%.",
@@ -924,7 +925,7 @@ replaceTalent("1.10", "mage", "Arcane", "magic_attunement", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "improved_arcane_explosion", {
+replaceTalent("1.10.0", "mage", "Arcane", "improved_arcane_explosion", {
   ranks: 5,
   description: [
     "Reduces the casting time of your Arcane Explosion by {value} seconds.",
@@ -934,7 +935,7 @@ replaceTalent("1.10", "mage", "Arcane", "improved_arcane_explosion", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "improved_mana_shield", {
+replaceTalent("1.10.0", "mage", "Arcane", "improved_mana_shield", {
   description: [
     "Increases the damage absorbed by your Mana Shield by {value}%.",
     {
@@ -943,7 +944,7 @@ replaceTalent("1.10", "mage", "Arcane", "improved_mana_shield", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "arcane_meditation", {
+replaceTalent("1.10.0", "mage", "Arcane", "arcane_meditation", {
   ranks: 5,
   requiresTalents: "evocation",
   description: [
@@ -954,7 +955,7 @@ replaceTalent("1.10", "mage", "Arcane", "arcane_meditation", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "arcane_mind", {
+replaceTalent("1.10.0", "mage", "Arcane", "arcane_mind", {
   requiresTalents: "evocation",
   ranks: 4,
   description: [
@@ -965,19 +966,19 @@ replaceTalent("1.10", "mage", "Arcane", "arcane_mind", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Arcane", "arcane_power", {
+replaceTalent("1.10.0", "mage", "Arcane", "arcane_power", {
   description: [
     "When activated, your spells deal 35% more damage while costing 35% more mana to cast.  This effect lasts 15 sec.",
   ],
 });
 
-removeTalentsById("1.10", "mage", "Fire", ["master_of_elements"]);
+removeTalentsById("1.10.0", "mage", "Fire", ["master_of_elements"]);
 
-replaceTalent("1.10", "mage", "Fire", "flame_throwing", {
+replaceTalent("1.10.0", "mage", "Fire", "flame_throwing", {
   col: 3,
 });
 
-replaceTalent("1.10", "mage", "Fire", "improved_fire_blast", {
+replaceTalent("1.10.0", "mage", "Fire", "improved_fire_blast", {
   ranks: 5,
   description: [
     "Reduces the cooldown of your Fire Blast spell by {value}.",
@@ -993,11 +994,11 @@ replaceTalent("1.10", "mage", "Fire", "improved_fire_blast", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "improved_flamestrike", {
+replaceTalent("1.10.0", "mage", "Fire", "improved_flamestrike", {
   col: 2,
 });
 
-replaceTalent("1.10", "mage", "Fire", "pyroblast", {
+replaceTalent("1.10.0", "mage", "Fire", "pyroblast", {
   col: 1,
   requiresTalents: "improved_fireball",
   description: [
@@ -1005,7 +1006,7 @@ replaceTalent("1.10", "mage", "Fire", "pyroblast", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "burning_soul", {
+replaceTalent("1.10.0", "mage", "Fire", "burning_soul", {
   ranks: 3,
   description: [
     "Gives your fire spells a {value}% chance to not lose casting time when you take damage.",
@@ -1015,7 +1016,7 @@ replaceTalent("1.10", "mage", "Fire", "burning_soul", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "improved_scorch", {
+replaceTalent("1.10.0", "mage", "Fire", "improved_scorch", {
   ranks: 5,
   description: [
     "Burns the target for an additional {value}% of your Scorch spell damage over 4 seconds.",
@@ -1025,14 +1026,14 @@ replaceTalent("1.10", "mage", "Fire", "improved_scorch", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "blast_wave", {
+replaceTalent("1.10.0", "mage", "Fire", "blast_wave", {
   requiresTalents: "improved_flamestrike",
   description: [
     "A wave of flame radiates outward from the caster, damaging all enemies caught within the blast for 160 to 192 fire damage, and dazing them for 6 seconds.",
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "fire_power", {
+replaceTalent("1.10.0", "mage", "Fire", "fire_power", {
   col: 1,
   requiresTalents: "critical_mass",
   description: [
@@ -1043,16 +1044,16 @@ replaceTalent("1.10", "mage", "Fire", "fire_power", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Fire", "combustion", {
+replaceTalent("1.10.0", "mage", "Fire", "combustion", {
   requiresTalents: "fire_power",
   description: [
     "When activated, this spell gives your next fire damage spell a 100% critical strike chance.",
   ],
 });
 
-removeTalentsById("1.10", "mage", "Frost", ["elemental_precision"]);
+removeTalentsById("1.10.0", "mage", "Frost", ["elemental_precision"]);
 
-replaceTalent("1.10", "mage", "Frost", "frost_warding", {
+replaceTalent("1.10.0", "mage", "Frost", "frost_warding", {
   name: "Improved Frost Ward",
   row: 3,
   col: 3,
@@ -1062,7 +1063,7 @@ replaceTalent("1.10", "mage", "Frost", "frost_warding", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "frostbite", {
+replaceTalent("1.10.0", "mage", "Frost", "frostbite", {
   row: 5,
   col: 2,
   ranks: 5,
@@ -1074,7 +1075,7 @@ replaceTalent("1.10", "mage", "Frost", "frostbite", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "permafrost", {
+replaceTalent("1.10.0", "mage", "Frost", "permafrost", {
   row: 0,
   col: 2,
   ranks: 5,
@@ -1092,13 +1093,13 @@ replaceTalent("1.10", "mage", "Frost", "permafrost", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "cold_snap", {
+replaceTalent("1.10.0", "mage", "Frost", "cold_snap", {
   description: [
     "When activated, this spell finishes the cooldown on all of your cold spells.",
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "frost_channeling", {
+replaceTalent("1.10.0", "mage", "Frost", "frost_channeling", {
   requiresTalents: "cold_snap",
   description: [
     "Reduces the mana cost of your frost spells by {value}%.",
@@ -1108,7 +1109,7 @@ replaceTalent("1.10", "mage", "Frost", "frost_channeling", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "winters_chill", {
+replaceTalent("1.10.0", "mage", "Frost", "winters_chill", {
   row: 1,
   col: 1,
   ranks: 3,
@@ -1120,7 +1121,7 @@ replaceTalent("1.10", "mage", "Frost", "winters_chill", {
   ],
 });
 
-replaceTalent("1.10", "mage", "Frost", "ice_barrier", {
+replaceTalent("1.10.0", "mage", "Frost", "ice_barrier", {
   description: [
     "Instantly shields you, absorbing 455 damage. Lasts 1 minute. While the shield holds, spells will not be interrupted.",
   ],
@@ -1135,7 +1136,19 @@ replaceTalent("3.2.0", "mage", "Fire", "burning_determination", {
   ],
 });
 
-removeTalentsById("1.8", "paladin", "Holy", [
+replaceTalent("3.2.0", "hunter", "Beast Mastery", "bestial_wrath", {
+  description: [
+      "Send your pet into a rage causing 50% additional damage for 18 sec.  While enraged, the beast does not feel pity or remorse or fear and it cannot be stopped unless killed."
+  ],
+});
+
+replaceTalent("3.2.0", "hunter", "Beast Mastery", "the_beast_within", {
+  description: [
+      "Increases all damage you deal by 10% and while your pet is under the effects of Bestial Wrath, you also go into a rage causing 10% additional damage and reducing mana costs of all spells by 50% for 18 sec.  While enraged, you do not feel pity or remorse or fear and you cannot be stopped unless killed."
+  ],
+});
+
+removeTalentsById("1.8.0", "paladin", "Holy", [
   "healing_light",
   "consecration",
   "unyielding_faith",
@@ -1143,7 +1156,7 @@ removeTalentsById("1.8", "paladin", "Holy", [
   "holy_power",
 ]);
 
-bulkInsertTalents("1.8", "paladin", "Holy", [
+bulkInsertTalents("1.8.0", "paladin", "Holy", [
   {
     id: "improved_holy_light",
     name: "Improved Holy Light",
@@ -1234,12 +1247,12 @@ bulkInsertTalents("1.8", "paladin", "Holy", [
   },
 ]);
 
-replaceTalent("1.8", "paladin", "Holy", "divine_strength", {
+replaceTalent("1.8.0", "paladin", "Holy", "divine_strength", {
   row: 5,
   col: 2,
 });
 
-replaceTalent("1.8", "paladin", "Holy", "divine_intellect", {
+replaceTalent("1.8.0", "paladin", "Holy", "divine_intellect", {
   name: "Divine Wisdom",
   row: 3,
   requiresTalents: "improved_blessing_of_wisdom",
@@ -1251,11 +1264,11 @@ replaceTalent("1.8", "paladin", "Holy", "divine_intellect", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "spiritual_focus", {
+replaceTalent("1.8.0", "paladin", "Holy", "spiritual_focus", {
   row: 0,
 });
 
-replaceTalent("1.8", "paladin", "Holy", "improved_seal_of_righteousness", {
+replaceTalent("1.8.0", "paladin", "Holy", "improved_seal_of_righteousness", {
   row: 2,
   col: 1,
   description: [
@@ -1266,7 +1279,7 @@ replaceTalent("1.8", "paladin", "Holy", "improved_seal_of_righteousness", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "improved_lay_on_hands", {
+replaceTalent("1.8.0", "paladin", "Holy", "improved_lay_on_hands", {
   row: 0,
   col: 0,
   description: [
@@ -1277,7 +1290,7 @@ replaceTalent("1.8", "paladin", "Holy", "improved_lay_on_hands", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "illumination", {
+replaceTalent("1.8.0", "paladin", "Holy", "illumination", {
   row: 1,
   description: [
     "After getting a critical effect from your Flash of Light or Holy Light spell, gives you a {value}% chance to gain Mana equal to the base cost of the spell.",
@@ -1287,7 +1300,7 @@ replaceTalent("1.8", "paladin", "Holy", "illumination", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "improved_blessing_of_wisdom", {
+replaceTalent("1.8.0", "paladin", "Holy", "improved_blessing_of_wisdom", {
   row: 1,
   ranks: 5,
   description: [
@@ -1298,7 +1311,7 @@ replaceTalent("1.8", "paladin", "Holy", "improved_blessing_of_wisdom", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "divine_favor", {
+replaceTalent("1.8.0", "paladin", "Holy", "divine_favor", {
   row: 2,
   col: 0,
   requiresTalents: null,
@@ -1310,14 +1323,14 @@ replaceTalent("1.8", "paladin", "Holy", "divine_favor", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Holy", "holy_shock", {
+replaceTalent("1.8.0", "paladin", "Holy", "holy_shock", {
   requiresTalents: "sanctity_aura",
   description: [
     "Blasts the target with Holy energy, causing 205 to 219 Holy damage.",
   ],
 });
 
-removeTalentsById("1.8", "paladin", "Protection", [
+removeTalentsById("1.8.0", "paladin", "Protection", [
   "precision",
   "guardians_favor",
   "blessing_of_kings",
@@ -1327,7 +1340,7 @@ removeTalentsById("1.8", "paladin", "Protection", [
   "improved_concentration_aura",
 ]);
 
-bulkInsertTalents("1.8", "paladin", "Protection", [
+bulkInsertTalents("1.8.0", "paladin", "Protection", [
   {
     id: "improved_blessing_of_protection",
     name: "Improved Blessing of Protection",
@@ -1417,7 +1430,7 @@ bulkInsertTalents("1.8", "paladin", "Protection", [
   },
 ]);
 
-replaceTalent("1.8", "paladin", "Protection", "redoubt", {
+replaceTalent("1.8.0", "paladin", "Protection", "redoubt", {
   description: [
     "Increases your chance to block attacks with your shield by {value}% after being the victim of a critical strike.  Lasts 10 seconds or 5 blocks.",
     {
@@ -1426,11 +1439,11 @@ replaceTalent("1.8", "paladin", "Protection", "redoubt", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Protection", "toughness", {
+replaceTalent("1.8.0", "paladin", "Protection", "toughness", {
   col: 2,
 });
 
-replaceTalent("1.8", "paladin", "Protection", "shield_specialization", {
+replaceTalent("1.8.0", "paladin", "Protection", "shield_specialization", {
   ranks: 5,
   requiresTalents: null,
   description: [
@@ -1441,7 +1454,7 @@ replaceTalent("1.8", "paladin", "Protection", "shield_specialization", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Protection", "blessing_of_sanctuary", {
+replaceTalent("1.8.0", "paladin", "Protection", "blessing_of_sanctuary", {
   row: 2,
   col: 0,
   description: [
@@ -1449,12 +1462,12 @@ replaceTalent("1.8", "paladin", "Protection", "blessing_of_sanctuary", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Protection", "reckoning", {
+replaceTalent("1.8.0", "paladin", "Protection", "reckoning", {
   col: 0,
 });
 
 replaceTalent(
-  "1.8",
+  "1.8.0",
   "paladin",
   "Protection",
   "one_handed_weapon_specialization",
@@ -1468,7 +1481,7 @@ replaceTalent(
   }
 );
 
-replaceTalent("1.8", "paladin", "Protection", "holy_shield", {
+replaceTalent("1.8.0", "paladin", "Protection", "holy_shield", {
   row: 4,
   col: 2,
   requiresTalents: "shield_specialization",
@@ -1477,7 +1490,7 @@ replaceTalent("1.8", "paladin", "Protection", "holy_shield", {
   ],
 });
 
-removeTalentsById("1.8", "paladin", "Retribution", [
+removeTalentsById("1.8.0", "paladin", "Retribution", [
   "improved_judgement",
   "vindication",
   "pursuit_of_justice",
@@ -1486,7 +1499,7 @@ removeTalentsById("1.8", "paladin", "Retribution", [
   "repentance",
 ]);
 
-bulkInsertTalents("1.8", "paladin", "Retribution", [
+bulkInsertTalents("1.8.0", "paladin", "Retribution", [
   {
     id: "anticipation",
     name: "Anticipation",
@@ -1543,7 +1556,7 @@ bulkInsertTalents("1.8", "paladin", "Retribution", [
   },
 ]);
 
-replaceTalent("1.8", "paladin", "Retribution", "improved_blessing_of_might", {
+replaceTalent("1.8.0", "paladin", "Retribution", "improved_blessing_of_might", {
   description: [
     "Increases the Attack Power bonus of your Blessing of Might by {value}%.",
     {
@@ -1552,7 +1565,7 @@ replaceTalent("1.8", "paladin", "Retribution", "improved_blessing_of_might", {
   ],
 });
 
-replaceTalent("1.8", "paladin", "Retribution", "benediction", {
+replaceTalent("1.8.0", "paladin", "Retribution", "benediction", {
   description: [
     "Reduces the Mana cost of your Retribution spells by {value}%.",
     {
@@ -1562,7 +1575,7 @@ replaceTalent("1.8", "paladin", "Retribution", "benediction", {
 });
 
 replaceTalent(
-  "1.8",
+  "1.8.0",
   "paladin",
   "Retribution",
   "improved_seal_of_the_crusader",
@@ -1578,24 +1591,24 @@ replaceTalent(
   }
 );
 
-replaceTalent("1.8", "paladin", "Retribution", "deflection", {
+replaceTalent("1.8.0", "paladin", "Retribution", "deflection", {
   row: 2,
   col: 0,
 });
 
-replaceTalent("1.8", "paladin", "Retribution", "conviction", {
+replaceTalent("1.8.0", "paladin", "Retribution", "conviction", {
   row: 5,
   col: 1,
   requiresTalents: "vengeance",
 });
 
-replaceTalent("1.8", "paladin", "Retribution", "seal_of_command", {
+replaceTalent("1.8.0", "paladin", "Retribution", "seal_of_command", {
   description: [
     "Fills the Paladin with the spirit of command for 30 seconds, giving the Paladin a chance to deal additional Holy damage equal to the damage of the Paladin's weapon.  Only one Seal can be active on the Paladin at any one time.<br><br>Unleashing this Seal's energy will judge an enemy for 30 seconds, causing 24 Holy damage any time the enemy becomes stunned. Only one Judgement per Paladin can be active at any one time.",
   ],
 });
 
-replaceTalent("1.8", "paladin", "Retribution", "improved_retribution_aura", {
+replaceTalent("1.8.0", "paladin", "Retribution", "improved_retribution_aura", {
   ranks: 5,
   requiresTalents: "seal_of_command",
   description: [
@@ -1607,7 +1620,7 @@ replaceTalent("1.8", "paladin", "Retribution", "improved_retribution_aura", {
 });
 
 replaceTalent(
-  "1.8",
+  "1.8.0",
   "paladin",
   "Retribution",
   "two_handed_weapon_specialization",
@@ -1624,7 +1637,7 @@ replaceTalent(
   }
 );
 
-replaceTalent("1.8", "paladin", "Retribution", "vengeance", {
+replaceTalent("1.8.0", "paladin", "Retribution", "vengeance", {
   row: 2,
   col: 1,
   requiresTalents: null,
@@ -1636,9 +1649,16 @@ replaceTalent("1.8", "paladin", "Retribution", "vengeance", {
   ],
 });
 
-removeTalentsById("1.9", "priest", "Discipline", ["power_infusion"]);
+replaceTalent("1.8.0", "hunter", "Beast Mastery", "bestial_wrath", {
+  description: [
+      "Send your pet into a rage causing 100% additional damage for 15 sec.  While enraged, the beast does not feel pity or remorse or fear and it cannot be stopped unless killed."
+  ],
+  duration: 15,
+});
 
-replaceTalent("1.9", "priest", "Discipline", "unbreakable_will", {
+removeTalentsById("1.9.0", "priest", "Discipline", ["power_infusion"]);
+
+replaceTalent("1.9.0", "priest", "Discipline", "unbreakable_will", {
   description: [
     "Increases your chance to resist Stun, Fear, and Silence effects by {value}%.",
     {
@@ -1647,12 +1667,12 @@ replaceTalent("1.9", "priest", "Discipline", "unbreakable_will", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "wand_specialization", {
+replaceTalent("1.9.0", "priest", "Discipline", "wand_specialization", {
   row: 1,
   col: 0,
 });
 
-replaceTalent("1.9", "priest", "Discipline", "silent_resolve", {
+replaceTalent("1.9.0", "priest", "Discipline", "silent_resolve", {
   row: 0,
   col: 2,
   description: [
@@ -1663,7 +1683,7 @@ replaceTalent("1.9", "priest", "Discipline", "silent_resolve", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "improved_power_word_fortitude", {
+replaceTalent("1.9.0", "priest", "Discipline", "improved_power_word_fortitude", {
   col: 3,
   description: [
     "Increases the effect of your Power Word: Fortitude spell by {value}%.",
@@ -1673,7 +1693,7 @@ replaceTalent("1.9", "priest", "Discipline", "improved_power_word_fortitude", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "improved_power_word_shield", {
+replaceTalent("1.9.0", "priest", "Discipline", "improved_power_word_shield", {
   description: [
     "Reduces the duration of your Power Word: Shield's Weakened Soul effect by {value} seconds.",
     {
@@ -1682,7 +1702,7 @@ replaceTalent("1.9", "priest", "Discipline", "improved_power_word_shield", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "martyrdom", {
+replaceTalent("1.9.0", "priest", "Discipline", "martyrdom", {
   col: 1,
   description: [
     "Gives you a {value}% chance to gain the Focused Casting effect that lasts for 6 seconds after being the victim of a critical strike. The Focused Casting effect prevents you from losing casting time when taking damage.",
@@ -1692,7 +1712,7 @@ replaceTalent("1.9", "priest", "Discipline", "martyrdom", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "inner_focus", {
+replaceTalent("1.9.0", "priest", "Discipline", "inner_focus", {
   row: 4,
   col: 2,
   requiresTalents: "mental_agility",
@@ -1701,7 +1721,7 @@ replaceTalent("1.9", "priest", "Discipline", "inner_focus", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "meditation", {
+replaceTalent("1.9.0", "priest", "Discipline", "meditation", {
   row: 4,
   col: 1,
   ranks: 5,
@@ -1713,7 +1733,7 @@ replaceTalent("1.9", "priest", "Discipline", "meditation", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "improved_inner_fire", {
+replaceTalent("1.9.0", "priest", "Discipline", "improved_inner_fire", {
   description: [
     "Increases the effects of your Inner Fire spell by {value}%.",
     {
@@ -1722,12 +1742,12 @@ replaceTalent("1.9", "priest", "Discipline", "improved_inner_fire", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "mental_agility", {
+replaceTalent("1.9.0", "priest", "Discipline", "mental_agility", {
   row: 2,
   col: 2,
 });
 
-replaceTalent("1.9", "priest", "Discipline", "improved_mana_burn", {
+replaceTalent("1.9.0", "priest", "Discipline", "improved_mana_burn", {
   description: [
     "Reduces the casting time of your Mana Burn spell by {value} seconds.",
     {
@@ -1736,12 +1756,12 @@ replaceTalent("1.9", "priest", "Discipline", "improved_mana_burn", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Discipline", "mental_strength", {
+replaceTalent("1.9.0", "priest", "Discipline", "mental_strength", {
   row: 3,
   col: 1,
 });
 
-replaceTalent("1.9", "priest", "Discipline", "divine_spirit", {
+replaceTalent("1.9.0", "priest", "Discipline", "divine_spirit", {
   icon: "spell_holy_holyprotection",
   row: 6,
   col: 1,
@@ -1751,7 +1771,7 @@ replaceTalent("1.9", "priest", "Discipline", "divine_spirit", {
   ],
 });
 
-bulkInsertTalents("1.9", "priest", "Discipline", [
+bulkInsertTalents("1.9.0", "priest", "Discipline", [
   {
     id: "focused_casting",
     name: "Focused Casting",
@@ -1766,7 +1786,7 @@ bulkInsertTalents("1.9", "priest", "Discipline", [
   },
 ]);
 
-removeTalentsById("1.9", "priest", "Holy", [
+removeTalentsById("1.9.0", "priest", "Holy", [
   "healing_focus",
   "spell_warding",
   "blessed_recovery",
@@ -1776,7 +1796,7 @@ removeTalentsById("1.9", "priest", "Holy", [
   "lightwell",
 ]);
 
-replaceTalent("1.9", "priest", "Holy", "improved_renew", {
+replaceTalent("1.9.0", "priest", "Holy", "improved_renew", {
   ranks: 5,
   description: [
     "Increases the amount healed by your Renew spell by {value}%.",
@@ -1786,7 +1806,7 @@ replaceTalent("1.9", "priest", "Holy", "improved_renew", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "divine_fury", {
+replaceTalent("1.9.0", "priest", "Holy", "divine_fury", {
   row: 4,
   col: 0,
   requiresTalents: "holy_fire",
@@ -1798,7 +1818,7 @@ replaceTalent("1.9", "priest", "Holy", "divine_fury", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "holy_nova", {
+replaceTalent("1.9.0", "priest", "Holy", "holy_nova", {
   icon: "spell_holy_holybolt",
   row: 6,
   col: 1,
@@ -1807,7 +1827,7 @@ replaceTalent("1.9", "priest", "Holy", "holy_nova", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "inspiration", {
+replaceTalent("1.9.0", "priest", "Holy", "inspiration", {
   col: 2,
   ranks: 5,
   description: [
@@ -1818,7 +1838,7 @@ replaceTalent("1.9", "priest", "Holy", "inspiration", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "improved_healing", {
+replaceTalent("1.9.0", "priest", "Holy", "improved_healing", {
   ranks: 5,
   description: [
     "Reduces the Mana cost of your Lesser Heal, Heal, and Greater Heal spells by {value}%.",
@@ -1828,23 +1848,23 @@ replaceTalent("1.9", "priest", "Holy", "improved_healing", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "improved_prayer_of_healing", {
+replaceTalent("1.9.0", "priest", "Holy", "improved_prayer_of_healing", {
   col: 3,
 });
 
-replaceTalent("1.9", "priest", "Holy", "spirit_of_redemption", {
+replaceTalent("1.9.0", "priest", "Holy", "spirit_of_redemption", {
   col: 2,
   description: [
     "Upon death, summons a Spirit of Redemption that heals nearby friendly targets for 318 to 360 and another 343 over 21 seconds.",
   ],
 });
 
-replaceTalent("1.9", "priest", "Holy", "spiritual_healing", {
+replaceTalent("1.9.0", "priest", "Holy", "spiritual_healing", {
   row: 1,
   col: 2,
 });
 
-bulkInsertTalents("1.9", "priest", "Holy", [
+bulkInsertTalents("1.9.0", "priest", "Holy", [
   {
     id: "improved_smite",
     name: "Improved Smite",
@@ -1919,9 +1939,9 @@ bulkInsertTalents("1.9", "priest", "Holy", [
   },
 ]);
 
-removeTalentsById("1.9", "priest", "Shadow", ["improved_vampiric_embrace"]);
+removeTalentsById("1.9.0", "priest", "Shadow", ["improved_vampiric_embrace"]);
 
-replaceTalent("1.9", "priest", "Shadow", "shadow_affinity", {
+replaceTalent("1.9.0", "priest", "Shadow", "shadow_affinity", {
   ranks: 5,
   description: [
     "Reduces the threat generated by your Shadow spells by {value}%.",
@@ -1931,13 +1951,13 @@ replaceTalent("1.9", "priest", "Shadow", "shadow_affinity", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Shadow", "mind_flay", {
+replaceTalent("1.9.0", "priest", "Shadow", "mind_flay", {
   description: [
     "Assault the target's mind with Shadow energy, causing 75 damage over 3 seconds and slowing the target to 50% of their movement speed.",
   ],
 });
 
-replaceTalent("1.9", "priest", "Shadow", "improved_fade", {
+replaceTalent("1.9.0", "priest", "Shadow", "improved_fade", {
   description: [
     "Increases the duration of your Fade ability by {value} seconds.",
     {
@@ -1946,41 +1966,41 @@ replaceTalent("1.9", "priest", "Shadow", "improved_fade", {
   ],
 });
 
-replaceTalent("1.9", "priest", "Shadow", "shadow_reach", {
+replaceTalent("1.9.0", "priest", "Shadow", "shadow_reach", {
   col: 3,
 });
 
-replaceTalent("1.9", "priest", "Shadow", "shadow_weaving", {
+replaceTalent("1.9.0", "priest", "Shadow", "shadow_weaving", {
   row: 4,
   col: 1,
 });
 
-replaceTalent("1.9", "priest", "Shadow", "silence", {
+replaceTalent("1.9.0", "priest", "Shadow", "silence", {
   description: [
     "Silence the target, preventing them from casting spells for 5 seconds.",
   ],
 });
 
-replaceTalent("1.9", "priest", "Shadow", "vampiric_embrace", {
+replaceTalent("1.9.0", "priest", "Shadow", "vampiric_embrace", {
   col: 2,
   requiresTalents: "mind_flay",
 });
 
-replaceTalent("1.9", "priest", "Shadow", "darkness", {
+replaceTalent("1.9.0", "priest", "Shadow", "darkness", {
   col: 1,
   requiresTalents: "shadow_weaving",
 });
 
-replaceTalent("1.9", "priest", "Shadow", "shadowform", {
+replaceTalent("1.9.0", "priest", "Shadow", "shadowform", {
   requiresTalents: null,
   description: [
     "Assume a Shadowform, increasing your Shadow damage by 15% and reducing Physical damage done to you by 15%. However, you may only cast Shadow and Discipline spells while in this form.",
   ],
 });
 
-removeTalentsById("1.11", "rogue", "Assassination", ["improved_poisons"]);
+removeTalentsById("1.11.0", "rogue", "Assassination", ["improved_poisons"]);
 
-replaceTalent("1.11", "rogue", "Assassination", "remorseless_attacks", {
+replaceTalent("1.11.0", "rogue", "Assassination", "remorseless_attacks", {
   ranks: 5,
   description: [
     "After killing an opponent that yields experience, gives you a {value}% increased critical strike chance on your next Sinister Strike, Backstab, Ambush, or Ghostly Strike.",
@@ -1990,7 +2010,7 @@ replaceTalent("1.11", "rogue", "Assassination", "remorseless_attacks", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "murder", {
+replaceTalent("1.11.0", "rogue", "Assassination", "murder", {
   description: [
     "Increases your chance to hit while using your Sap, Ambush, Garrote, or Cheap Shot abilities by {value}%.",
     {
@@ -1999,11 +2019,11 @@ replaceTalent("1.11", "rogue", "Assassination", "murder", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "relentless_strikes", {
+replaceTalent("1.11.0", "rogue", "Assassination", "relentless_strikes", {
   requiresTalents: "ruthlessness",
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "improved_expose_armor", {
+replaceTalent("1.11.0", "rogue", "Assassination", "improved_expose_armor", {
   ranks: 3,
   description: [
     "Increases the armor reduced by your Expose Armor ability by {value}%.",
@@ -2013,7 +2033,7 @@ replaceTalent("1.11", "rogue", "Assassination", "improved_expose_armor", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "lethality", {
+replaceTalent("1.11.0", "rogue", "Assassination", "lethality", {
   description: [
     "Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Ambush, Ghostly Strike, or Hemorrhage ability by 30%.",
     {
@@ -2022,7 +2042,7 @@ replaceTalent("1.11", "rogue", "Assassination", "lethality", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "vile_poisons", {
+replaceTalent("1.11.0", "rogue", "Assassination", "vile_poisons", {
   description: [
     "Increases the damage dealt by your poisons by {value}%.",
     {
@@ -2031,7 +2051,7 @@ replaceTalent("1.11", "rogue", "Assassination", "vile_poisons", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Assassination", "improved_kidney_shot", {
+replaceTalent("1.11.0", "rogue", "Assassination", "improved_kidney_shot", {
   row: 4,
   col: 0,
   description: [
@@ -2042,7 +2062,7 @@ replaceTalent("1.11", "rogue", "Assassination", "improved_kidney_shot", {
   ],
 });
 
-bulkInsertTalents("1.11", "rogue", "Assassination", [
+bulkInsertTalents("1.11.0", "rogue", "Assassination", [
   {
     id: "improved_instant_poison",
     name: "Improved Instant Poison",
@@ -2075,7 +2095,7 @@ bulkInsertTalents("1.11", "rogue", "Assassination", [
   },
 ]);
 
-replaceTalent("1.11", "rogue", "Combat", "endurance", {
+replaceTalent("1.11.0", "rogue", "Combat", "endurance", {
   name: "Improved Evasion",
   description: [
     "Increases the effect duration of your Evasion ability by {value} seconds.",
@@ -2085,7 +2105,7 @@ replaceTalent("1.11", "rogue", "Combat", "endurance", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Combat", "improved_sprint", {
+replaceTalent("1.11.0", "rogue", "Combat", "improved_sprint", {
   ranks: 3,
   description: [
     "Reduces the cooldown of your Sprint ability by {value} seconds.",
@@ -2095,7 +2115,7 @@ replaceTalent("1.11", "rogue", "Combat", "improved_sprint", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Combat", "mace_specialization", {
+replaceTalent("1.11.0", "rogue", "Combat", "mace_specialization", {
   description: [
     "Gives you a {value}% chance to stun your target for 3 seconds with a mace.",
     {
@@ -2104,7 +2124,7 @@ replaceTalent("1.11", "rogue", "Combat", "mace_specialization", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Combat", "weapon_expertise", {
+replaceTalent("1.11.0", "rogue", "Combat", "weapon_expertise", {
   name: "Throwing Weapon Specialization",
   icon: "inv_throwingknife_01",
   requiresTalents: null,
@@ -2116,7 +2136,7 @@ replaceTalent("1.11", "rogue", "Combat", "weapon_expertise", {
   ],
 });
 
-removeTalentsById("1.11", "rogue", "Subtlety", [
+removeTalentsById("1.11.0", "rogue", "Subtlety", [
   "sleight_of_hand",
   "serrated_blades",
   "heightened_senses",
@@ -2124,11 +2144,11 @@ removeTalentsById("1.11", "rogue", "Subtlety", [
   "deadliness",
 ]);
 
-replaceTalent("1.11", "rogue", "Subtlety", "opportunity", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "opportunity", {
   row: 1,
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "elusiveness", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "elusiveness", {
   ranks: 5,
   description: [
     "Reduces the cooldown of your Evasion, Vanish, and Blind abilities by {value}.",
@@ -2144,7 +2164,7 @@ replaceTalent("1.11", "rogue", "Subtlety", "elusiveness", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "camouflage", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "camouflage", {
   row: 0,
   description: [
     "Increases your speed while stealthed by {value}%.",
@@ -2154,17 +2174,17 @@ replaceTalent("1.11", "rogue", "Subtlety", "camouflage", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "ghostly_strike", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "ghostly_strike", {
   description: [
     "A strike that deals 125% weapon damage and increases your chance to dodge by 15% for 7 seconds. Awards 1 combo point.",
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "improved_ambush", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "improved_ambush", {
   requiresTalents: "opportunity",
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "setup", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "setup", {
   row: 5,
   col: 1,
   requiresTalents: "ghostly_strike",
@@ -2176,7 +2196,7 @@ replaceTalent("1.11", "rogue", "Subtlety", "setup", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "improved_sap", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "improved_sap", {
   col: 2,
   description: [
     "Adds a {value}% chance to return to stealth mode after using your Sap ability.",
@@ -2186,11 +2206,11 @@ replaceTalent("1.11", "rogue", "Subtlety", "improved_sap", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "preparation", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "preparation", {
   col: 2,
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "hemorrhage", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "hemorrhage", {
   row: 5,
   col: 2,
   description: [
@@ -2198,14 +2218,14 @@ replaceTalent("1.11", "rogue", "Subtlety", "hemorrhage", {
   ],
 });
 
-replaceTalent("1.11", "rogue", "Subtlety", "premeditation", {
+replaceTalent("1.11.0", "rogue", "Subtlety", "premeditation", {
   requiresTalents: null,
   description: [
     "When used, adds 2 combo points to your target. The target must become engaged in combat within 5 seconds or the combo points are lost.",
   ],
 });
 
-bulkInsertTalents("1.11", "rogue", "Subtlety", [
+bulkInsertTalents("1.11.0", "rogue", "Subtlety", [
   {
     id: "rapid_concealment",
     name: "Rapid Concealment",
@@ -2299,7 +2319,7 @@ bulkInsertTalents("1.11", "rogue", "Subtlety", [
   },
 ]);
 
-removeTalentsById("1.10", "shaman", "Elemental", [
+removeTalentsById("1.10.0", "shaman", "Elemental", [
   "earths_grasp",
   "elemental_warding",
   "improved_fire_totems",
@@ -2308,7 +2328,7 @@ removeTalentsById("1.10", "shaman", "Elemental", [
   "storm_reach",
 ]);
 
-replaceTalent("1.10", "shaman", "Elemental", "convection", {
+replaceTalent("1.10.0", "shaman", "Elemental", "convection", {
   row: 1,
   col: 2,
   requiresTalents: "concussion",
@@ -2320,7 +2340,7 @@ replaceTalent("1.10", "shaman", "Elemental", "convection", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "concussion", {
+replaceTalent("1.10.0", "shaman", "Elemental", "concussion", {
   description: [
     "Increases the damage done by your Shock spells by {value}%.",
     {
@@ -2329,7 +2349,7 @@ replaceTalent("1.10", "shaman", "Elemental", "concussion", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "call_of_flame", {
+replaceTalent("1.10.0", "shaman", "Elemental", "call_of_flame", {
   row: 1,
   col: 1,
   ranks: 5,
@@ -2341,7 +2361,7 @@ replaceTalent("1.10", "shaman", "Elemental", "call_of_flame", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "reverberation", {
+replaceTalent("1.10.0", "shaman", "Elemental", "reverberation", {
   row: 2,
   col: 2,
   requiresTalents: "convection",
@@ -2359,7 +2379,7 @@ replaceTalent("1.10", "shaman", "Elemental", "reverberation", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "call_of_thunder", {
+replaceTalent("1.10.0", "shaman", "Elemental", "call_of_thunder", {
   row: 2,
   col: 1,
   description: [
@@ -2370,14 +2390,14 @@ replaceTalent("1.10", "shaman", "Elemental", "call_of_thunder", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "elemental_fury", {
+replaceTalent("1.10.0", "shaman", "Elemental", "elemental_fury", {
   requiresTalents: "call_of_thunder",
   description: [
     "Increases the critical strike damage done by your Fire, Frost, and Nature spells by 100%.",
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "lightning_mastery", {
+replaceTalent("1.10.0", "shaman", "Elemental", "lightning_mastery", {
   row: 5,
   col: 0,
   requiresTalents: null,
@@ -2395,13 +2415,13 @@ replaceTalent("1.10", "shaman", "Elemental", "lightning_mastery", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Elemental", "elemental_mastery", {
+replaceTalent("1.10.0", "shaman", "Elemental", "elemental_mastery", {
   description: [
     "When activated, this spell gives your next Fire, Frost, or Nature damage spell a 100% critical strike chance.",
   ],
 });
 
-bulkInsertTalents("1.10", "shaman", "Elemental", [
+bulkInsertTalents("1.10.0", "shaman", "Elemental", [
   {
     id: "improved_lightning_bolt",
     name: "Improved Lightning Bolt",
@@ -2494,7 +2514,7 @@ bulkInsertTalents("1.10", "shaman", "Elemental", [
   },
 ]);
 
-replaceTalent("1.10", "shaman", "Enhancement", "shield_specialization", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "shield_specialization", {
   description: [
     "Increases your chance to block attacks with a shield by {value}%.",
     {
@@ -2503,7 +2523,7 @@ replaceTalent("1.10", "shaman", "Enhancement", "shield_specialization", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Enhancement", "enhancing_totems", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "enhancing_totems", {
   name: "Improved Strength of Earth Totem",
   ranks: 3,
   description: [
@@ -2514,7 +2534,7 @@ replaceTalent("1.10", "shaman", "Enhancement", "enhancing_totems", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Enhancement", "anticipation", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "anticipation", {
   description: [
     "Increases your defense skill by {value}.",
     {
@@ -2523,26 +2543,26 @@ replaceTalent("1.10", "shaman", "Enhancement", "anticipation", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Enhancement", "toughness", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "toughness", {
   row: 5,
   col: 1,
   requiresTalents: "parry",
 });
 
-replaceTalent("1.10", "shaman", "Enhancement", "parry", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "parry", {
   row: 4,
   col: 1,
   description: ["Gives a chance to parry melee attacks."],
 });
 
-replaceTalent("1.10", "shaman", "Enhancement", "stormstrike", {
+replaceTalent("1.10.0", "shaman", "Enhancement", "stormstrike", {
   requiresTalents: null,
   description: [
     "Gives you an extra attack.  In addition, the next 2 sources of Nature damage dealt to the target are increased by 20%. Lasts 12 seconds.",
   ],
 });
 
-bulkInsertTalents("1.10", "shaman", "Enhancement", [
+bulkInsertTalents("1.10.0", "shaman", "Enhancement", [
   {
     id: "improved_rockbiter_weapon",
     name: "Improved Rockbiter Weapon",
@@ -2635,7 +2655,7 @@ bulkInsertTalents("1.10", "shaman", "Enhancement", [
   },
 ]);
 
-removeTalentsById("1.10", "shaman", "Restoration", [
+removeTalentsById("1.10.0", "shaman", "Restoration", [
   "natures_guidance",
   "healing_focus",
   "totemic_mastery",
@@ -2644,7 +2664,7 @@ removeTalentsById("1.10", "shaman", "Restoration", [
   "healing_way",
 ]);
 
-replaceTalent("1.10", "shaman", "Restoration", "improved_healing_wave", {
+replaceTalent("1.10.0", "shaman", "Restoration", "improved_healing_wave", {
   description: [
     "Reduces the casting time of your Healing Wave spell by {value} seconds.",
     {
@@ -2653,7 +2673,7 @@ replaceTalent("1.10", "shaman", "Restoration", "improved_healing_wave", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "improved_reincarnation", {
+replaceTalent("1.10.0", "shaman", "Restoration", "improved_reincarnation", {
   name: "Improved Self-Reincarnation",
   description: [
     "Reduces the cooldown of your Self-Reincarnation spell by {value} minutes.",
@@ -2663,7 +2683,7 @@ replaceTalent("1.10", "shaman", "Restoration", "improved_reincarnation", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "ancestral_healing", {
+replaceTalent("1.10.0", "shaman", "Restoration", "ancestral_healing", {
   ranks: 5,
   description: [
     "Increases your target's armor value from items by {value}% for 15 seconds after getting a critical effect from one of your healing spells.",
@@ -2673,7 +2693,7 @@ replaceTalent("1.10", "shaman", "Restoration", "ancestral_healing", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "totemic_focus", {
+replaceTalent("1.10.0", "shaman", "Restoration", "totemic_focus", {
   description: [
     "Reduces the Mana cost of your totems by {value}%.",
     {
@@ -2682,7 +2702,7 @@ replaceTalent("1.10", "shaman", "Restoration", "totemic_focus", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "tidal_mastery", {
+replaceTalent("1.10.0", "shaman", "Restoration", "tidal_mastery", {
   description: [
     "Increases the critical effect chance of your healing and Nature damage spells by {value}%.",
     {
@@ -2691,21 +2711,21 @@ replaceTalent("1.10", "shaman", "Restoration", "tidal_mastery", {
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "natures_swiftness", {
+replaceTalent("1.10.0", "shaman", "Restoration", "natures_swiftness", {
   requiresTalents: "tidal_mastery",
   description: [
     "When activated, your next Nature spell with a casting time less than 10 seconds becomes an instant cast spell.",
   ],
 });
 
-replaceTalent("1.10", "shaman", "Restoration", "mana_tide_totem", {
+replaceTalent("1.10.0", "shaman", "Restoration", "mana_tide_totem", {
   requiresTalents: "improved_mana_spring_totem",
   description: [
     "Summons a Mana Tide Totem with 5 health at the feet of the caster for 12 seconds that restores 140 mana every 3 seconds to group members within 20 yards.",
   ],
 });
 
-bulkInsertTalents("1.10", "shaman", "Restoration", [
+bulkInsertTalents("1.10.0", "shaman", "Restoration", [
   {
     id: "eventide",
     name: "Eventide",
@@ -2780,7 +2800,7 @@ bulkInsertTalents("1.10", "shaman", "Restoration", [
   },
 ]);
 
-replaceTalent("1.5", "warlock", "Affliction", "improved_corruption", {
+replaceTalent("1.5.0", "warlock", "Affliction", "improved_corruption", {
   description: [
     "Reduces the casting time of your Corruption spell by {value} seconds.",
     {
@@ -2789,7 +2809,7 @@ replaceTalent("1.5", "warlock", "Affliction", "improved_corruption", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Affliction", "improved_drain_soul", {
+replaceTalent("1.5.0", "warlock", "Affliction", "improved_drain_soul", {
   description: [
     "Gives you a {value}% chance to get a 100% increase to your Mana regeneration for 10 seconds if the target dies while while you drain its soul. In addition, your Mana may continue to regenerate while casting at 50% of normal.",
     {
@@ -2798,13 +2818,13 @@ replaceTalent("1.5", "warlock", "Affliction", "improved_drain_soul", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Affliction", "amplify_curse", {
+replaceTalent("1.5.0", "warlock", "Affliction", "amplify_curse", {
   description: [
     "Increases the effect of your next Curse of Weakness or Curse of Agony by 50%, or your next Curse of Exhaustion by 20%.",
   ],
 });
 
-replaceTalent("1.5", "warlock", "Affliction", "nightfall", {
+replaceTalent("1.5.0", "warlock", "Affliction", "nightfall", {
   description: [
     "Gives your Corruption and Drain Life spells a {value}% chance to cause you to enter a Shadow Trance state after damaging the opponent. The Shadow Trance state reduces the casting time of your next Shadow Bolt spell by 100%.",
     {
@@ -2813,21 +2833,21 @@ replaceTalent("1.5", "warlock", "Affliction", "nightfall", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Affliction", "siphon_life", {
+replaceTalent("1.5.0", "warlock", "Affliction", "siphon_life", {
   description: [
     "Transfers 13 health from the target to the caster every 3 seconds. Lasts 30 seconds.",
   ],
 });
 
-replaceTalent("1.5", "warlock", "Affliction", "curse_of_exhaustion", {
+replaceTalent("1.5.0", "warlock", "Affliction", "curse_of_exhaustion", {
   description: [
     "Reduces the target's speed to 90% of normal for 12 seconds. Only one Curse per Warlock can be active on any one target.",
   ],
 });
 
-removeTalentsById("1.5", "warlock", "Demonology", ["master_demonologist"]);
+removeTalentsById("1.5.0", "warlock", "Demonology", ["master_demonologist"]);
 
-replaceTalent("1.5", "warlock", "Demonology", "improved_voidwalker", {
+replaceTalent("1.5.0", "warlock", "Demonology", "improved_voidwalker", {
   description: [
     "Increases the effectiveness of your Voidwalker's Torment, Consume Shadows, and Suffering spells by {value}%.",
     {
@@ -2836,7 +2856,7 @@ replaceTalent("1.5", "warlock", "Demonology", "improved_voidwalker", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "improved_succubus", {
+replaceTalent("1.5.0", "warlock", "Demonology", "improved_succubus", {
   description: [
     "Increases the effect of your Succubus' Last of Pain and Soothing Kiss spells by {value}%, and increases the duration of your Succubus' Seduction and Lesser Invisibility spells by {value}%.",
     {
@@ -2845,17 +2865,17 @@ replaceTalent("1.5", "warlock", "Demonology", "improved_succubus", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "fel_domination", {
+replaceTalent("1.5.0", "warlock", "Demonology", "fel_domination", {
   description: [
     "Your next Imp, Voidwalker, Succubus, or Felhunter Summon spell has its casting time reduced by 5.5 seconds and its Mana cost reduced by 50%.",
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "fel_stamina", {
+replaceTalent("1.5.0", "warlock", "Demonology", "fel_stamina", {
   requiresTalents: "fel_intellect",
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "master_summoner", {
+replaceTalent("1.5.0", "warlock", "Demonology", "master_summoner", {
   description: [
     "Reduces the casting time of your Imp, Voidwalker, Succubus, and Felhunter Summoning spells by {value} seconds.",
     {
@@ -2864,12 +2884,12 @@ replaceTalent("1.5", "warlock", "Demonology", "master_summoner", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "unholy_power", {
+replaceTalent("1.5.0", "warlock", "Demonology", "unholy_power", {
   row: 5,
   requiresTalents: "fel_stamina",
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "improved_enslave_demon", {
+replaceTalent("1.5.0", "warlock", "Demonology", "improved_enslave_demon", {
   description: [
     "Reduces the Attack Speed and Casting Speed penalty of your Enslave Demon spell by {value}%.",
     {
@@ -2878,13 +2898,13 @@ replaceTalent("1.5", "warlock", "Demonology", "improved_enslave_demon", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "demonic_sacrifice", {
+replaceTalent("1.5.0", "warlock", "Demonology", "demonic_sacrifice", {
   description: [
     "When activated, sacrifices your summoned demon to grant you an effect that lasts 30 minutes. The effect is cancelled if any Demon is summoned.<br><br>Imp: Increases your Fire damage by 15%.<br><br>Voidwalker: Increases your maximum Health by 15%.<br><br>Succubus: Increases your Shadow damage by 15%.<br><br>Felhunter: Increases your maximum Mana by 20%.",
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "improved_firestone", {
+replaceTalent("1.5.0", "warlock", "Demonology", "improved_firestone", {
   description: [
     "Increases the damage done by your Firestone by {value}%.",
     {
@@ -2893,13 +2913,13 @@ replaceTalent("1.5", "warlock", "Demonology", "improved_firestone", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Demonology", "soul_link", {
+replaceTalent("1.5.0", "warlock", "Demonology", "soul_link", {
   description: [
     "When active, 50% of all damage taken is split with your summoned demon. Lasts 30 seconds.",
   ],
 });
 
-bulkInsertTalents("1.5", "warlock", "Demonology", [
+bulkInsertTalents("1.5.0", "warlock", "Demonology", [
   {
     id: "master_conjuror",
     name: "Master Conjuror",
@@ -2917,7 +2937,7 @@ bulkInsertTalents("1.5", "warlock", "Demonology", [
   },
 ]);
 
-replaceTalent("1.5", "warlock", "Destruction", "improved_shadow_bolt", {
+replaceTalent("1.5.0", "warlock", "Destruction", "improved_shadow_bolt", {
   description: [
     "Your Shadow Bolt critical strikes increase the next 4 sources of Shadow damage dealt to the target by {value}%.",
     {
@@ -2926,7 +2946,7 @@ replaceTalent("1.5", "warlock", "Destruction", "improved_shadow_bolt", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "bane", {
+replaceTalent("1.5.0", "warlock", "Destruction", "bane", {
   description: [
     "Reduces the casting time of your Shadow Bolt and Immolate spells by {value} seconds.",
     {
@@ -2935,7 +2955,7 @@ replaceTalent("1.5", "warlock", "Destruction", "bane", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "aftermath", {
+replaceTalent("1.5.0", "warlock", "Destruction", "aftermath", {
   description: [
     "Gives your Destruction spells a {value}% chance to daze the target for 5 seconds.",
     {
@@ -2944,7 +2964,7 @@ replaceTalent("1.5", "warlock", "Destruction", "aftermath", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "improved_firebolt", {
+replaceTalent("1.5.0", "warlock", "Destruction", "improved_firebolt", {
   description: [
     "Reduces the casting time of your Imp's Firebolt spell by {value}.",
     {
@@ -2953,7 +2973,7 @@ replaceTalent("1.5", "warlock", "Destruction", "improved_firebolt", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "improved_lash_of_pain", {
+replaceTalent("1.5.0", "warlock", "Destruction", "improved_lash_of_pain", {
   description: [
     "Reduces the cooldown of your Succubus' Lash of Pain spell by {value} seconds.",
     {
@@ -2962,13 +2982,13 @@ replaceTalent("1.5", "warlock", "Destruction", "improved_lash_of_pain", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "shadowburn", {
+replaceTalent("1.5.0", "warlock", "Destruction", "shadowburn", {
   description: [
     "Instantly blasts the target with 87 to 99 Shadow damage. Requires 1 Soul Shard. If the target dies from Shadowburn, and yields experience, the caster gains a Soul Shard.",
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "intensity", {
+replaceTalent("1.5.0", "warlock", "Destruction", "intensity", {
   description: [
     "Gives you a {value}% chance to resist interruptiong caused by damage while channeling the Rain of Fire or Hellfire spell.",
     {
@@ -2977,7 +2997,7 @@ replaceTalent("1.5", "warlock", "Destruction", "intensity", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "pyroclasm", {
+replaceTalent("1.5.0", "warlock", "Destruction", "pyroclasm", {
   description: [
     "Gives your Rain of Fire and Hellfire spells a {value}% chance to stun the target for 3 seconds.",
     {
@@ -2986,17 +3006,17 @@ replaceTalent("1.5", "warlock", "Destruction", "pyroclasm", {
   ],
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "emberstorm", {
+replaceTalent("1.5.0", "warlock", "Destruction", "emberstorm", {
   name: "Inferno",
 });
 
-replaceTalent("1.5", "warlock", "Destruction", "conflagrate", {
+replaceTalent("1.5.0", "warlock", "Destruction", "conflagrate", {
   description: [
     "Ignite a target that is already afflicted by Immolate, dealing 197 to 251 damage and consuming the Immolate spell.",
   ],
 });
 
-replaceTalent("1.5", "warrior", "Arms", "improved_thunder_clap", {
+replaceTalent("1.5.0", "warrior", "Arms", "improved_thunder_clap", {
   description: [
     "Increases the damage done by your Thunder Clap by {value}%.",
     {
@@ -3005,7 +3025,7 @@ replaceTalent("1.5", "warrior", "Arms", "improved_thunder_clap", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Arms", "impale", {
+replaceTalent("1.5.0", "warrior", "Arms", "impale", {
   description: [
     "Increases the critical strike damage done by your abilities in Battle, Defensive, and Berserker stance by {value}%.",
     {
@@ -3014,7 +3034,7 @@ replaceTalent("1.5", "warrior", "Arms", "impale", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Arms", "improved_hamstring", {
+replaceTalent("1.5.0", "warrior", "Arms", "improved_hamstring", {
   ranks: 2,
   description: [
     "Increases the movement slow effect of your Hamstring ability by {value}%.",
@@ -3024,15 +3044,15 @@ replaceTalent("1.5", "warrior", "Arms", "improved_hamstring", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Arms", "mortal_strike", {
+replaceTalent("1.5.0", "warrior", "Arms", "mortal_strike", {
   description: [
     "A vicious strike that deals 200% weapon damage and wounds the target, reducing the effectiveness of any healing by 50% for 10 seconds.",
   ],
 });
 
-removeTalentsById("1.5", "warrior", "Fury", ["dual_wield_specialization"]);
+removeTalentsById("1.5.0", "warrior", "Fury", ["dual_wield_specialization"]);
 
-replaceTalent("1.5", "warrior", "Fury", "booming_voice", {
+replaceTalent("1.5.0", "warrior", "Fury", "booming_voice", {
   description: [
     "Increases the duration of your Battle Shout and Demoralizing Shout by {value}%.",
     {
@@ -3041,7 +3061,7 @@ replaceTalent("1.5", "warrior", "Fury", "booming_voice", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_demoralizing_shout", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_demoralizing_shout", {
   description: [
     "Increases the attack power reduction of your Demoralizing Shout by {value}%.",
     {
@@ -3050,7 +3070,7 @@ replaceTalent("1.5", "warrior", "Fury", "improved_demoralizing_shout", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "unbridled_wrath", {
+replaceTalent("1.5.0", "warrior", "Fury", "unbridled_wrath", {
   description: [
     "Gives you a {value}% chance to generate an additional Rage point when you deal melee damage.",
     {
@@ -3059,7 +3079,7 @@ replaceTalent("1.5", "warrior", "Fury", "unbridled_wrath", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_cleave", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_cleave", {
   description: [
     "Increases the bonus damage done by your Cleave ability by {value}%.",
     {
@@ -3068,14 +3088,14 @@ replaceTalent("1.5", "warrior", "Fury", "improved_cleave", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "piercing_howl", {
+replaceTalent("1.5.0", "warrior", "Fury", "piercing_howl", {
   requiresTalents: "improved_demoralizing_shout",
   description: [
     "Causes all enemies near the warrior to be dazed for 6 seconds.",
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "blood_craze", {
+replaceTalent("1.5.0", "warrior", "Fury", "blood_craze", {
   description: [
     "Allows {value}% of your Health regeneration to work during combat for 20 seconds after being the victim of a critical strike.",
     {
@@ -3084,7 +3104,7 @@ replaceTalent("1.5", "warrior", "Fury", "blood_craze", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_battle_shout", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_battle_shout", {
   description: [
     "Increases the Attack Power bonus of your Battle Shout by {value}%.",
     {
@@ -3093,7 +3113,7 @@ replaceTalent("1.5", "warrior", "Fury", "improved_battle_shout", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "enrage", {
+replaceTalent("1.5.0", "warrior", "Fury", "enrage", {
   description: [
     "Gives you a {value}% melee damage bonus for 4 swings any time you are the victim of a critical strike.",
     {
@@ -3102,7 +3122,7 @@ replaceTalent("1.5", "warrior", "Fury", "enrage", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_slam", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_slam", {
   description: [
     "Decreases the casting time of your Slam ability by {value} seconds.",
     {
@@ -3111,13 +3131,13 @@ replaceTalent("1.5", "warrior", "Fury", "improved_slam", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "death_wish", {
+replaceTalent("1.5.0", "warrior", "Fury", "death_wish", {
   description: [
     "When activated, increases your melee damage by 20% and makes you immune to fear, but lowers your defense against all types of damage by 20%. Lasts 30 seconds.",
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_intercept", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_intercept", {
   description: [
     "Reduces the cooldown of your Intercept ability by {value} seconds.",
     {
@@ -3126,7 +3146,7 @@ replaceTalent("1.5", "warrior", "Fury", "improved_intercept", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "improved_berserker_rage", {
+replaceTalent("1.5.0", "warrior", "Fury", "improved_berserker_rage", {
   description: [
     "Increases the duration of your Berserker Rage ability by {value} seconds.",
     {
@@ -3135,7 +3155,7 @@ replaceTalent("1.5", "warrior", "Fury", "improved_berserker_rage", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "flurry", {
+replaceTalent("1.5.0", "warrior", "Fury", "flurry", {
   description: [
     "Increases your attack speed by {value}% for your next 3 swings after dealing a critical strike.",
     {
@@ -3144,15 +3164,15 @@ replaceTalent("1.5", "warrior", "Fury", "flurry", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Fury", "bloodthirst", {
+replaceTalent("1.5.0", "warrior", "Fury", "bloodthirst", {
   description: [
     "Activates after dealing a killing blow. Your next melee weapon attack deals a 100% increased damage.",
   ],
 });
 
-removeTalentsById("1.5", "warrior", "Protection", ["shield_slam"]);
+removeTalentsById("1.5.0", "warrior", "Protection", ["shield_slam"]);
 
-bulkInsertTalents("1.5", "warrior", "Protection", [
+bulkInsertTalents("1.5.0", "warrior", "Protection", [
   {
     id: "shield_discipline",
     name: "Shield Discipline",
@@ -3167,7 +3187,7 @@ bulkInsertTalents("1.5", "warrior", "Protection", [
   },
 ]);
 
-replaceTalent("1.5", "warrior", "Protection", "shield_specialization", {
+replaceTalent("1.5.0", "warrior", "Protection", "shield_specialization", {
   description: [
     "Increases your chance to block attacks with a shield by {value}%.",
     {
@@ -3176,7 +3196,7 @@ replaceTalent("1.5", "warrior", "Protection", "shield_specialization", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_bloodrage", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_bloodrage", {
   description: [
     "Reduces the duration required to generate rage from your Bloodrage ability by {value} seconds.",
     {
@@ -3185,7 +3205,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_bloodrage", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "iron_will", {
+replaceTalent("1.5.0", "warrior", "Protection", "iron_will", {
   description: [
     "Increases your chance to resist stun and charm effects by {value}%.",
     {
@@ -3194,13 +3214,13 @@ replaceTalent("1.5", "warrior", "Protection", "iron_will", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "last_stand", {
+replaceTalent("1.5.0", "warrior", "Protection", "last_stand", {
   description: [
     "When activated, this ability temporarily grants you 30% of your maximum hit points for 20 seconds. After the effect expires, the hit points are lost.",
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_shield_block", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_shield_block", {
   description: [
     "Allows your Shield Block ability to block an additional attack, and increases the duration by {value}.",
     {
@@ -3209,7 +3229,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_shield_block", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_revenge", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_revenge", {
   description: [
     "Gives your Revenge ability a {value}% chance to stun the target for 3 seconds.",
     {
@@ -3218,7 +3238,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_revenge", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_sunder_armor", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_sunder_armor", {
   description: [
     "Increases the armor reduction of your Sunder Armor by {value}%.",
     {
@@ -3227,7 +3247,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_sunder_armor", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_disarm", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_disarm", {
   description: [
     "Increases the duration of your Disarm ability by {value}.",
     {
@@ -3236,7 +3256,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_disarm", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_taunt", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_taunt", {
   col: 3,
   description: [
     "Reduces the cooldown of your Taunt ability by {value}.",
@@ -3246,7 +3266,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_taunt", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_shield_wall", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_shield_wall", {
   description: [
     "Increases the effect duration of your Shield Wall ability by {value} seconds.",
     {
@@ -3255,7 +3275,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_shield_wall", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "concussion_blow", {
+replaceTalent("1.5.0", "warrior", "Protection", "concussion_blow", {
   col: 2,
   requiresTalents: "improved_revenge",
   description: [
@@ -3263,7 +3283,7 @@ replaceTalent("1.5", "warrior", "Protection", "concussion_blow", {
   ],
 });
 
-replaceTalent("1.5", "warrior", "Protection", "improved_shield_bash", {
+replaceTalent("1.5.0", "warrior", "Protection", "improved_shield_bash", {
   col: 1,
   description: [
     "Gives your Shield Bash ability a {value}% chance to silence the target for 3 seconds.",
@@ -3274,7 +3294,7 @@ replaceTalent("1.5", "warrior", "Protection", "improved_shield_bash", {
 });
 
 replaceTalent(
-  "1.5",
+  "1.5.0",
   "warrior",
   "Protection",
   "one_handed_weapon_specialization",
@@ -3290,9 +3310,9 @@ replaceTalent(
 
 // turtle wow changes (1.16.1)
 
-removeTalentsByIdOld("1.16.1t", "druid", "Feral Combat", ["faerie_fire_feral"]);
+removeTalentsByIdFrom("1.16.1t", "druid", "Feral Combat", ["faerie_fire_feral"]);
 
-replaceTalentOld("1.16.1t", "druid", "Feral Combat", "feral_instinct", {
+replaceTalentFrom("1.16.1t", "druid", "Feral Combat", "feral_instinct", {
   ranks: 3,
   description: [
     "Increasing threat caused in Bear Form and Dire Bear Form by {value}% and reduces the chance enemies have to detect you while Prowling.",
@@ -3302,7 +3322,7 @@ replaceTalentOld("1.16.1t", "druid", "Feral Combat", "feral_instinct", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "druid", "Feral Combat", "thick_hide", {
+replaceTalentFrom("1.16.1t", "druid", "Feral Combat", "thick_hide", {
   ranks: 3,
   description: [
     "Increases your Armor contribution from items by {value}%.",
@@ -3312,9 +3332,9 @@ replaceTalentOld("1.16.1t", "druid", "Feral Combat", "thick_hide", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "druid", "Feral Combat", "blood_frenzy", {
+replaceTalentFrom("1.16.1t", "druid", "Feral Combat", "blood_frenzy", {
   description: [
-    "Increases the duration of Tiger's Fury by {value1} seconds and your Enrage now also instantly restores {value2} rage. In addition, Tiger’s Fury and Enrage increases your attack speed by {value3}% for {value3} seconds.",
+    "Increases the duration of Tiger’s Fury by {value1} seconds and your Enrage now also instantly restores {value2} rage. In addition, Tiger’s Fury and Enrage increases your attack speed by {value3}% for {value3} seconds.",
     {
       value1: [3, 6],
       value2: [5, 10],
@@ -3323,7 +3343,7 @@ replaceTalentOld("1.16.1t", "druid", "Feral Combat", "blood_frenzy", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "druid", "Feral Combat", "primal_fury", {
+replaceTalentFrom("1.16.1t", "druid", "Feral Combat", "primal_fury", {
   description: [
     "Gives you a {value}% chance to gain an additional 5 Rage anytime you get a critical strike while in Bear and Dire Bear Form and your critical strikes from Cat Form abilities that add combo points have a {value}% chance to add an additional combo point.",
     {
@@ -3332,27 +3352,25 @@ replaceTalentOld("1.16.1t", "druid", "Feral Combat", "primal_fury", {
   ],
 });
 
-bulkInsertTalentsOld("1.16.1t", "druid", "Feral Combat", [
-  {
-    id: "berserk",
-    name: "Berserk",
-    icon: "ability_druid_berserk",
-    row: 4,
-    col: 2,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Removes all Fear effects and increases your energy regeneration rate by 100% while in Cat Form, and increases your total health by 20% while in Bear Form. After the effect ends, the health is lost. The effect lasts 20 seconds.",
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "druid", "Feral Combat", {
+  id: "berserk",
+  name: "Berserk",
+  icon: "ability_druid_berserk",
+  row: 4,
+  col: 2,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Removes all Fear effects and increases your energy regeneration rate by 100% while in Cat Form, and increases your total health by 20% while in Bear Form. After the effect ends, the health is lost. The effect lasts 20 seconds.",
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "druid", "Restoration", [
+removeTalentsByIdFrom("1.16.1t", "druid", "Restoration", [
   "improved_enrage",
   "insect_swarm",
 ]);
 
-replaceTalentOld("1.16.1t", "druid", "Restoration", "subtlety", {
+replaceTalentFrom("1.16.1t", "druid", "Restoration", "subtlety", {
   row: 1,
   col: 2,
   description: [
@@ -3363,57 +3381,53 @@ replaceTalentOld("1.16.1t", "druid", "Restoration", "subtlety", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "druid", "Restoration", "gift_of_nature", {
+replaceTalentFrom("1.16.1t", "druid", "Restoration", "gift_of_nature", {
   requiresTalents: "swiftmend",
 });
 
-moveTalentOld("1.16.1t", "druid", "Restoration", "tranquil_spirit", 3, 3);
-moveTalentOld("1.16.1t", "druid", "Restoration", "improved_rejuvenation", 3, 1);
-moveTalentOld("1.16.1t", "druid", "Restoration", "swiftmend", 2, 2);
+moveTalentFrom("1.16.1t", "druid", "Restoration", "tranquil_spirit", 3, 3);
+moveTalentFrom("1.16.1t", "druid", "Restoration", "improved_rejuvenation", 3, 1);
+moveTalentFrom("1.16.1t", "druid", "Restoration", "swiftmend", 2, 2);
 
-replaceTalentOld("1.16.1t", "druid", "Restoration", "improved_regrowth", {
+replaceTalentFrom("1.16.1t", "druid", "Restoration", "improved_regrowth", {
   col: 1,
   requiresTalents: "improved_rejuvenation",
 });
 
-bulkInsertTalentsOld("1.16.1t", "druid", "Restoration", [
-  {
-    id: "tree_of_life",
-    name: "Tree of Life",
-    icon: "ability_druid_treeoflife",
-    row: 6,
-    col: 1,
-    ranks: 1,
-    requiresTalents: "improved_regrowth",
-    description: [
-      "Shapeshift into the Tree of Life. While in this form you increase healing received by 20% of your total Spirit for all party members within 30 yards, your movement speed is reduced by 20%, and you cannot cast damaging spells or Healing Touch, but the mana cost of these spells is reduced by 20%.<br><br>The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "druid", "Restoration", {
+  id: "tree_of_life",
+  name: "Tree of Life",
+  icon: "ability_druid_treeoflife",
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "improved_regrowth",
+  description: [
+    "Shapeshift into the Tree of Life. While in this form you increase healing received by 20% of your total Spirit for all party members within 30 yards, your movement speed is reduced by 20%, and you cannot cast damaging spells or Healing Touch, but the mana cost of these spells is reduced by 20%.<br><br>The act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "hunter", "Beast Mastery", [
+removeTalentsByIdFrom("1.16.1t", "hunter", "Beast Mastery", [
   "improved_aspect_of_the_hawk",
 ]);
 
-bulkInsertTalentsOld("1.16.1t", "hunter", "Beast Mastery", [
-  {
-    id: "improved_predator_aspects",
-    name: "Improved Predator Aspects",
-    icon: "spell_nature_ravenform",
-    row: 0,
-    col: 1,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "While Aspect of the Hawk or Wolf is active, all normal ranged attacks and melee attacks have a {value}% chance of increasing attack speed by 30% for 12 sec. Hawk will apply ranged attack speed, while Wolf will apply melee attack speed.",
-      {
-        value: [1, 2, 3, 4, 5],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "hunter", "Beast Mastery", {
+  id: "improved_predator_aspects",
+  name: "Improved Predator Aspects",
+  icon: "spell_nature_ravenform",
+  row: 0,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "While Aspect of the Hawk or Wolf is active, all normal ranged attacks and melee attacks have a {value}% chance of increasing attack speed by 30% for 12 sec. Hawk will apply ranged attack speed, while Wolf will apply melee attack speed.",
+    {
+      value: [1, 2, 3, 4, 5],
+    },
+  ],
+});
 
-replaceTalentOld(
+replaceTalentFrom(
   "1.16.1t",
   "hunter",
   "Beast Mastery",
@@ -3431,45 +3445,44 @@ replaceTalentOld(
   }
 );
 
-removeTalentsByIdOld("1.16.1t", "hunter", "Survival", [
+removeTalentsByIdFrom("1.16.1t", "hunter", "Survival", [
   "monster_slaying",
   "humanoid_slaying",
 ]);
 
-bulkInsertTalentsOld("1.16.1t", "hunter", "Survival", [
-  {
-    id: "improved_slaying",
-    name: "Improved Slaying",
-    icon: "spell_holy_prayerofhealing",
-    row: 0,
-    col: 0,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases all damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by {value}% and increases critical damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by an additional {value}%.",
-      {
-        value: [1, 2, 3],
-      },
-    ],
-  },
-  {
-    id: "superior_strikes",
-    name: "Superior Strikes",
-    icon: "ability_meleedamage",
-    row: 0,
-    col: 1,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Reduces the cooldown of your Raptor Strike and Mongoose Bite by {value} sec.",
-      {
-        value: [0.2, 0.4, 0.6, 0.8, 1],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "hunter", "Survival", {
+  id: "improved_slaying",
+  name: "Improved Slaying",
+  icon: "spell_holy_prayerofhealing",
+  row: 0,
+  col: 0,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Increases all damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by {value}% and increases critical damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by an additional {value}%.",
+    {
+      value: [1, 2, 3],
+    },
+  ],
+});
 
-replaceTalentOld("1.16.1t", "mage", "Arcane", "improved_arcane_explosion", {
+insertTalentFrom("1.16.1t", "hunter", "Survival", {
+  id: "superior_strikes",
+  name: "Superior Strikes",
+  icon: "ability_meleedamage",
+  row: 0,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Reduces the cooldown of your Raptor Strike and Mongoose Bite by {value} sec.",
+    {
+      value: [0.2, 0.4, 0.6, 0.8, 1],
+    },
+  ],
+});
+
+replaceTalentFrom("1.16.1t", "mage", "Arcane", "improved_arcane_explosion", {
   name: "Arcane Impact",
   description: [
     "Increases the critical strike chance of your Arcane Explosion and Arcane Missiles spells by an additional {value}%.",
@@ -3479,94 +3492,78 @@ replaceTalentOld("1.16.1t", "mage", "Arcane", "improved_arcane_explosion", {
   ],
 });
 
-bulkInsertTalentsOld("1.16.1t", "mage", "Arcane", [
-  {
-    id: "arcane_potency",
-    name: "Arcane Potency",
-    icon: "inv_enchant_essencemagiclarge",
-    row: 5,
-    col: 2,
-    ranks: 3,
-    requiresTalents: "arcane_mind",
-    description: [
-      "Increases the critical strike damage bonus of your Arcane spells by {value}%.",
-      {
-        value: [18, 36, 50],
-      },
-    ],
-  },
-  {
-    id: "brilliance_aura",
-    name: "Brilliance Aura",
-    icon: "inv_staff_07",
-    row: 6,
-    col: 2,
-    ranks: 1,
-    requiresTalents: "arcane_potency",
-    description: [
-      "Gives Mana regeneration to party members equal to 15% of the Mage's mana regeneration within 30 yards. Lasts 30 minutes.",
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "mage", "Arcane", {
+  id: "arcane_potency",
+  name: "Arcane Potency",
+  icon: "inv_enchant_essencemagiclarge",
+  row: 5,
+  col: 2,
+  ranks: 3,
+  requiresTalents: "arcane_mind",
+  description: [
+    "Increases the critical strike damage bonus of your Arcane spells by {value}%.",
+    {
+      value: [18, 36, 50],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "paladin", "Holy", [
+insertTalentFrom("1.16.1t", "mage", "Arcane", {
+  id: "brilliance_aura",
+  name: "Brilliance Aura",
+  icon: "inv_staff_07",
+  row: 6,
+  col: 2,
+  ranks: 1,
+  requiresTalents: "arcane_potency",
+  description: [
+    "Gives Mana regeneration to party members equal to 15% of the Mage's mana regeneration within 30 yards. Lasts 30 minutes.",
+  ],
+});
+
+removeTalentsByIdFrom("1.16.1t", "paladin", "Holy", [
   "consecration",
   "lasting_judgement",
 ]);
 
-bulkInsertTalentsOld("1.16.1t", "paladin", "Holy", [
-  {
-    id: "sanctity_aura",
-    name: "Sanctity Aura",
-    icon: "spell_holy_mindvision",
-    row: 2,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Increases Holy damage done by party members within 30 yards by 10%.  Players may only have one Aura on them per Paladin at any one time.",
-    ],
-  },
-  {
-    id: "improved_concentration_aura",
-    name: "Improved Concentration Aura",
-    icon: "spell_holy_mindsooth",
-    row: 4,
-    col: 2,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases the effect of your Concentration Aura by an additional {value}% and gives all group members affected by the aura an additional {value}% chance to resist Silence and Interrupt effects.",
-      {
-        value: [5, 10, 15],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "paladin", "Holy", {
+  id: "sanctity_aura",
+  name: "Sanctity Aura",
+  icon: "spell_holy_mindvision",
+  row: 2,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Increases Holy damage done by party members within 30 yards by 10%.  Players may only have one Aura on them per Paladin at any one time.",
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "paladin", "Protection", [
+insertTalentFrom("1.16.1t", "paladin", "Holy", {
+  id: "improved_concentration_aura",
+  name: "Improved Concentration Aura",
+  icon: "spell_holy_mindsooth",
+  row: 4,
+  col: 2,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Increases the effect of your Concentration Aura by an additional {value}% and gives all group members affected by the aura an additional {value}% chance to resist Silence and Interrupt effects.",
+    {
+      value: [5, 10, 15],
+    },
+  ],
+});
+
+removeTalentsByIdFrom("1.16.1t", "paladin", "Protection", [
   "blessing_of_kings",
   "improved_concentration_aura",
 ]);
 
-moveTalentOld(
-  "1.16.1t",
-  "paladin",
-  "Protection",
-  "improved_righteous_fury",
-  2,
-  0
-);
-moveTalentOld(
-  "1.16.1t",
-  "paladin",
-  "Protection",
-  "blessing_of_sanctuary",
-  2,
-  1
-);
+moveTalentFrom("1.16.1t", "paladin", "Protection", "improved_righteous_fury", 2, 0);
+moveTalentFrom("1.16.1t", "paladin", "Protection", "blessing_of_sanctuary", 2, 1);
 
-replaceTalentOld("1.16.1t", "paladin", "Protection", "redoubt", {
+replaceTalentFrom("1.16.1t", "paladin", "Protection", "redoubt", {
   description: [
     "Successful melee and ranged attacks against you have a {value1}% chance to increase your chance to block by {value2}%. Lasts 10 sec or 5 blocks.",
     {
@@ -3576,61 +3573,61 @@ replaceTalentOld("1.16.1t", "paladin", "Protection", "redoubt", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "paladin", "Protection", "holy_shield", {
+replaceTalentFrom("1.16.1t", "paladin", "Protection", "holy_shield", {
   row: 4,
   col: 1,
   requiresTalents: null,
 });
 
-bulkInsertTalentsOld("1.16.1t", "paladin", "Protection", [
-  {
-    id: "improved_seal_of_justice",
-    name: "Improved Seal of Justice",
-    icon: "spell_holy_sealofwrath",
-    row: 3,
-    col: 2,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases the chance your Seal of Justice will stun the opponent by {value1}% and your Judgement of Justice has a {value2}% chance to taunt your target to attack you but has no effect if the target is already attacking you.",
-      {
-        value1: [22, 33, 67],
-        value2: [33, 66, 100],
-      },
-    ],
-  },
-  {
-    id: "righteous_defense",
-    name: "Righteous Defense",
-    icon: "ability_warrior_swordandboard",
-    row: 4,
-    col: 0,
-    ranks: 3,
-    requiresTalents: "improved_righteous_fury",
-    description: [
-      "While Righteous Fury is active, your damage taken is reduced by {value}%.",
-      {
-        value: [3, 6, 10],
-      },
-    ],
-  },
-  {
-    id: "ardent_defender",
-    name: "Ardent Defender",
-    icon: "spell_holy_ardentdefender",
-    row: 6,
-    col: 1,
-    ranks: 1,
-    requiresTalents: "holy_shield",
-    description: [
-      "When you have less than 35% health, all damage taken is reduced by 25%.",
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "paladin", "Protection", {
+  id: "improved_seal_of_justice",
+  name: "Improved Seal of Justice",
+  icon: "spell_holy_sealofwrath",
+  row: 3,
+  col: 2,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Increases the chance your Seal of Justice will stun the opponent by {value1}% and your Judgement of Justice has a {value2}% chance to taunt your target to attack you but has no effect if the target is already attacking you.",
+    {
+      value1: [22, 33, 67],
+      value2: [33, 66, 100],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "paladin", "Retribution", ["sanctity_aura"]);
+insertTalentFrom("1.16.1t", "paladin", "Protection", {
+  id: "righteous_defense",
+  name: "Righteous Defense",
+  icon: "ability_warrior_swordandboard",
+  row: 4,
+  col: 0,
+  ranks: 3,
+  requiresTalents: "improved_righteous_fury",
+  description: [
+    "While Righteous Fury is active, your damage taken is reduced by {value}%.",
+    {
+      value: [3, 6, 10],
+    },
+  ],
+});
 
-replaceTalentOld(
+insertTalentFrom("1.16.1t", "paladin", "Protection", {
+  id: "ardent_defender",
+  name: "Ardent Defender",
+  icon: "spell_holy_ardentdefender",
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "holy_shield",
+  description: [
+    "When you have less than 35% health, all damage taken is reduced by 25%.",
+  ],
+});
+
+removeTalentsByIdFrom("1.16.1t", "paladin", "Retribution", ["sanctity_aura"]);
+
+replaceTalentFrom(
   "1.16.1t",
   "paladin",
   "Retribution",
@@ -3646,76 +3643,71 @@ replaceTalentOld(
   }
 );
 
-moveTalentOld("1.16.1t", "paladin", "Retribution", "seal_of_command", 4, 2);
+moveTalentFrom("1.16.1t", "paladin", "Retribution", "seal_of_command", 4, 2);
 
-bulkInsertTalentsOld("1.16.1t", "paladin", "Retribution", [
-  {
-    id: "blessing_of_kings",
-    name: "Blessing of Kings",
-    icon: "spell_magic_magearmor",
-    row: 2,
-    col: 2,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Places a Blessing on the friendly target, increasing total stats by 10% for 5 min.  Players may only have one Blessing on them per Paladin at any one time.",
-    ],
-  },
-  {
-    id: "sanctified_command",
-    name: "Sanctified Command",
-    icon: "ability_warrior_innerrage",
-    row: 4,
-    col: 3,
-    ranks: 2,
-    requiresTalents: "seal_of_command",
-    description: [
-      "Gives your Seal of Command a {value1}% chance to resist dispel effects and your Judgement of Command will restore mana equal to {value2}% of the base mana cost of the Seal of Command to you and nearby party members.",
-      {
-        value1: [45, 90],
-        value2: [10, 20],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "paladin", "Retribution", {
+  id: "blessing_of_kings",
+  name: "Blessing of Kings",
+  icon: "spell_magic_magearmor",
+  row: 2,
+  col: 2,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Places a Blessing on the friendly target, increasing total stats by 10% for 5 min.  Players may only have one Blessing on them per Paladin at any one time.",
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "priest", "Discipline", ["divine_spirit"]);
+insertTalentFrom("1.16.1t", "paladin", "Retribution", {
+  id: "sanctified_command",
+  name: "Sanctified Command",
+  icon: "ability_warrior_innerrage",
+  row: 4,
+  col: 3,
+  ranks: 2,
+  requiresTalents: "seal_of_command",
+  description: [
+    "Gives your Seal of Command a {value1}% chance to resist dispel effects and your Judgement of Command will restore mana equal to {value2}% of the base mana cost of the Seal of Command to you and nearby party members.",
+    {
+      value1: [45, 90],
+      value2: [10, 20],
+    },
+  ],
+});
 
-moveTalentOld("1.16.1t", "priest", "Discipline", "meditation", 2, 3);
+removeTalentsByIdFrom("1.16.1t", "priest", "Discipline", ["divine_spirit"]);
 
-bulkInsertTalentsOld("1.16.1t", "priest", "Discipline", [
-  {
-    id: "reflective_shield",
-    name: "Reflective Shield",
-    icon: "classic_spell_holy_blessingofprotection",
-    row: 4,
-    col: 2,
-    ranks: 1,
-    requiresTalents: "improved_power_word_shield",
-    description: [
-      "Causes 20% of the damage absorbed by your Power Word: Shield to reflect back at the attacker. This damage causes no threat.",
-    ],
-  },
-]);
+moveTalentFrom("1.16.1t", "priest", "Discipline", "meditation", 2, 3);
 
-removeTalentsByIdOld("1.16.1t", "priest", "Holy", ["lightwell"]);
+insertTalentFrom("1.16.1t", "priest", "Discipline", {
+  id: "reflective_shield",
+  name: "Reflective Shield",
+  icon: "classic_spell_holy_blessingofprotection",
+  row: 4,
+  col: 2,
+  ranks: 1,
+  requiresTalents: "improved_power_word_shield",
+  description: [
+    "Causes 20% of the damage absorbed by your Power Word: Shield to reflect back at the attacker. This damage causes no threat.",
+  ],
+});
 
-bulkInsertTalentsOld("1.16.1t", "priest", "Holy", [
-  {
-    id: "proclaim_champion",
-    name: "Proclaim Champion",
-    icon: "spell_holy_proclaimchampion_02",
-    row: 6,
-    col: 1,
-    ranks: 1,
-    requiresTalents: "spirit_of_redemption",
-    description: [
-      "Proclaim the friendly target as your champion for 2 hours. Increases armor by 230, all resistances by 10 and allows the use of various Champion spells on that target. Only one Champion can be proclaimed at a time.",
-    ],
-  },
-]);
+removeTalentsByIdFrom("1.16.1t", "priest", "Holy", ["lightwell"]);
 
-replaceTalentOld("1.16.1t", "priest", "Shadow", "improved_vampiric_embrace", {
+insertTalentFrom("1.16.1t", "priest", "Holy", {
+  id: "proclaim_champion",
+  name: "Proclaim Champion",
+  icon: "spell_holy_proclaimchampion_02",
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "spirit_of_redemption",
+  description: [
+    "Proclaim the friendly target as your champion for 2 hours. Increases armor by 230, all resistances by 10 and allows the use of various Champion spells on that target. Only one Champion can be proclaimed at a time.",
+  ],
+});
+
+replaceTalentFrom("1.16.1t", "priest", "Shadow", "improved_vampiric_embrace", {
   name: "Vampiric Touch",
   description: [
     "Increases the percentage healed by Vampiric Embrace by an additional {value1}% and your Vampiric Embrace now causes all party members to also gain mana equal to {value2}% of any Shadow spell damage you deal.",
@@ -3726,46 +3718,45 @@ replaceTalentOld("1.16.1t", "priest", "Shadow", "improved_vampiric_embrace", {
   ],
 });
 
-removeTalentsByIdOld("1.16.1t", "rogue", "Combat", [
+removeTalentsByIdFrom("1.16.1t", "rogue", "Combat", [
   "dagger_specialization",
   "fist_weapon_specialization",
 ]);
 
-bulkInsertTalentsOld("1.16.1t", "rogue", "Combat", [
-  {
-    id: "close_quarters_combat",
-    name: "Close Quarters Combat",
-    icon: "inv_weapon_shortblade_05",
-    row: 3,
-    col: 1,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Increases your chance to get a critical strike with Daggers and Fist Weapons by {value}%.",
-      {
-        value: [1, 2, 3, 4, 5],
-      },
-    ],
-  },
-  {
-    id: "throwing_weapon_specialization",
-    name: "Throwing Weapon Specialization",
-    icon: "inv_throwingknife_01",
-    row: 4,
-    col: 3,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Increases the range of Throw and Deadly Throw by {value1} yards and gives your Deadly Throw a {value2}% chance to interrupt the target for 3 sec.",
-      {
-        value1: [3, 6],
-        value2: [50, 100],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "rogue", "Combat", {
+  id: "close_quarters_combat",
+  name: "Close Quarters Combat",
+  icon: "inv_weapon_shortblade_05",
+  row: 3,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Increases your chance to get a critical strike with Daggers and Fist Weapons by {value}%.",
+    {
+      value: [1, 2, 3, 4, 5],
+    },
+  ],
+});
 
-replaceTalentOld("1.16.1t", "rogue", "Subtlety", "improved_sap", {
+insertTalentFrom("1.16.1t", "rogue", "Combat", {
+  id: "throwing_weapon_specialization",
+  name: "Throwing Weapon Specialization",
+  icon: "inv_throwingknife_01",
+  row: 4,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Increases the range of Throw and Deadly Throw by {value1} yards and gives your Deadly Throw a {value2}% chance to interrupt the target for 3 sec.",
+    {
+      value1: [3, 6],
+      value2: [50, 100],
+    },
+  ],
+});
+
+replaceTalentFrom("1.16.1t", "rogue", "Subtlety", "improved_sap", {
   description: [
     "Gives you a {value}% chance to return to stealth mode after using your Sap ability.",
     {
@@ -3774,120 +3765,112 @@ replaceTalentOld("1.16.1t", "rogue", "Subtlety", "improved_sap", {
   ],
 });
 
-removeTalentsByIdOld("1.16.1t", "shaman", "Enhancement", [
+removeTalentsByIdFrom("1.16.1t", "shaman", "Enhancement", [
   "two_handed_axes_and_maces",
   "anticipation",
   "toughness",
   "parry",
 ]);
 
-moveTalentOld(
-  "1.16.1t",
-  "shaman",
-  "Enhancement",
-  "improved_lightning_shield",
-  1,
-  2
-);
-moveTalentOld("1.16.1t", "shaman", "Enhancement", "improved_ghost_wolf", 1, 3);
+moveTalentFrom("1.16.1t", "shaman", "Enhancement", "improved_lightning_shield", 1, 2);
+moveTalentFrom("1.16.1t", "shaman", "Enhancement", "improved_ghost_wolf", 1, 3);
 
-replaceTalentOld("1.16.1t", "shaman", "Enhancement", "stormstrike", {
+replaceTalentFrom("1.16.1t", "shaman", "Enhancement", "stormstrike", {
   row: 4,
   col: 2,
   requiresTalents: null,
 });
 
-bulkInsertTalentsOld("1.16.1t", "shaman", "Enhancement", [
-  {
-    id: "thunderhead",
-    name: "Thunderhead",
-    icon: "spell_nature_swiftness",
-    row: 2,
-    col: 2,
-    ranks: 1,
-    requiresTalents: "improved_lightning_shield",
-    description: [
-      "Allows your Lightning Shield to be cast on allies and reduces its mana cost by 20%. Only usable on one ally at a time.",
-    ],
-  },
-  {
-    id: "ancestral_guidance",
-    name: "Ancestral Guidance",
-    icon: "spell_nature_ancestralguardian",
-    row: 2,
-    col: 3,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Increases your armor value from items by {value1}% and chance to dodge by an additional {value2}%.",
-      {
-        value1: [2, 4, 6, 8, 10],
-        value2: [1, 2, 3, 4, 5],
-      },
-    ],
-  },
-  {
-    id: "spirit_armor",
-    name: "Spirit Armor",
-    icon: "spell_nature_spiritarmor",
-    row: 3,
-    col: 2,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases the armor gained from Shields by {value}%.",
-      {
-        value: [10, 20, 30],
-      },
-    ],
-  },
-  {
-    id: "bloodlust",
-    name: "Bloodlust",
-    icon: "spell_nature_bloodlust",
-    row: 6,
-    col: 1,
-    ranks: 1,
-    requiresTalents: "elemental_weapons",
-    description: [
-      // "Increases melee, ranged, and spell casting speed by 10% for a party member within 30 yards. Lasts 20 sec.",
-      // "Increases melee, ranged, and spell casting speed by 15% for a party member within 30 yards. Lasts 20 sec.",
-      "Increases melee, ranged, and spell casting speed by 15% for a party member within 30 yards. Lasts 15 sec.",
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "shaman", "Enhancement", {
+  id: "thunderhead",
+  name: "Thunderhead",
+  icon: "spell_nature_swiftness",
+  row: 2,
+  col: 2,
+  ranks: 1,
+  requiresTalents: "improved_lightning_shield",
+  description: [
+    "Allows your Lightning Shield to be cast on allies and reduces its mana cost by 20%. Only usable on one ally at a time.",
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "warlock", "Affliction", [
+insertTalentFrom("1.16.1t", "shaman", "Enhancement", {
+  id: "ancestral_guidance",
+  name: "Ancestral Guidance",
+  icon: "spell_nature_ancestralguardian",
+  row: 2,
+  col: 3,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Increases your armor value from items by {value1}% and chance to dodge by an additional {value2}%.",
+    {
+      value1: [2, 4, 6, 8, 10],
+      value2: [1, 2, 3, 4, 5],
+    },
+  ],
+});
+
+insertTalentFrom("1.16.1t", "shaman", "Enhancement", {
+  id: "spirit_armor",
+  name: "Spirit Armor",
+  icon: "spell_nature_spiritarmor",
+  row: 3,
+  col: 2,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Increases the armor gained from Shields by {value}%.",
+    {
+      value: [10, 20, 30],
+    },
+  ],
+});
+
+insertTalentFrom("1.16.1t", "shaman", "Enhancement", {
+  id: "bloodlust",
+  name: "Bloodlust",
+  icon: "spell_nature_bloodlust",
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "elemental_weapons",
+  description: [
+    // "Increases melee, ranged, and spell casting speed by 10% for a party member within 30 yards. Lasts 20 sec.",
+    // "Increases melee, ranged, and spell casting speed by 15% for a party member within 30 yards. Lasts 20 sec.",
+    "Increases melee, ranged, and spell casting speed by 15% for a party member within 30 yards. Lasts 15 sec.",
+  ],
+});
+
+removeTalentsByIdFrom("1.16.1t", "warlock", "Affliction", [
   "improved_drain_life",
   "improved_drain_mana",
 ]);
 
-bulkInsertTalentsOld("1.16.1t", "warlock", "Affliction", [
-  {
-    id: "soul_siphon",
-    name: "Soul Siphon",
-    icon: "spell_shadow_lifedrain02",
-    row: 1,
-    col: 3,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Increases the Health drained by your Drain Life spell by {value1}% and causes {value2}% of the mana drained by your Drain Mana spell to damage the opponent.",
-      {
-        value1: [5, 10],
-        value2: [15, 30],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "warlock", "Affliction", {
+  id: "soul_siphon",
+  name: "Soul Siphon",
+  icon: "spell_shadow_lifedrain02",
+  row: 1,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Increases the Health drained by your Drain Life spell by {value1}% and causes {value2}% of the mana drained by your Drain Mana spell to damage the opponent.",
+    {
+      value1: [5, 10],
+      value2: [15, 30],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.16.1t", "warlock", "Demonology", [
+removeTalentsByIdFrom("1.16.1t", "warlock", "Demonology", [
   "improved_healthstone",
   "improved_firestone",
   "improved_spellstone",
 ]);
 
-replaceTalentOld("1.16.1t", "warlock", "Demonology", "fel_intellect", {
+replaceTalentFrom("1.16.1t", "warlock", "Demonology", "fel_intellect", {
   ranks: 3,
   description: [
     "Increases the maximum Mana of your Imp, Voidwalker, Succubus, and Felhound by {value}%.",
@@ -3897,7 +3880,7 @@ replaceTalentOld("1.16.1t", "warlock", "Demonology", "fel_intellect", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "warlock", "Demonology", "fel_stamina", {
+replaceTalentFrom("1.16.1t", "warlock", "Demonology", "fel_stamina", {
   ranks: 3,
   description: [
     "Increases the maximum Health of your Imp, Voidwalker, Succubus, and Felhound by {value}%.",
@@ -3907,7 +3890,7 @@ replaceTalentOld("1.16.1t", "warlock", "Demonology", "fel_stamina", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "warlock", "Demonology", "improved_enslave_demon", {
+replaceTalentFrom("1.16.1t", "warlock", "Demonology", "improved_enslave_demon", {
   ranks: 2,
   description: [
     "Reduces the Attack Speed and Casting Speed penalty of your Enslave Demon spell by {value}%, reduces the resist chance by {value}%.",
@@ -3917,41 +3900,40 @@ replaceTalentOld("1.16.1t", "warlock", "Demonology", "improved_enslave_demon", {
   ],
 });
 
-bulkInsertTalentsOld("1.16.1t", "warlock", "Demonology", [
-  {
-    id: "master_conjuror",
-    name: "Master Conjuror",
-    icon: "inv_stone_04",
-    row: 0,
-    col: 0,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Increases the amount of Health restored by your Healthstone by {value1}% and increases the bonuses and effects of your Firestones and Spellstones by {value2}%.",
-      {
-        value1: [10, 20],
-        value2: [15, 30],
-      },
-    ],
-  },
-  {
-    id: "demonic_aegis",
-    name: "Demonic Aegis",
-    icon: "spell_shadow_ragingscream",
-    row: 2,
-    col: 3,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases the effectiveness of your Demon Skin and Demon Armor spells by {value}%.",
-      {
-        value: [10, 20, 30],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "warlock", "Demonology", {
+  id: "master_conjuror",
+  name: "Master Conjuror",
+  icon: "inv_stone_04",
+  row: 0,
+  col: 0,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Increases the amount of Health restored by your Healthstone by {value1}% and increases the bonuses and effects of your Firestones and Spellstones by {value2}%.",
+    {
+      value1: [10, 20],
+      value2: [15, 30],
+    },
+  ],
+});
 
-replaceTalentOld("1.16.1t", "warlock", "Destruction", "intensity", {
+insertTalentFrom("1.16.1t", "warlock", "Demonology", {
+  id: "demonic_aegis",
+  name: "Demonic Aegis",
+  icon: "spell_shadow_ragingscream",
+  row: 2,
+  col: 3,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Increases the effectiveness of your Demon Skin and Demon Armor spells by {value}%.",
+    {
+      value: [10, 20, 30],
+    },
+  ],
+});
+
+replaceTalentFrom("1.16.1t", "warlock", "Destruction", "intensity", {
   description: [
     "Gives you a {value}% chance to resist interruption caused by damage while casting or channeling any Destruction Fire spell.",
     {
@@ -3960,7 +3942,7 @@ replaceTalentOld("1.16.1t", "warlock", "Destruction", "intensity", {
   ],
 });
 
-replaceTalentOld("1.16.1t", "warlock", "Destruction", "pyroclasm", {
+replaceTalentFrom("1.16.1t", "warlock", "Destruction", "pyroclasm", {
   description: [
     "Gives your Rain of Fire, Hellfire, Conflagrate, and Soul Fire spells a {value}% chance to stun the target for 3 sec.",
     {
@@ -3969,12 +3951,12 @@ replaceTalentOld("1.16.1t", "warlock", "Destruction", "pyroclasm", {
   ],
 });
 
-removeTalentsByIdOld("1.16.1t", "warrior", "Arms", [
+removeTalentsByIdFrom("1.16.1t", "warrior", "Arms", [
   "axe_specialization",
   "polearm_specialization",
 ]);
 
-replaceTalentOld("1.16.1t", "warrior", "Arms", "improved_thunder_clap", {
+replaceTalentFrom("1.16.1t", "warrior", "Arms", "improved_thunder_clap", {
   description: [
     "Reduces the cost of your Thunder Clap ability by {value1} and increases the damage by {value2}%.",
     {
@@ -3984,40 +3966,39 @@ replaceTalentOld("1.16.1t", "warrior", "Arms", "improved_thunder_clap", {
   ],
 });
 
-bulkInsertTalentsOld("1.16.1t", "warrior", "Arms", [
-  {
-    id: "poleaxe_specialization",
-    name: "Poleaxe Specialization",
-    icon: "inv_axe_06",
-    row: 4,
-    col: 0,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Increases your chance to get a critical strike with Axes and Polearms by {value}%.",
-      {
-        value: [1, 2, 3, 4, 5],
-      },
-    ],
-  },
-  {
-    id: "improved_disciplines",
-    name: "Improved Disciplines",
-    icon: "ability_warrior_improveddisciplines",
-    row: 5,
-    col: 0,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Reduces the cooldown of your Retaliation, Recklessness and Shield Wall abilities by {value} min.",
-      {
-        value: [2, 4, 6],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.16.1t", "warrior", "Arms", {
+  id: "poleaxe_specialization",
+  name: "Poleaxe Specialization",
+  icon: "inv_axe_06",
+  row: 4,
+  col: 0,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Increases your chance to get a critical strike with Axes and Polearms by {value}%.",
+    {
+      value: [1, 2, 3, 4, 5],
+    },
+  ],
+});
 
-replaceTalentOld("1.16.1t", "warrior", "Protection", "improved_shield_block", {
+insertTalentFrom("1.16.1t", "warrior", "Arms", {
+  id: "improved_disciplines",
+  name: "Improved Disciplines",
+  icon: "ability_warrior_improveddisciplines",
+  row: 5,
+  col: 0,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "Reduces the cooldown of your Retaliation, Recklessness and Shield Wall abilities by {value} min.",
+    {
+      value: [2, 4, 6],
+    },
+  ],
+});
+
+replaceTalentFrom("1.16.1t", "warrior", "Protection", "improved_shield_block", {
   ranks: 1,
   description: [
     "Allows your Shield Block ability to block an additional attack and increases the duration by 1 second.",
@@ -4026,12 +4007,7 @@ replaceTalentOld("1.16.1t", "warrior", "Protection", "improved_shield_block", {
 
 // turtle wow changes (1.17.2)
 
-removeTalentsByIdOld("1.17.2t", "hunter", "Survival", [
-  "monster_slaying",
-  "humanoid_slaying",
-]);
-
-replaceTalentOld("1.17.2t", "hunter", "Survival", "entrapment", {
+replaceTalentFrom("1.17.2t", "hunter", "Survival", "entrapment", {
   ranks: 3,
   description: [
     "Gives your Immolation Trap, Frost Trap, and Explosive Trap a {value}% chance to entrap the target, preventing them from moving for 5 sec.",
@@ -4041,7 +4017,7 @@ replaceTalentOld("1.17.2t", "hunter", "Survival", "entrapment", {
   ],
 });
 
-replaceTalentOld("1.17.2t", "hunter", "Survival", "improved_feign_death", {
+replaceTalentFrom("1.17.2t", "hunter", "Survival", "improved_feign_death", {
   description: [
     "Reduces the chance your Feign Death ability will be resisted by {value}%.",
     {
@@ -4050,80 +4026,92 @@ replaceTalentOld("1.17.2t", "hunter", "Survival", "improved_feign_death", {
   ],
 });
 
-bulkInsertTalentsOld("1.17.2t", "hunter", "Survival", [
-  {
-    id: "improved_slaying",
-    name: "Improved Slaying",
-    icon: "spell_holy_prayerofhealing",
-    row: 0,
-    col: 0,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "Increases all damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by {value}% and increases critical damage caused against Beasts, Giants, Dragonkin, and Humanoid targets by an additional {value}%.",
-      {
-        value: [1, 2, 3],
-      },
-    ],
-  },
-  {
-    id: "resourcefulness",
-    name: "Resourcefulness",
-    icon: "inv_misc_book_08",
-    row: 0,
-    col: 1,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Reduces the Mana cost of all traps and melee abilities by {value}%.",
-      {
-        value: [2, 4, 6, 8, 10],
-      },
-    ],
-  },
-  {
-    id: "vicious_bite",
-    name: "Vicious Bite",
-    icon: "ability_hunter_swiftstrike",
-    row: 5,
-    col: 0,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Your Mongoose Bite now deals {value}% additional weapon damage.",
-      {
-        value: [15, 30],
-      },
-    ],
-  },
-]);
+removeTalentsByIdFrom("1.17.2t", "hunter", "Survival", ["superior_strikes"]);
+
+insertTalentFrom("1.17.2t", "hunter", "Survival", {
+  id: "resourcefulness",
+  name: "Resourcefulness",
+  icon: "inv_misc_book_08",
+  row: 0,
+  col: 1,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Reduces the Mana cost of all traps and melee abilities by {value}%.",
+    {
+      value: [2, 4, 6, 8, 10],
+    },
+  ],
+});
+
+insertTalentFrom("1.17.2t", "hunter", "Survival", {
+  id: "vicious_bite",
+  name: "Vicious Bite",
+  icon: "ability_hunter_swiftstrike",
+  row: 5,
+  col: 0,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Your Mongoose Bite now deals {value}% additional weapon damage.",
+    {
+      value: [15, 30],
+    },
+  ],
+});
+
+// turtle wow changes (1.18.1)
+
+replaceTalentFrom("1.18.1t", "hunter", "Marksmanship", "barrage", {
+  description: [
+    "Increases the damage done by your Multi-Shot and Volley spells by {value1}% and reduces the cast time of Volley by {value2} sec.",
+    {
+        value1: [5, 10, 15],
+        value2: [1, 2, 3],
+    }
+  ],
+});
+
+insertTalentFrom("1.18.1t", "hunter", "Survival", {
+  id: "alone_against_the_world",
+  name: "Alone Against the World",
+  icon: "ability_hunter_improvedtracking",
+  row: 1,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "While you have no pet under your control, all damage dealt is increased by {value}%.",
+    {
+      value: [3, 6],
+    },
+  ],
+});
 
 // project epoch changes (launch)
 
-bulkInsertTalentsOld("1.0.0e", "druid", "Restoration", [
-  {
-    id: "overgrowth",
-    name: "Overgrowth",
-    icon: "ability_druid_replenish",
-    row: 2,
-    col: 3,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Applies Rejuvenation (Rank 3) to your friendly target and that target's party members within 25 yards.",
-      {
-        value: [10, 20],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "druid", "Restoration", {
+  id: "overgrowth",
+  name: "Overgrowth",
+  icon: "ability_druid_replenish",
+  row: 2,
+  col: 3,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Applies Rejuvenation (Rank 3) to your friendly target and that target's party members within 25 yards.",
+    {
+      value: [10, 20],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.0.0e", "mage", "Arcane", [
+removeTalentsByIdFrom("1.0.0e", "mage", "Arcane", [
   "arcane_fortitude",
   "improved_blink",
 ]);
 
-replaceTalentOld("1.0.0e", "mage", "Arcane", "arcane_impact", {
+replaceTalentFrom("1.0.0e", "mage", "Arcane", "arcane_impact", {
   description: [
     "Increases the critical strike chance of your Arcane spells by an additional {value}%.",
     {
@@ -4132,7 +4120,7 @@ replaceTalentOld("1.0.0e", "mage", "Arcane", "arcane_impact", {
   ],
 });
 
-replaceTalentOld("1.0.0e", "mage", "Arcane", "improved_mana_shield", {
+replaceTalentFrom("1.0.0e", "mage", "Arcane", "improved_mana_shield", {
   name: "Improved Shielding",
   description: [
     "Decreases the mana lost per point of damage taken when Mana Shield is active by {value1}%, and increases the resistances gained from Mage Armor by {value2}%.",
@@ -4143,88 +4131,76 @@ replaceTalentOld("1.0.0e", "mage", "Arcane", "improved_mana_shield", {
   ],
 });
 
-bulkInsertTalentsOld("1.0.0e", "mage", "Arcane", [
-  {
-    id: "arcane_blast",
-    name: "Arcane Blast",
-    icon: "spell_arcane_blast",
-    row: 2,
-    col: 3,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Blasts the target with energy, dealing 199 Arcane damage.  Each time you cast Arcane Blast, the casting time is reduced while mana cost is increased.  Effect stacks up to 3 times and lasts 8 sec.",
-    ],
-  },
-  {
-    id: "improved_arcane_intellect",
-    name: "Improved Arcane Intellect",
-    icon: "spell_holy_magicalsentry",
-    row: 4,
-    col: 0,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Your Arcane Intellect and Arcane Brilliance spells also increase the target's maximum mana by {value}%.",
-      {
-        value: [4, 8],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "mage", "Arcane", {
+  id: "arcane_blast",
+  name: "Arcane Blast",
+  icon: "spell_arcane_blast",
+  row: 2,
+  col: 3,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Blasts the target with energy, dealing 199 Arcane damage.  Each time you cast Arcane Blast, the casting time is reduced while mana cost is increased.  Effect stacks up to 3 times and lasts 8 sec.",
+  ],
+});
 
-bulkInsertTalentsOld("1.0.0e", "mage", "Fire", [
-  {
-    id: "pyroclastic_burst",
-    name: "Pyroclastic Burst",
-    icon: "spell_fire_volcano",
-    row: 4,
-    col: 3,
-    ranks: 2,
-    requiresTalents: "blast_wave",
-    description: [
-      "Your Fire spell criticals have a {value}% chance to increase the damage of your next Pyroblast by 10%, stacking up to 5 times. You cannot cast Presence of Mind while this effect is active.",
-      {
-        value: [50, 100],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "mage", "Arcane", {
+  id: "improved_arcane_intellect",
+  name: "Improved Arcane Intellect",
+  icon: "spell_holy_magicalsentry",
+  row: 4,
+  col: 0,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Your Arcane Intellect and Arcane Brilliance spells also increase the target's maximum mana by {value}%.",
+    {
+      value: [4, 8],
+    },
+  ],
+});
 
-bulkInsertTalentsOld("1.0.0e", "paladin", "Holy", [
-  {
-    id: "overwhelming_light",
-    name: "Overwhelming Light",
-    icon: "spell_holy_divineprovidence",
-    row: 3,
-    col: 3,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "When your Holy Light, Flash of Light, or Holy Shock spells heal a target to full health, 3 nearby injured allies will be healed by an amount equal to {value}% of the healing effect.",
-      {
-        value: [10, 20],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "mage", "Fire", {
+  id: "pyroclastic_burst",
+  name: "Pyroclastic Burst",
+  icon: "spell_fire_volcano",
+  row: 4,
+  col: 3,
+  ranks: 2,
+  requiresTalents: "blast_wave",
+  description: [
+    "Your Fire spell criticals have a {value}% chance to increase the damage of your next Pyroblast by 10%, stacking up to 5 times. You cannot cast Presence of Mind while this effect is active.",
+    {
+      value: [50, 100],
+    },
+  ],
+});
 
-moveTalentOld("1.0.0e", "paladin", "Protection", "anticipation", 3, 2);
-moveTalentOld(
-  "1.0.0e",
-  "paladin",
-  "Protection",
-  "improved_concentration_aura",
-  2,
-  3
-);
+insertTalentFrom("1.0.0e", "paladin", "Holy", {
+  id: "overwhelming_light",
+  name: "Overwhelming Light",
+  icon: "spell_holy_divineprovidence",
+  row: 3,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "When your Holy Light, Flash of Light, or Holy Shock spells heal a target to full health, 3 nearby injured allies will be healed by an amount equal to {value}% of the healing effect.",
+    {
+      value: [10, 20],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.0.0e", "priest", "Discipline", ["divine_spirit"]);
+moveTalentFrom("1.0.0e", "paladin", "Protection", "anticipation", 3, 2);
+moveTalentFrom("1.0.0e", "paladin", "Protection", "improved_concentration_aura", 2, 3);
 
-moveTalentOld("1.0.0e", "priest", "Discipline", "improved_divine_spirit", 4, 2);
-moveTalentOld("1.0.0e", "priest", "Discipline", "improved_mana_burn", 3, 2);
+removeTalentsByIdFrom("1.0.0e", "priest", "Discipline", ["divine_spirit"]);
 
-replaceTalentOld("1.0.0e", "priest", "Discipline", "pain_suppression", {
+moveTalentFrom("1.0.0e", "priest", "Discipline", "improved_divine_spirit", 4, 2);
+moveTalentFrom("1.0.0e", "priest", "Discipline", "improved_mana_burn", 3, 2);
+
+replaceTalentFrom("1.0.0e", "priest", "Discipline", "pain_suppression", {
   row: 4,
   col: 3,
   requiresTalents: "martyrdom",
@@ -4233,110 +4209,95 @@ replaceTalentOld("1.0.0e", "priest", "Discipline", "pain_suppression", {
   ],
 });
 
-bulkInsertTalentsOld("1.0.0e", "priest", "Discipline", [
-  {
-    id: "power_word_barrier",
-    name: "Power Word: Barrier",
-    icon: "spell_holy_powerwordbarrier",
-    row: 8,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Create a barrier around you, absorbing damage dealt to all party and raid members within it. The barrier lasts for 10 sec or until it absorbs 3935 damage, increased by up to 250% when affecting a large group. Priest must channel to maintain the spell.",
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "priest", "Discipline", {
+  id: "power_word_barrier",
+  name: "Power Word: Barrier",
+  icon: "spell_holy_powerwordbarrier",
+  row: 8,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Create a barrier around you, absorbing damage dealt to all party and raid members within it. The barrier lasts for 10 sec or until it absorbs 3935 damage, increased by up to 250% when affecting a large group. Priest must channel to maintain the spell.",
+  ],
+});
 
-moveTalentOld("1.0.0e", "priest", "Holy", "inspiration", 3, 1);
-moveTalentOld("1.0.0e", "priest", "Holy", "holy_reach", 3, 2);
-moveTalentOld("1.0.0e", "priest", "Holy", "improved_healing", 2, 3);
-moveTalentOld("1.0.0e", "priest", "Holy", "searing_light", 2, 2);
+moveTalentFrom("1.0.0e", "priest", "Holy", "inspiration", 3, 1);
+moveTalentFrom("1.0.0e", "priest", "Holy", "holy_reach", 3, 2);
+moveTalentFrom("1.0.0e", "priest", "Holy", "improved_healing", 2, 3);
+moveTalentFrom("1.0.0e", "priest", "Holy", "searing_light", 2, 2);
 
-moveTalentOld(
-  "1.0.0e",
-  "rogue",
-  "Assassination",
-  "improved_expose_armor",
-  5,
-  0
-);
+moveTalentFrom("1.0.0e", "rogue", "Assassination", "improved_expose_armor", 5, 0);
 
-bulkInsertTalentsOld("1.0.0e", "rogue", "Assassination", [
-  {
-    id: "poisoned_knife",
-    name: "Poisoned Knife",
-    icon: "inv_throwingknife_04",
-    row: 2,
-    col: 1,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Throw and Deadly Throw now have a {value}% chance to consume 10 minutes of your off-hand weapon's poison to apply it to the target.",
-      {
-        value: [50, 100],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "rogue", "Assassination", {
+  id: "poisoned_knife",
+  name: "Poisoned Knife",
+  icon: "inv_throwingknife_04",
+  row: 2,
+  col: 1,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Throw and Deadly Throw now have a {value}% chance to consume 10 minutes of your off-hand weapon's poison to apply it to the target.",
+    {
+      value: [50, 100],
+    },
+  ],
+});
 
-bulkInsertTalentsOld("1.0.0e", "rogue", "Combat", [
-  {
-    id: "axe_specialization",
-    name: "Axe Specialization",
-    icon: "inv_axe_06",
-    row: 3,
-    col: 3,
-    ranks: 5,
-    requiresTalents: null,
-    description: [
-      "Gives you a {value}% chance to cause your target to bleed for 100% weapon damage over 15 sec after hitting them with an Axe.",
-      {
-        value: [1, 2, 3, 4, 5],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "rogue", "Combat", {
+  id: "axe_specialization",
+  name: "Axe Specialization",
+  icon: "inv_axe_06",
+  row: 3,
+  col: 3,
+  ranks: 5,
+  requiresTalents: null,
+  description: [
+    "Gives you a {value}% chance to cause your target to bleed for 100% weapon damage over 15 sec after hitting them with an Axe.",
+    {
+      value: [1, 2, 3, 4, 5],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.0.0e", "shaman", "Elemental", ["eye_of_the_storm"]);
+removeTalentsByIdFrom("1.0.0e", "shaman", "Elemental", ["eye_of_the_storm"]);
 
-bulkInsertTalentsOld("1.0.0e", "shaman", "Elemental", [
-  {
-    id: "rolling_thunder",
-    name: "Rolling Thunder",
-    icon: "spell_shaman_thunderstorm",
-    row: 3,
-    col: 1,
-    ranks: 3,
-    requiresTalents: null,
-    description: [
-      "If you have an active Lightning Shield, your critical hits with Lightning Bolt and Chain Lightning have a {value1}% chance to cause your Lightning Shield to gain an additional charge, up to 9. When you reach 9 charges, any attempt to gain another charge will instead launch a Lightning Shield ball at your target.<br><br>When you have more than 3 Lightning Shield charges active, your Earth Shock spell will consume up to {value3}.",
-      {
-        value1: [33, 66, 100],
-        value2: [1, 2, 3],
-        value3: [
-          "1 surplus charge after 2 sec, sending it at your target",
-          "2 surplus charges every 2 sec for up to 4 sec, sending them at your target",
-          "3 surplus charges every 2 sec for up to 6 sec, sending them at your target",
-        ],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "shaman", "Elemental", {
+  id: "rolling_thunder",
+  name: "Rolling Thunder",
+  icon: "spell_shaman_thunderstorm",
+  row: 3,
+  col: 1,
+  ranks: 3,
+  requiresTalents: null,
+  description: [
+    "If you have an active Lightning Shield, your critical hits with Lightning Bolt and Chain Lightning have a {value1}% chance to cause your Lightning Shield to gain an additional charge, up to 9. When you reach 9 charges, any attempt to gain another charge will instead launch a Lightning Shield ball at your target.<br><br>When you have more than 3 Lightning Shield charges active, your Earth Shock spell will consume up to {value3}.",
+    {
+      value1: [33, 66, 100],
+      value2: [1, 2, 3],
+      value3: [
+        "1 surplus charge after 2 sec, sending it at your target",
+        "2 surplus charges every 2 sec for up to 4 sec, sending them at your target",
+        "3 surplus charges every 2 sec for up to 6 sec, sending them at your target",
+      ],
+    },
+  ],
+});
 
-replaceTalentOld("1.0.0e", "shaman", "Elemental", "elemental_focus", {
+replaceTalentFrom("1.0.0e", "shaman", "Elemental", "elemental_focus", {
   description: [
     "After landing a critical strike with a Fire, Frost, or Nature damage spell, you enter a Clearcasting state.  The Clearcasting state reduces the mana cost of your next 2 damage spells or fire totems by 40%.",
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Elemental", "call_of_thunder", {
+replaceTalentFrom("1.0.0e", "shaman", "Elemental", "call_of_thunder", {
   row: 5,
   col: 2,
   requiresTalents: "lightning_mastery",
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Elemental", "lightning_mastery", {
+replaceTalentFrom("1.0.0e", "shaman", "Elemental", "lightning_mastery", {
   name: "Fire and Lightning Mastery",
   icon: "shaman_talent_elementalblast",
   row: 2,
@@ -4350,7 +4311,7 @@ replaceTalentOld("1.0.0e", "shaman", "Elemental", "lightning_mastery", {
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Elemental", "lightning_overload", {
+replaceTalentFrom("1.0.0e", "shaman", "Elemental", "lightning_overload", {
   icon: "spell_shaman_lavaflow",
   name: "Elemental Overload",
   description: [
@@ -4361,95 +4322,85 @@ replaceTalentOld("1.0.0e", "shaman", "Elemental", "lightning_overload", {
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Enhancement", "spirit_weapons", {
+replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "spirit_weapons", {
   description: [
     "Gives a chance to parry enemy melee attacks and reduces the threat generated by your melee attacks unless you are wearing a shield by 30%.",
   ],
 });
 
-replaceTalentOld(
-  "1.0.0e",
-  "shaman",
-  "Enhancement",
-  "dual_wield_specialization",
-  {
-    name: "Weapon Specialization",
-    description: [
-      "Increases your chance to hit with all weapons by an additional {value}%.",
-      {
-        value: [2, 4, 6],
-      },
-    ],
-  }
-);
+replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "dual_wield_specialization", {
+  name: "Weapon Specialization",
+  description: [
+    "Increases your chance to hit with all weapons by an additional {value}%.",
+    {
+      value: [2, 4, 6],
+    },
+  ],
+});
 
-replaceTalentOld("1.0.0e", "shaman", "Enhancement", "dual_wield", {
+replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "dual_wield", {
   name: "Primal Wielding",
   description: [
     "Allows one-hand and off-hand weapons to be equipped in the off-hand.<br><br>Additionally, your Lightning Bolt and Molten Blast spells no longer delay your next melee swing, but deal 50% less damage if cast within 4.5 sec after a melee attack.",
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Enhancement", "stormstrike", {
+replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "stormstrike", {
   description: [
     "Instantly attack with your weapon, or both weapons if you are dual wielding.  In addition, the target takes 5% additional Nature damage.  Lasts 12 sec.",
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Enhancement", "shamanistic_rage", {
+replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "shamanistic_rage", {
   description: [
     "Reduces all damage taken by 30% and causes your successful melee attacks to regenerate mana (based on weapon speed and attack power).  Lasts 15 sec.",
   ],
 });
 
-replaceTalentOld("1.0.0e", "shaman", "Restoration", "healing_way", {
+replaceTalentFrom("1.0.0e", "shaman", "Restoration", "healing_way", {
   icon: "spell_nature_healingway",
 });
 
-bulkInsertTalentsOld("1.0.0e", "warlock", "Affliction", [
-  {
-    id: "improved_shadow_bite",
-    name: "Improved Shadow Bite",
-    icon: "spell_shadow_summonfelhunter",
-    row: 4,
-    col: 3,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Your Felhunter regains {value}% of its maximum mana each time it hits with its Shadow Bite ability.",
-      {
-        value: [5, 10],
-      },
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "warlock", "Affliction", {
+  id: "improved_shadow_bite",
+  name: "Improved Shadow Bite",
+  icon: "spell_shadow_summonfelhunter",
+  row: 4,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Your Felhunter regains {value}% of its maximum mana each time it hits with its Shadow Bite ability.",
+    {
+      value: [5, 10],
+    },
+  ],
+});
 
-removeTalentsByIdOld("1.0.0e", "warlock", "Demonology", ["demonic_sacrifice"]);
+removeTalentsByIdFrom("1.0.0e", "warlock", "Demonology", ["demonic_sacrifice"]);
 
-bulkInsertTalentsOld("1.0.0e", "warlock", "Demonology", [
-  {
-    id: "demonic_empowerment",
-    name: "Demonic Empowerment",
-    icon: "ability_warlock_demonicempowerment",
-    row: 4,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Grants the Warlock's summoned demon Empowerment.<br><br>Imp - Increases the Imp's spell critical strike chance by 20% for 30 sec.<br><br>Voidwalker - Increases the Voidwalker's health by 20%, and its threat generated from spells and attacks by 20% for 20 sec.<br><br>Succubus - Instantly vanishes, causing the demon to go into an improved Invisibility state. The vanish effect removes all stuns, snares and movement impairing effects from the demon.<br><br>Felhunter - Dispels all magical effects from the Felhunter.<br><br>Felguard - Increases the Felguard's attack speed by 20% and breaks all stun, snare and movement impairing effects and makes your Felguard immune to them for 15 sec.",
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "warlock", "Demonology", {
+  id: "demonic_empowerment",
+  name: "Demonic Empowerment",
+  icon: "ability_warlock_demonicempowerment",
+  row: 4,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Grants the Warlock's summoned demon Empowerment.<br><br>Imp - Increases the Imp's spell critical strike chance by 20% for 30 sec.<br><br>Voidwalker - Increases the Voidwalker's health by 20%, and its threat generated from spells and attacks by 20% for 20 sec.<br><br>Succubus - Instantly vanishes, causing the demon to go into an improved Invisibility state. The vanish effect removes all stuns, snares and movement impairing effects from the demon.<br><br>Felhunter - Dispels all magical effects from the Felhunter.<br><br>Felguard - Increases the Felguard's attack speed by 20% and breaks all stun, snare and movement impairing effects and makes your Felguard immune to them for 15 sec.",
+  ],
+});
 
-replaceTalentOld("1.0.0e", "warlock", "Demonology", "soul_link", {
+replaceTalentFrom("1.0.0e", "warlock", "Demonology", "soul_link", {
   requiresTalents: "demonic_empowerment",
 });
 
-replaceTalentOld("1.0.0e", "warlock", "Destruction", "pyroclasm", {
+replaceTalentFrom("1.0.0e", "warlock", "Destruction", "pyroclasm", {
   requiresTalents: null,
 });
 
-replaceTalentOld("1.0.0e", "warlock", "Destruction", "shadowfury", {
+replaceTalentFrom("1.0.0e", "warlock", "Destruction", "shadowfury", {
   row: 4,
   col: 3,
   requiresTalents: null,
@@ -4458,88 +4409,87 @@ replaceTalentOld("1.0.0e", "warlock", "Destruction", "shadowfury", {
   ],
 });
 
-bulkInsertTalentsOld("1.0.0e", "warlock", "Destruction", [
-  {
-    id: "demonic_sacrifice",
-    name: "Demonic Sacrifice",
-    icon: "spell_shadow_psychicscream",
-    row: 8,
-    col: 1,
-    ranks: 1,
-    requiresTalents: "shadow_and_flame",
-    description: [
-      "When activated, sacrifices your summoned demon to grant you an effect that lasts 30 min.  The effect is canceled if any Demon is summoned.<br><br>Imp: Increases your Fire damage by 15%.<br><br>Voidwalker: Restores 2% of total health every 4 sec.<br><br>Succubus: Increases your Shadow damage by 15%.<br><br>Felhunter: Restores 3% of total mana every 4 sec.<br><br>Felguard: Increases your Shadow damage by 10% and restores 2% of total mana every 4 sec.",
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "warlock", "Destruction", {
+  id: "demonic_sacrifice",
+  name: "Demonic Sacrifice",
+  icon: "spell_shadow_psychicscream",
+  row: 8,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "shadow_and_flame",
+  description: [
+    "When activated, sacrifices your summoned demon to grant you an effect that lasts 30 min.  The effect is canceled if any Demon is summoned.<br><br>Imp: Increases your Fire damage by 15%.<br><br>Voidwalker: Restores 2% of total health every 4 sec.<br><br>Succubus: Increases your Shadow damage by 15%.<br><br>Felhunter: Restores 3% of total mana every 4 sec.<br><br>Felguard: Increases your Shadow damage by 10% and restores 2% of total mana every 4 sec.",
+  ],
+});
 
-removeTalentsByIdOld("1.0.0e", "warrior", "Fury", [
+removeTalentsByIdFrom("1.0.0e", "warrior", "Fury", [
   "death_wish",
   "improved_mortal_strike",
 ]);
 
-bulkInsertTalentsOld("1.0.0e", "warrior", "Arms", [
-  {
-    id: "improved_slam",
-    name: "Improved Slam",
-    icon: "ability_warrior_decisivestrike",
-    row: 3,
-    col: 3,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "Decreases the casting time of your Slam ability by {value} sec.",
-      {
-        value: [0.5, 1],
-      },
-    ],
-  },
-  {
-    id: "sweeping_strikes",
-    name: "Sweeping Strikes",
-    icon: "ability_rogue_slicedice",
-    row: 4,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Your next 5 melee attacks strike an additional nearby opponent.",
-    ],
-  },
-  {
-    id: "empowered_rend",
-    name: "Empowered Rend",
-    icon: "ability_warrior_bloodbath",
-    row: 7,
-    col: 2,
-    ranks: 2,
-    requiresTalents: null,
-    description: [
-      "The damage dealt by Rend is {value} sec faster.",
-      {
-        value: [0.5, 1],
-      },
-    ],
-  },
-  {
-    id: "bladestorm",
-    name: "Bladestorm",
-    icon: "ability_warrior_bladestorm",
-    row: 8,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "Instantly Whirlwind up to 4 nearby targets and for the next 6 sec you will perform a whirlwind attack every 1 sec.  While under the effects of Bladestorm, you can move but cannot perform any other abilities but you do not feel pity or remorse or fear, you cannot be stopped unless killed and your movement speed cannot be reduced below 60%.",
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "warrior", "Arms", {
+  id: "improved_slam",
+  name: "Improved Slam",
+  icon: "ability_warrior_decisivestrike",
+  row: 3,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "Decreases the casting time of your Slam ability by {value} sec.",
+    {
+      value: [0.5, 1],
+    },
+  ],
+});
 
-replaceTalentOld("1.0.0e", "warrior", "Arms", "mortal_strike", {
+insertTalentFrom("1.0.0e", "warrior", "Arms", {
+  id: "sweeping_strikes",
+  name: "Sweeping Strikes",
+  icon: "ability_rogue_slicedice",
+  row: 4,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Your next 5 melee attacks strike an additional nearby opponent.",
+  ],
+});
+
+insertTalentFrom("1.0.0e", "warrior", "Arms", {
+  id: "empowered_rend",
+  name: "Empowered Rend",
+  icon: "ability_warrior_bloodbath",
+  row: 7,
+  col: 2,
+  ranks: 2,
+  requiresTalents: null,
+  description: [
+    "The damage dealt by Rend is {value} sec faster.",
+    {
+      value: [0.5, 1],
+    },
+  ],
+});
+
+insertTalentFrom("1.0.0e", "warrior", "Arms", {
+  id: "bladestorm",
+  name: "Bladestorm",
+  icon: "ability_warrior_bladestorm",
+  row: 8,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "Instantly Whirlwind up to 4 nearby targets and for the next 6 sec you will perform a whirlwind attack every 1 sec.  While under the effects of Bladestorm, you can move but cannot perform any other abilities but you do not feel pity or remorse or fear, you cannot be stopped unless killed and your movement speed cannot be reduced below 60%.",
+  ],
+});
+
+replaceTalentFrom("1.0.0e", "warrior", "Arms", "mortal_strike", {
   requiresTalents: "sweeping_strikes",
 });
 
-replaceTalentOld("1.0.0e", "warrior", "Arms", "endless_rage", {
+replaceTalentFrom("1.0.0e", "warrior", "Arms", "endless_rage", {
   row: 7,
   ranks: 3,
   description: [
@@ -4550,35 +4500,33 @@ replaceTalentOld("1.0.0e", "warrior", "Arms", "endless_rage", {
   ],
 });
 
-removeTalentsByIdOld("1.0.0e", "warrior", "Fury", [
+removeTalentsByIdFrom("1.0.0e", "warrior", "Fury", [
   "improved_slam",
   "sweeping_strikes",
 ]);
 
-moveTalentOld("1.0.0e", "warrior", "Fury", "dual_wield_specialization", 3, 1);
-moveTalentOld("1.0.0e", "warrior", "Fury", "improved_execute", 4, 0);
+moveTalentFrom("1.0.0e", "warrior", "Fury", "dual_wield_specialization", 3, 1);
+moveTalentFrom("1.0.0e", "warrior", "Fury", "improved_execute", 4, 0);
 
-bulkInsertTalentsOld("1.0.0e", "warrior", "Fury", [
-  {
-    id: "death_wish",
-    name: "Death Wish",
-    icon: "spell_shadow_deathpact",
-    row: 4,
-    col: 1,
-    ranks: 1,
-    requiresTalents: null,
-    description: [
-      "When activated, increases your physical damage by 20% and makes you immune to Fear effects, but increases all damage taken by 5%.  Lasts 30 sec.",
-    ],
-  },
-]);
+insertTalentFrom("1.0.0e", "warrior", "Fury", {
+  id: "death_wish",
+  name: "Death Wish",
+  icon: "spell_shadow_deathpact",
+  row: 4,
+  col: 1,
+  ranks: 1,
+  requiresTalents: null,
+  description: [
+    "When activated, increases your physical damage by 20% and makes you immune to Fear effects, but increases all damage taken by 5%.  Lasts 30 sec.",
+  ],
+});
 
-replaceTalentOld("1.0.0e", "warrior", "Fury", "bloodthirst", {
+replaceTalentFrom("1.0.0e", "warrior", "Fury", "bloodthirst", {
   requiresTalents: "death_wish",
 });
 
 /*
-talentsAttributedByVersion["1.6"].hunter.Survival.push({
+talentsAttributedByVersion["1.6.0"].hunter.Survival.push({
     id: "precision",
     name: "Precision",
     icon: "ability_rogue_ambush",
@@ -4594,7 +4542,7 @@ talentsAttributedByVersion["1.6"].hunter.Survival.push({
     ]
 });
 
-talentsAttributedByVersion["1.6"].hunter.Survival.push({
+talentsAttributedByVersion["1.6.0"].hunter.Survival.push({
     id: "improved_raptor_strike",
     name: "Improved Raptor Strike",
     icon: "ability_meleedamage",
@@ -4610,7 +4558,7 @@ talentsAttributedByVersion["1.6"].hunter.Survival.push({
     ]
 });
 
-talentsAttributedByVersion["1.6"].hunter.Survival.push({
+talentsAttributedByVersion["1.6.0"].hunter.Survival.push({
     id: "lightning_reflexes",
     name: "Lightning Reflexes",
     icon: "spell_nature_invisibilty",
@@ -4626,7 +4574,7 @@ talentsAttributedByVersion["1.6"].hunter.Survival.push({
     ]
 });
 
-talentsAttributedByVersion["1.6"].hunter.Survival.push({
+talentsAttributedByVersion["1.6.0"].hunter.Survival.push({
     id: "improved_mongoose_bite",
     name: "Improved Mongoose Bite",
     icon: "ability_hunter_swiftstrike",
@@ -4642,7 +4590,7 @@ talentsAttributedByVersion["1.6"].hunter.Survival.push({
     ]
 });
 
-talentsAttributedByVersion["1.6"].hunter.Survival.push({
+talentsAttributedByVersion["1.6.0"].hunter.Survival.push({
     id: "lacerate",
     name: "Lacerate",
     icon: "ability_gouge",
@@ -4671,7 +4619,7 @@ talentsAttributedByVersion["custom"].druid.Balance.push({
 
 // Override a talent in TBC
 /*
-talentsAttributedByVersion["2.4"].druid.Balance.push({
+talentsAttributedByVersion["2.5.0"].druid.Balance.push({
     id: "force_of_nature",
     name: "Force of Nature",
     icon: "ability_druid_forceofnature",
@@ -6328,14 +6276,27 @@ insertTalentFrom("1.60.1.70707", "paladin", "Holy", {
   isActive: false,
 });
 
-// Holy: Voice of Truth → Oath of Light. Moves to row 4, col 3 (from row 3, col 1). Name, icon, description updated.
-moveTalentFrom("1.60.1.70707", "paladin", "Holy", "voice_of_truth", 3, 2);
-replaceTalentFrom("1.60.1.70707", "paladin", "Holy", "voice_of_truth", {
+// Holy: Voice of Truth replaced by Oath of Light (new id); moves to row 3, col 2.
+removeTalentsByIdFrom("1.60.1.70707", "paladin", "Holy", ["voice_of_truth"]);
+insertTalentFrom("1.60.1.70707", "paladin", "Holy", {
+  id: "oath_of_light",
   name: "Oath of Light",
   icon: "spell_holy_greaterblessingoflight",
+  row: 3,
+  col: 2,
+  ranks: 1,
+  requiresTalents: null,
   description: [
     "Swear an Oath to protect target ally for 5 min, increasing the healing of your Holy Light on them by up to 400, your Flash of Light by up to 115, and your Holy Shock by up to 230. Only one Oath of Light may be sworn by the Paladin at any one time.",
   ],
+  isActive: true,
+  castTime: null,
+  cooldown: null,
+  absoluteSpent: false,
+  spentResource: 8,
+  resourceType: 1,
+  range: 40,
+  requiresWeapon: 0,
 });
 
 // Holy: Infusion of Light moves to col 2 (from col 1).
