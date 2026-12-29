@@ -269,6 +269,13 @@ let currentSearchQuery = "";
 })();
 
 window.addEventListener('DOMContentLoaded', function () {
+    // Hide expansion options that have no available patches.
+    Array.from(expansionSelect.options).forEach(opt => {
+        if (opt.value && patchOptions[opt.value]?.length === 0) {
+            opt.hidden = true;
+        }
+    });
+
     if (location.hash) {
         const hash = location.hash.slice(1); // remove the '#'
         const parts = hash.split('/');
@@ -301,7 +308,7 @@ window.addEventListener('DOMContentLoaded', function () {
                         renderGlyphsContainer();
                     } else {
                         renderTalentTrees();
-                        if (version === "1.15") {
+                        if (version === "1.15.0") {
                             renderRunesContainer();
                         } else if (expansion === "wotlk") {
                             renderGlyphsContainer();
@@ -751,7 +758,7 @@ function handleVersionChange(loadingBuild = false) {
     currentState.plannedLevel = null;
     currentSearchQuery = "";
 
-    if (currentState.version === "1.15") {
+    if (currentState.version === "1.15.0") {
         currentState.pointsTotal = getSoDMaxPoints(currentState.phase);
     }
 
@@ -771,7 +778,7 @@ function handleVersionChange(loadingBuild = false) {
     } else if (currentExpansion === "wotlk") {
         renderTalentTrees();
         renderGlyphsContainer();
-    } else if (currentState.version === "1.15"){
+    } else if (currentState.version === "1.15.0"){
         renderTalentTrees();
         renderRunesContainer();
     } else {
@@ -940,7 +947,7 @@ function handleClassSelect(e) {
     } else if (currentExpansion === "wotlk") {
         renderTalentTrees();
         renderGlyphsContainer();
-    } else if (currentState.version === "1.15"){
+    } else if (currentState.version === "1.15.0"){
         renderTalentTrees();
         renderRunesContainer();
     } else {
@@ -1253,7 +1260,7 @@ function renderTalentTrees() {
 
     let phaseSelectorHTML = "";
 
-    if (currentState.version === "1.15") {
+    if (currentState.version === "1.15.0") {
         const phases = [
             { label: "Phase 1", value: 1 },
             { label: "Phase 2", value: 2 },
@@ -1384,7 +1391,7 @@ function renderTalentTrees() {
     talentTrees.innerHTML = headerHTML;
 
     initPlannedLevelWidget();
-    if (currentState.version === "1.15") {
+    if (currentState.version === "1.15.0") {
         initPhaseSelect();
     }
 
@@ -1788,7 +1795,7 @@ function updateTalentTreesInPlace(classKey) {
 }
 
 function initPhaseSelect() {
-    if (currentState.version !== "1.15") return;
+    if (currentState.version !== "1.15.0") return;
 
     const phaseSelect = document.getElementById("phaseSelect");
     if (!phaseSelect || phaseSelect.dataset.bound) return;
@@ -1799,8 +1806,8 @@ function initPhaseSelect() {
         const newPhase = Number(e.target.value);
         // const oldPhase = currentState.phase;
 
-        const newPhaseMaxLevel = getMaxLevelForVersion("1.15", newPhase, talentTreeData["1.15"]?.maxPoints);
-        const newPointsTotal = levelToPoints(newPhaseMaxLevel, "1.15");
+        const newPhaseMaxLevel = getMaxLevelForVersion("1.15.0", newPhase, talentTreeData["1.15.0"]?.maxPoints);
+        const newPointsTotal = levelToPoints(newPhaseMaxLevel, "1.15.0");
 
         if (getTotalPointsSpent() > newPointsTotal) {
         /*if (newPhase < oldPhase) {*/
@@ -2587,7 +2594,7 @@ function parseBuildFromHash(hash) {
     let treesPart;
     let glyphOrRunePart;
 
-    if (version === "1.15") {
+    if (version === "1.15.0") {
         // parts[2] should be "p1", "p2", etc.
         if (parts[2] && parts[2].startsWith("p")) {
             phase = parseInt(parts[2].slice(1), 10) || 1;
@@ -2653,7 +2660,7 @@ function parseBuildFromHash(hash) {
 
     // Parse runes if present (for SoD, in parts[4])
     const runes = {};
-    if (version === "1.15" && glyphOrRunePart) {
+    if (version === "1.15.0" && glyphOrRunePart) {
         const slotOrder = SOD_PHASE_SLOTS[phase] || [];
         const ids = glyphOrRunePart.split("-");
         slotOrder.forEach((slot, i) => {
@@ -2732,7 +2739,7 @@ function importBuild() {
         const versionData = talentTreeData[currentState.version];
         currentState.pointsTotal = versionData ? versionData.maxPoints : 51;
 
-        if (currentState.version === "1.15") {
+        if (currentState.version === "1.15.0") {
             currentState.pointsTotal = getSoDMaxPoints(currentState.phase);
         }
 
@@ -2774,7 +2781,7 @@ function importBuild() {
             loadSavedGlyphs();
         }
 
-        if (buildData.version === "1.15") {
+        if (buildData.version === "1.15.0") {
             renderRunesContainer();
             loadSavedRunes();
         }
@@ -3604,7 +3611,7 @@ function loadBuild(index) {
     // Assign levels to talentOrder
     // recalculateTalentOrder();
 
-    if (currentState.version === "1.15") {
+    if (currentState.version === "1.15.0") {
         currentState.pointsTotal = getSoDMaxPoints(currentState.phase);
     }
 
@@ -3614,7 +3621,7 @@ function loadBuild(index) {
         // Refresh spec-panel/tree visibility (and header) now that chosenSpec is set.
         renderSpecSelectionPanel();
     }
-    if (build.version === "1.15") {
+    if (build.version === "1.15.0") {
         renderRunesContainer();
         loadSavedRunes();
     }
@@ -3738,7 +3745,7 @@ function importBuildString(hash) {
     // SoD (1.15) format: version/class/pN/talentString/runeString
     // Others:             version/class/talentString[/glyphString]
     let treesPart, runePart = "", glyphOrRunePart = "", phase = currentState.phase || 1;
-    const isSod = version === "1.15" && parts[2]?.startsWith("p");
+    const isSod = version === "1.15.0" && parts[2]?.startsWith("p");
     if (isSod) {
         phase = parseInt(parts[2].slice(1), 10) || 1;
         treesPart = parts[3] || "";

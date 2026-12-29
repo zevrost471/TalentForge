@@ -19,7 +19,7 @@ function initCurrentRunes() {
         currentState.runes = {};
     }
 
-    if (currentState.version !== "1.15") return;
+    if (currentState.version !== "1.15.0") return;
 
     const phase = currentState.phase || 1;
     const slots = SOD_PHASE_SLOTS[phase] || [];
@@ -65,7 +65,7 @@ function getRuneTooltip(rune, phaseIndex) {
 }
 
 export function renderRunesContainer() {
-    if (currentState.version !== "1.15") return;
+    if (currentState.version !== "1.15.0") return;
 
     const playerClass = currentState.class;
     if (!playerClass) return;
