@@ -19,6 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
         else if (path.includes('/db')) {
             setActive("nav-database");
         }
+        else if (path.includes('/patches')) {
+            setActive("nav-patches");
+        }
         else if (path.includes('/settings')) {
             setActive("nav-settings");
         }

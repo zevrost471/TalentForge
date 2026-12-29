@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentForge - Patch Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/favicon-64.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
+    <link rel="shortcut icon" href="../assets/icons/favicon-16.ico">
+    <script>
+        document.documentElement.dataset.theme =
+            localStorage.getItem("talentforgeTheme") || "original";
+    </script>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="tf-page min-h-screen">
+    <div id="patches-page-container" class="container mx-auto px-4 py-8">
+        <header id="main-header" class="text-center mb-8 transition-all duration-500 overflow-hidden">
+            <h1 class="text-4xl font-bold text-yellow-400 mb-2">
+                <a href="../" class="hover:text-yellow-300 transition-colors">TalentForge</a>
+            </h1>
+            <p id="main-caption" class="text-gray-400">Create and share talent builds or create brand new talent trees!</p>
+        </header>
+
+        <!-- Top Navigation Bar -->
+        <nav class="tf-panel-flat w-full rounded-lg mb-6">
+            <div class="container mx-auto px-4">
+                <ul id="top-nav" class="flex items-center justify-center gap-8 py-3 text-lg font-medium">
+                    <li>
+                        <a href="../overview/" data-tab="nav-overview"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Overview
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../tc/" data-tab="nav-talentcalc"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Talent Calculator
+                        </a>
+                    </li>
+                    <li>
+                        <a href="./" data-tab="nav-patches"
+                            class="nav-tab text-yellow-400 font-semibold border-b-2 border-yellow-400 pb-1 transition-colors">
+                            Patch Notes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../db/" data-tab="nav-database"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Database
+                        </a>
+                    </li>
+                    <li class="relative nav-has-dropdown">
+                        <span class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors cursor-default select-none flex items-center gap-1.5">
+                            The Peoples of Azeroth <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </span>
+                        <div class="nav-dropdown" style="position:absolute;left:0;top:100%;z-index:50;min-width:max-content;">
+                            <div class="rounded-md py-1 shadow-xl border border-yellow-900/40" style="background:var(--tf-bg-panel)">
+                                <a href="../peoples/" class="block px-4 py-2 text-gray-300 hover:text-yellow-400 transition-colors">Overview</a>
+                                <a href="../peoples/playable-races/" class="block px-4 py-2 text-gray-300 hover:text-yellow-400 transition-colors">Playable Races</a>
+                                <a href="../peoples/charcreate/" class="block px-4 py-2 text-gray-300 hover:text-yellow-400 transition-colors">Character Creation</a>
+                            </div>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="../settings/" data-tab="nav-settings"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Mode Tabs -->
+        <div class="tf-panel-flat rounded-lg mb-4">
+            <div class="flex border-b border-yellow-900/30">
+                <button id="mode-browse" class="pn-mode-btn px-6 py-3 text-sm font-medium transition-colors text-yellow-400 border-b-2 border-yellow-400">
+                    <i class="fa-solid fa-scroll mr-2"></i>Browse Patch
+                </button>
+                <button id="mode-compare" class="pn-mode-btn px-6 py-3 text-sm font-medium transition-colors text-gray-400 hover:text-yellow-400">
+                    <i class="fa-solid fa-code-compare mr-2"></i>Compare Versions
+                </button>
+            </div>
+        </div>
+
+        <!-- Browse Mode Panel -->
+        <div id="pn-browse-panel">
+            <!-- Filters row -->
+            <div class="tf-panel-flat rounded p-2.5 mb-4 flex flex-wrap items-center gap-y-2">
+                <!-- Expansion group -->
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Expansion</span>
+                    <div id="browse-expansion-chips" class="flex flex-wrap gap-1 ml-1.5"></div>
+                </div>
+                <!-- Version group -->
+                <div id="browse-version-wrapper" class="flex items-center gap-1.5 ml-3 pl-3 border-l border-gray-700/40 hidden">
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Version</span>
+                    <select id="browse-version-select" class="tf-control-flat rounded px-2 py-0.5 text-sm text-gray-200 min-w-[160px] ml-1">
+                        <option value="">— select —</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Pre-selection placeholder -->
+            <div id="pn-browse-empty" class="tf-panel-flat rounded p-8 text-center text-gray-500">
+                <i class="fa-solid fa-scroll text-3xl mb-3 opacity-30"></i>
+                <p id="pn-browse-empty-msg">Select an expansion above to view talent changes.</p>
+            </div>
+
+            <!-- Main content panel (shown after version selected) -->
+            <div id="pn-browse-talent-section" class="hidden">
+                <div class="tf-panel-flat rounded p-4">
+                    <div class="text-sm font-semibold text-gray-200 mb-3">Talent changes</div>
+                    <div id="browse-class-buttons" class="flex flex-wrap gap-1.5 mb-3"></div>
+                    <div class="border-t border-gray-800/60 pt-3 flex items-center gap-2">
+                        <span class="text-xs text-gray-600 font-semibold uppercase tracking-wide mr-1">Type</span>
+                        <div class="flex flex-wrap gap-1" id="browse-type-chips">
+                            <button class="pn-chip-type pn-chip-active" data-type="all">All</button>
+                            <button class="pn-chip-type" data-type="added"><span class="inline-block w-1.5 h-1.5 rounded-full bg-green-400 mr-1"></span>Added</button>
+                            <button class="pn-chip-type" data-type="removed"><span class="inline-block w-1.5 h-1.5 rounded-full bg-red-400 mr-1"></span>Removed</button>
+                            <button class="pn-chip-type" data-type="modified"><span class="inline-block w-1.5 h-1.5 rounded-full bg-yellow-400 mr-1"></span>Modified</button>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-800/60 mt-3"></div>
+                    <div id="pn-browse-results" class="pt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compare Mode Panel (hidden by default) -->
+        <div id="pn-compare-panel" class="hidden">
+            <!-- Version pickers -->
+            <div class="grid gap-3 mb-4" style="grid-template-columns: 1fr auto 1fr">
+                <!-- From -->
+                <div class="tf-panel-flat rounded p-3 border-l-2 border-blue-600/60">
+                    <div class="text-xs font-semibold text-blue-400 uppercase tracking-wider mb-2">From</div>
+                    <div class="flex flex-col gap-1.5 mb-2">
+                        <span class="text-xs text-gray-500">Expansion</span>
+                        <div id="compare-from-expansion-chips" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <div id="compare-from-version-wrapper" class="flex flex-col gap-1 hidden">
+                        <span class="text-xs text-gray-500">Version</span>
+                        <select id="compare-from-version" class="tf-control-flat rounded px-2 py-1 text-sm text-gray-200 w-full">
+                            <option value="">— select —</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Arrow divider -->
+                <div class="flex items-center justify-center px-2 text-gray-600">
+                    <i class="fa-solid fa-arrow-right text-lg opacity-30"></i>
+                </div>
+                <!-- To -->
+                <div id="compare-to-panel" class="tf-panel-flat rounded p-3 border-l-2 border-yellow-600/60 transition-opacity">
+                    <div class="text-xs font-semibold text-yellow-400 uppercase tracking-wider mb-2">To</div>
+                    <div class="flex flex-col gap-1.5 mb-2">
+                        <span class="text-xs text-gray-500">Expansion</span>
+                        <div id="compare-to-expansion-chips" class="flex flex-wrap gap-1"></div>
+                    </div>
+                    <div id="compare-to-version-wrapper" class="flex flex-col gap-1 hidden">
+                        <span class="text-xs text-gray-500">Version</span>
+                        <select id="compare-to-version" class="tf-control-flat rounded px-2 py-1 text-sm text-gray-200 w-full">
+                            <option value="">— select —</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compare action row -->
+            <div class="flex justify-center mb-4">
+                <button id="compare-run-btn" class="tf-control-flat rounded px-8 py-2 text-sm font-semibold text-yellow-400 hover:text-yellow-300 border border-yellow-700 hover:border-yellow-500 transition-colors">
+                    <i class="fa-solid fa-code-compare mr-2"></i>Compare
+                </button>
+            </div>
+
+            <!-- Class filter -->
+            <div id="compare-class-filter" class="tf-panel-flat rounded p-2.5 mb-4 hidden">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs text-gray-500 font-semibold uppercase tracking-wide">Class</span>
+                    <div id="compare-class-chips" class="flex flex-wrap gap-1 ml-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Compare results -->
+            <div id="pn-compare-results" class="space-y-4">
+                <div class="tf-panel-flat rounded-lg p-8 text-center text-gray-500">
+                    <i class="fa-solid fa-code-compare text-3xl mb-3 opacity-30"></i>
+                    <p>Select two versions and click Compare to see side-by-side differences.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Talent detail popup overlay -->
+    <div id="pn-detail-popup" style="display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;background:rgba(0,0,0,0.8);backdrop-filter:blur(2px)">
+        <div style="position:relative;background:var(--tf-bg-panel,#1a1208);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:24px;max-width:760px;width:92vw;max-height:88vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,0.9)">
+            <button id="pn-detail-popup-close" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#6b7280;cursor:pointer;font-size:1.1rem;padding:4px 8px;border-radius:4px;line-height:1" onmouseover="this.style.color='#9ca3af'" onmouseout="this.style.color='#6b7280'">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="pn-detail-popup-body"></div>
+        </div>
+    </div>
+
+    <!-- Talent detail hover tooltip -->
+    <div id="pn-detail-tooltip" style="display:none;position:absolute;z-index:900;padding:14px;background:var(--tf-bg-panel,#1a1208);border:1px solid rgba(255,255,255,0.12);border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,0.9);font-size:13px;pointer-events:none;font-family:'Friz Quadrata',sans-serif;line-height:1.4"></div>
+
+    <script type="module" src="../main.js"></script>
+    <script type="module" src="./patch-notes.js"></script>
+</body>
+
+</html>
