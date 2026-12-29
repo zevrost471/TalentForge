@@ -1,7 +1,7 @@
 import { customRacesByFaction, customClassesByRace, raceBaseData, RACE_DESCRIPTIONS } from '../../db/custom/races.js';
 import { newFactions, FACTION_DESCRIPTIONS } from '../../db/custom/factions.js';
 import { racialAbilities } from '../../db/custom/racial-traits.js';
-import { buildAbilityTooltip } from '../../db/ability-tooltip.js';
+import { buildAbilityTooltip } from '../../db/tooltip-format.js';
 import { classes, customClasses } from '../../db/classes.js';
 
 const QUESTION_ICON = 'https://wow.zamimg.com/images/wow/icons/large/inv_misc_questionmark.jpg';

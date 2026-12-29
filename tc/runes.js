@@ -8,7 +8,7 @@
 import { currentState, talentTreeData } from './state.js';
 import { runes } from '../db/sod-runes.js';
 import { SOD_PHASE_SLOTS, getSoDPhaseIndex, formatSlotName } from './sod-data.js';
-import { capitalize } from './tooltip-format.js';
+import { classes } from '../db/classes.js';
 import { getDomElements } from './dom-elements.js';
 import { updateURLHash } from './url-sync.js';
 
@@ -238,7 +238,7 @@ function renderRuneSelectionList(runeList, slotKey) {
     const header = document.createElement("div");
     header.classList.add("glyph-selection-header");
     header.textContent = 
-        `Select ${formatSlotName(slotKey)} Rune for ${capitalize(currentClass)}`;
+        `Select ${formatSlotName(slotKey)} Rune for ${classes[currentClass.toUpperCase()]}`;
     popup.appendChild(header);
 
     // Create the table container
