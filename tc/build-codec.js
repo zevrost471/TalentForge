@@ -98,7 +98,7 @@ function encodeTalentTrees(version, classKey, trees, talents) {
 // opts: { trees, expansion, sodPhaseSlots }
 //   trees        - ordered tree names for this version/class (from talentTreeData)
 //   expansion    - expansion key for the build's version (from getExpansionFromPatch)
-//   sodPhaseSlots - SOD_PHASE_SLOTS map (only needed for SoD / version "1.15")
+//   sodPhaseSlots - SOD_PHASE_SLOTS map (only needed for SoD / version "1.15.0")
 export function generateBuildStringFromBuild(build, { trees, expansion, sodPhaseSlots }) {
     const { version, class: classKey, talents, glyphs, runes } = build;
 
@@ -112,7 +112,7 @@ export function generateBuildStringFromBuild(build, { trees, expansion, sodPhase
 
     // Use build's own phase, not the current UI phase
     let runeString = "";
-    if (version === "1.15") {
+    if (version === "1.15.0") {
         const phase = build.phase || 1;
         runeString = generateRuneString(runes, phase, sodPhaseSlots);
         return `p${phase}/${talentString}${runeString}`;
@@ -140,14 +140,14 @@ export function generateBuildString() {
         glyphString = generateGlyphString(currentState.glyphs, expansion);
     }
 
-    // Rune string for 1.15
+    // Rune string for 1.15.0
     let runeString = "";
-    if (version === "1.15") {
+    if (version === "1.15.0") {
         runeString = generateRuneString(currentState.runes, currentState.phase, SOD_PHASE_SLOTS);
     }
 
     // Build the full string with phase segment for SoD
-    if (version === "1.15") {
+    if (version === "1.15.0") {
         if (!hasAnyTalents && !runeString) return "";
         return `p${currentState.phase}/${talentString}${runeString}`;
     }

@@ -45,8 +45,8 @@ export function levelToPoints(level, version) {
 }
 
 // Max character level for a version/phase. `maxPoints` is the version's talent
-// cap (talentTreeData[version]?.maxPoints); it is unused for SoD ("1.15").
+// cap (talentTreeData[version]?.maxPoints); it is unused for SoD ("1.15.0").
 export function getMaxLevelForVersion(version, phase, maxPoints) {
-    if (version === "1.15") return { 1: 25, 2: 40, 3: 50, 4: 60 }[phase] ?? 60;
+    if (version === "1.15.0") return { 1: 25, 2: 40, 3: 50, 4: 60 }[phase] ?? 60;
     return maxPoints ? computeRequiredLevel(maxPoints, version) : 60;
 }
