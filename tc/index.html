@@ -52,6 +52,12 @@
                         </a>
                     </li>
                     <li>
+                        <a href="../patches/" data-tab="nav-patches"
+                            class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
+                            Patch Notes
+                        </a>
+                    </li>
+                    <li>
                         <a href="../db/" data-tab="nav-database"
                             class="nav-tab text-gray-300 hover:text-yellow-400 transition-colors">
                             Database
@@ -80,7 +86,11 @@
         </nav>
 
         <!-- TC settings button row -->
-        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:10px;gap:4px;">
+            <button id="diff-mode-btn" title="Highlight patch changes"
+                class="tf-control-flat text-white px-2 py-1 rounded-md hidden">
+                <i class="fas fa-code-compare"></i>
+            </button>
             <button id="tc-settings-btn" title="Settings"
                 class="tf-control-flat text-white px-2 py-1 rounded-md">
                 <i class="fas fa-gear"></i>
@@ -216,6 +226,14 @@
                                 class="hidden flex items-center justify-center gap-1 bg-blue-600 border border-blue-800 hover:bg-blue-700 text-white px-2 py-2 rounded-md mt-2 w-32">
                                 Apply
                             </button>
+                            <!-- Diff toggle — appears once a version with a previous patch exists -->
+                            <div id="diff-toggle-row" class="hidden mt-3 pt-3 border-t tf-border flex items-center justify-between gap-2">
+                                <label class="flex items-center gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="diff-mode-checkbox" class="rounded accent-yellow-500 cursor-pointer">
+                                    <span class="text-sm text-gray-300">Highlight changes</span>
+                                </label>
+                                <span id="diff-compare-label" class="text-xs text-gray-500 truncate"></span>
+                            </div>
                         </div>
                     </div>
 

@@ -32,6 +32,8 @@ import { getExpansionFromPatch, getCurrentExpansion } from './version-util.js';
 import { SOD_PHASE_SLOTS } from './sod-data.js';
 import { renderRunesContainer, loadSavedRunes } from './runes.js';
 import { renderGlyphsContainer, loadSavedGlyphs, findGlyphByIdForBuild } from './glyphs.js';
+import { applyDiffOverlay, removeDiffOverlay, isDiffMode, setDiffMode, getDiffInfoForTalent } from './patch-diff-overlay.js';
+import { prevVersionFor } from './patch-history.js';
 
 const {
   headerEl,
@@ -570,11 +572,22 @@ function getTalentTooltip(talent, currentRank, classKey, treeName, showNextRank 
         lines.push(`<div class="mt-2 text-sm text-white">Rank: ${currentRank}/${talent.ranks}</div>`);
     }
 
+    // === PATCH DIFF INFO (shown when diff mode is active) ===
+    if (isDiffMode() && talent.id) {
+        const diff = getDiffInfoForTalent(talent.id);
+        if (diff) {
+            const typeLabel = { new: 'New', reworked: 'Modified', moved: 'Moved' }[diff.type] ?? 'Changed';
+            const typeColor = { new: 'text-green-400', reworked: 'text-orange-400', moved: 'text-blue-400' }[diff.type] ?? 'text-yellow-400';
+            lines.push(`<div class="mt-2 pt-2 border-t border-gray-600">
+                <div class="${typeColor} text-xs font-semibold uppercase tracking-wider mb-1">${typeLabel} in ${diff.patchLabel}</div>
+                ${diff.changes.map(c => `<div class="text-xs text-gray-300">• ${c}</div>`).join('')}
+            </div>`);
+        }
+    }
+
     // === WRAP IN STYLED TOOLTIP CONTAINER ===
     return lines.join("\n");
 }
-
-// parseTooltipLines, isSubheaderLine and formatTalentTooltipDescription moved to tooltip-format.js
 
 function getCataBaseTalentTooltip(talent, classKey) {
     if (!talent) return "";
@@ -667,10 +680,21 @@ function getCataBaseTalentTooltip(talent, classKey) {
         lines.push(`<div class="text-sm text-yellow-300 italic">No description available</div>`);
     }
 
+    // === PATCH DIFF INFO ===
+    if (isDiffMode() && talent.id) {
+        const diff = getDiffInfoForTalent(talent.id);
+        if (diff) {
+            const typeLabel = { new: 'New', reworked: 'Modified', moved: 'Moved' }[diff.type] ?? 'Changed';
+            const typeColor = { new: 'text-green-400', reworked: 'text-orange-400', moved: 'text-blue-400' }[diff.type] ?? 'text-yellow-400';
+            lines.push(`<div class="mt-2 pt-2 border-t border-gray-600">
+                <div class="${typeColor} text-xs font-semibold uppercase tracking-wider mb-1">${typeLabel} in ${diff.patchLabel}</div>
+                ${diff.changes.map(c => `<div class="text-xs text-gray-300">• ${c}</div>`).join('')}
+            </div>`);
+        }
+    }
+
     return lines.join("\n");
 }
-
-let previousExpansion = null;
 
 function handleVersionChange(loadingBuild = false) {
     closeMobilePanel();
@@ -737,8 +761,6 @@ function handleVersionChange(loadingBuild = false) {
         runesWrapper.style.display = "none";
     }
 
-    previousExpansion = currentExpansion; // Update tracker
-
     // Enable class buttons
     classButtons.forEach((btn) => {
         btn.disabled = false;
@@ -788,7 +810,9 @@ function handleVersionChange(loadingBuild = false) {
     updateURLHash();
     updatePinButton();
     syncClassDropdown();
+    _syncClassSelectorVisibility();
     updateLogoExpansionColor();
+    updateDiffToggleVisibility(currentState.version);
 }
 
 function updateLogoExpansionColor(expansion) {
@@ -956,6 +980,7 @@ function handleClassSelect(e) {
 
     updateURLHash();
     // syncClassDropdown();
+    if (isDiffMode()) applyDiffOverlay(currentState.version, currentState.class);
 }
 
 function renderSpecSelectionPanel() {
@@ -1231,12 +1256,15 @@ function renderTalentTrees() {
     }
     updatePlaceholder();
 
-    if (version === "1.15" && !currentState.phase) {
+    if (version === "1.15.0" && !currentState.phase) {
         currentState.phase = 1;
     }
 
     const classData = talentTreeData[version].classes[classKey];
     const trees = classData.trees;
+
+    // Pre-populate _diffMap before building tooltip HTML so tooltips reflect diff state
+    if (isDiffMode()) applyDiffOverlay(version, classKey);
 
     // Initialize talents for class if not present
     if (!currentState.talents[classKey]) {
@@ -1316,6 +1344,7 @@ function renderTalentTrees() {
     // Class icon URL
     const classIconUrl = _getClassIconUrl(classData.name, getExpansionFromPatch(version));
     const classColor = classColors[classKey] || "#FFF";
+    const patchLabel = Object.values(patchOptions).flat().find(p => p.value === version)?.label ?? version;
 
     // Build info box
     const headerHTML = `
@@ -1323,6 +1352,7 @@ function renderTalentTrees() {
                     <div class="flex items-center gap-3">
                         <img src="${classIconUrl}" alt="${classData.name
         }" class="w-8 h-8 rounded border border-gray-500" />
+                        <div class="flex flex-col">
                         <span class="text-lg font-semibold">
                         <span style="color: ${classColor}">${classData.name
         }:</span>
@@ -1339,6 +1369,8 @@ function renderTalentTrees() {
             )
             .join("")}
                         </span>
+                        <span class="text-xs text-gray-400 mt-0.5">${patchLabel}</span>
+                        </div>
                     </div>
                     <div class="flex gap-4 text-sm items-center">
                         <div class="flex items-center gap-1">
@@ -1478,13 +1510,15 @@ function renderTalentTrees() {
         gridWrapper.className = `${gridWrapperWidth} flex flex-col justify-center flex-grow`;
 
         // Render each row (7, 9 or 11 rows depending on expansion)
-        grid.forEach((row) => {
+        grid.forEach((row, rowIdx) => {
             const rowEl = document.createElement("div");
             rowEl.className = "flex justify-center gap-4 mb-4";
 
             // Render each column (4 cols)
-            row.forEach((talent) => {
+            row.forEach((talent, colIdx) => {
                 const cell = document.createElement("div");
+                cell.dataset.row = rowIdx;
+                cell.dataset.col = colIdx;
                 if (talent && talent.id) {
                     cell.className = "w-12 h-12 flex items-center justify-center rounded border border-gray-700";
                 } else {
@@ -1586,6 +1620,7 @@ function renderTalentTrees() {
     });
 
     talentTrees.appendChild(container);
+    if (isDiffMode()) applyDiffOverlay(version, classKey);
     initSearchWidget();
     // Get the top-level timeline wrapper
     if (timelineWrapper) {
@@ -3742,7 +3777,7 @@ function importBuildString(hash) {
         return;
     }
 
-    // SoD (1.15) format: version/class/pN/talentString/runeString
+    // SoD (1.15.0) format: version/class/pN/talentString/runeString
     // Others:             version/class/talentString[/glyphString]
     let treesPart, runePart = "", glyphOrRunePart = "", phase = currentState.phase || 1;
     const isSod = version === "1.15.0" && parts[2]?.startsWith("p");
@@ -4471,6 +4506,55 @@ tcSettingsBtn?.addEventListener('click', () => {
     } else {
         openTCSettingsPanel();
     }
+});
+
+// ── Patch diff overlay controls ──────────────────────────────────────────────
+
+function updateDiffToggleVisibility(version) {
+    const row       = document.getElementById('diff-toggle-row');
+    const label     = document.getElementById('diff-compare-label');
+    const headerBtn = document.getElementById('diff-mode-btn');
+
+    const prev = prevVersionFor(version);
+    if (prev && row) {
+        row.classList.remove('hidden');
+        const prevLabel = Object.values(patchOptions).flat().find(p => p.value === prev)?.label ?? prev;
+        if (label) label.textContent = `vs. ${prevLabel}`;
+        headerBtn?.classList.remove('hidden');
+    } else {
+        row?.classList.add('hidden');
+        headerBtn?.classList.add('hidden');
+        if (isDiffMode()) _toggleDiffMode(false); // disable if no prev patch exists
+    }
+}
+
+function _syncDiffControls() {
+    const mode      = isDiffMode();
+    const checkbox  = document.getElementById('diff-mode-checkbox');
+    const headerBtn = document.getElementById('diff-mode-btn');
+    if (checkbox) checkbox.checked = mode;
+    headerBtn?.classList.toggle('diff-active', mode);
+}
+
+function _toggleDiffMode(value) {
+    const next = value !== undefined ? value : !isDiffMode();
+    setDiffMode(next);
+    _syncDiffControls();
+    if (next && currentState.version && currentState.class) {
+        applyDiffOverlay(currentState.version, currentState.class);
+        renderTalentTrees();
+    } else {
+        removeDiffOverlay();
+        if (currentState.version && currentState.class) renderTalentTrees();
+    }
+}
+
+document.getElementById('diff-mode-checkbox')?.addEventListener('change', e => {
+    _toggleDiffMode(e.target.checked);
+});
+
+document.getElementById('diff-mode-btn')?.addEventListener('click', () => {
+    _toggleDiffMode();
 });
 
 applyTCPrefs();
