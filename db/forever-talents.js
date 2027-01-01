@@ -379,7 +379,7 @@ export const foreverTalents = {
         ranks: 5,
         requiresTalents: null,
         description: [
-          "Increases your Intellect by {value1}%.  In addition, while in Bear Form or Dire Bear Form your Stamina is increased by {value2}% and while in Cat Form your Strength is increased by {value3}%.",
+          "Increases your Intellect by {value1}%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by {value2}% and while in Cat Form your Strength is increased by {value3}%.",
           {
             value1: [
               2,
