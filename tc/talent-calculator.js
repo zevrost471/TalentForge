@@ -4561,7 +4561,19 @@ document.getElementById('diff-mode-checkbox')?.addEventListener('change', e => {
     _toggleDiffMode(e.target.checked);
 });
 
-document.getElementById('diff-mode-btn')?.addEventListener('click', () => {
+const _diffModeBtn     = document.getElementById('diff-mode-btn');
+const _diffModeBtnTip  = document.getElementById('diff-mode-btn-tooltip');
+if (_diffModeBtn && _diffModeBtnTip) {
+    _diffModeBtn.addEventListener('mouseenter', () => _diffModeBtnTip.classList.remove('hidden'));
+    _diffModeBtn.addEventListener('mouseleave', () => _diffModeBtnTip.classList.add('hidden'));
+}
+
+const _settingsBtnTip = document.getElementById('tc-settings-btn-tooltip');
+if (tcSettingsBtn && _settingsBtnTip) {
+    tcSettingsBtn.addEventListener('mouseenter', () => _settingsBtnTip.classList.remove('hidden'));
+    tcSettingsBtn.addEventListener('mouseleave', () => _settingsBtnTip.classList.add('hidden'));
+}
+_diffModeBtn?.addEventListener('click', () => {
     _toggleDiffMode();
 });
 
