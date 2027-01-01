@@ -8,6 +8,7 @@ import {
   moveTalent,
   moveTalentOld,
   moveTalentFrom,
+  swapTalentsFrom,
   insertTalent,
   insertTalentOld,
   insertTalentFrom,
@@ -49,6 +50,10 @@ moveTalent("1.7.0", "druid", "Balance", "vengeance", 5, 1);
 moveTalent("1.7.0", "druid", "Balance", "improved_starfire", 2, 0);
 moveTalent("1.7.0", "druid", "Balance", "moonfury", 4, 0);
 
+replaceTalent("1.7.0", "druid", "Balance", "moonfury", {
+  requiresTalents: null,
+});
+
 replaceTalent("1.7.0", "druid", "Balance", "improved_thorns", {
   row: 3,
   col: 0,
@@ -77,6 +82,12 @@ replaceTalent("1.7.0", "druid", "Balance", "moonglow", {
   col: 1,
   ranks: 5,
   requiresTalents: "improved_moonfire",
+  description: [
+    "Reduces the Mana cost of your Moonfire and Starfire spells by {value}%.",
+    {
+      value: [2, 4, 6, 8, 10],
+    },
+  ],
 });
 
 bulkInsertTalents("1.7.0", "druid", "Balance", [
@@ -1317,9 +1328,6 @@ replaceTalent("1.8.0", "paladin", "Holy", "divine_favor", {
   requiresTalents: null,
   description: [
     "When activated, gives your next Flash of Light or Holy Light spell a 100% critical effect chance.",
-    {
-      value: [20, 40, 60, 80, 100],
-    },
   ],
 });
 
@@ -2035,7 +2043,7 @@ replaceTalent("1.11.0", "rogue", "Assassination", "improved_expose_armor", {
 
 replaceTalent("1.11.0", "rogue", "Assassination", "lethality", {
   description: [
-    "Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Ambush, Ghostly Strike, or Hemorrhage ability by 30%.",
+    "Increases the critical strike damage bonus of your Sinister Strike, Gouge, Backstab, Ambush, Ghostly Strike, or Hemorrhage ability by {value}%.",
     {
       value: [6, 12, 18, 24, 30],
     },
@@ -2211,6 +2219,7 @@ replaceTalent("1.11.0", "rogue", "Subtlety", "preparation", {
 });
 
 replaceTalent("1.11.0", "rogue", "Subtlety", "hemorrhage", {
+  requiresTalents: null,
   row: 5,
   col: 2,
   description: [
@@ -2436,6 +2445,7 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: [3, 6, 9, 12, 15],
       },
     ],
+    isActive: false
   },
   {
     id: "improved_stoneclaw_totem",
@@ -2451,6 +2461,7 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: [5, 10, 15, 20, 25],
       },
     ],
+    isActive: false
   },
   {
     id: "improved_searing_totem",
@@ -2466,6 +2477,7 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: [10, 20],
       },
     ],
+    isActive: false
   },
   {
     id: "improved_fire_nova_totem",
@@ -2481,6 +2493,7 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: ["1 second", "2 seconds"],
       },
     ],
+    isActive: false
   },
   {
     id: "improved_magma_totem",
@@ -2496,6 +2509,7 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: [10, 20],
       },
     ],
+    isActive: false
   },
   {
     id: "improved_chain_lightning",
@@ -2511,7 +2525,14 @@ bulkInsertTalents("1.10.0", "shaman", "Elemental", [
         value: [5, 10],
       },
     ],
+    isActive: false
   },
+]);
+
+removeTalentsById("1.10.0", "shaman", "Enhancement", [
+  "improved_weapon_totems",
+  "elemental_weapons",
+  "weapon_mastery",
 ]);
 
 replaceTalent("1.10.0", "shaman", "Enhancement", "shield_specialization", {
@@ -2549,11 +2570,8 @@ replaceTalent("1.10.0", "shaman", "Enhancement", "toughness", {
   requiresTalents: "parry",
 });
 
-replaceTalent("1.10.0", "shaman", "Enhancement", "parry", {
-  row: 4,
-  col: 1,
-  description: ["Gives a chance to parry melee attacks."],
-});
+moveTalent("1.10.0", "shaman", "Enhancement", "parry", 4, 1);
+
 
 replaceTalent("1.10.0", "shaman", "Enhancement", "stormstrike", {
   requiresTalents: null,
@@ -3389,6 +3407,10 @@ moveTalentFrom("1.16.1t", "druid", "Restoration", "tranquil_spirit", 3, 3);
 moveTalentFrom("1.16.1t", "druid", "Restoration", "improved_rejuvenation", 3, 1);
 moveTalentFrom("1.16.1t", "druid", "Restoration", "swiftmend", 2, 2);
 
+replaceTalentFrom("1.16.1t", "druid", "Restoration", "swiftmend", {
+  requiresTalents: null,
+});
+
 replaceTalentFrom("1.16.1t", "druid", "Restoration", "improved_regrowth", {
   col: 1,
   requiresTalents: "improved_rejuvenation",
@@ -3482,14 +3504,21 @@ insertTalentFrom("1.16.1t", "hunter", "Survival", {
   ],
 });
 
-replaceTalentFrom("1.16.1t", "mage", "Arcane", "improved_arcane_explosion", {
+removeTalentsByIdFrom("1.16.1t", "mage", "Arcane", ["improved_arcane_explosion"]);
+insertTalentFrom("1.16.1t", "mage", "Arcane", {
+  id: "arcane_impact",
   name: "Arcane Impact",
+  icon: "spell_nature_wispsplode",
+  row: 2,
+  col: 1,
+  ranks: 3,
   description: [
     "Increases the critical strike chance of your Arcane Explosion and Arcane Missiles spells by an additional {value}%.",
     {
       value: [2, 4, 6],
     },
   ],
+  requiresTalents: null,
 });
 
 insertTalentFrom("1.16.1t", "mage", "Arcane", {
@@ -3627,21 +3656,22 @@ insertTalentFrom("1.16.1t", "paladin", "Protection", {
 
 removeTalentsByIdFrom("1.16.1t", "paladin", "Retribution", ["sanctity_aura"]);
 
-replaceTalentFrom(
-  "1.16.1t",
-  "paladin",
-  "Retribution",
-  "improved_seal_of_the_crusader",
-  {
-    name: "Heart of the Crusader",
-    description: [
-      "Increases the melee attack power bonus of your Seal of the Crusader and the Holy damage increase of your Crusader Strike by {value}%.",
-      {
-        value: [5, 10, 15],
-      },
-    ],
-  }
-);
+removeTalentsByIdFrom("1.16.1t", "paladin", "Retribution", ["improved_seal_of_the_crusader"]);
+insertTalentFrom("1.16.1t", "paladin", "Retribution", {
+  id: "heart_of_the_crusader",
+  name: "Heart of the Crusader",
+  icon: "spell_holy_holysmite",
+  row: 1,
+  col: 1,
+  ranks: 3,
+  description: [
+    "Increases the melee attack power bonus of your Seal of the Crusader and the Holy damage increase of your Crusader Strike by {value}%.",
+    {
+      value: [5, 10, 15],
+    },
+  ],
+  requiresTalents: null,
+});
 
 moveTalentFrom("1.16.1t", "paladin", "Retribution", "seal_of_command", 4, 2);
 
@@ -3707,8 +3737,14 @@ insertTalentFrom("1.16.1t", "priest", "Holy", {
   ],
 });
 
-replaceTalentFrom("1.16.1t", "priest", "Shadow", "improved_vampiric_embrace", {
+removeTalentsByIdFrom("1.16.1t", "priest", "Shadow", ["improved_vampiric_embrace"]);
+insertTalentFrom("1.16.1t", "priest", "Shadow", {
+  id: "vampiric_touch",
   name: "Vampiric Touch",
+  icon: "spell_shadow_improvedvampiricembrace",
+  row: 4,
+  col: 2,
+  ranks: 2,
   description: [
     "Increases the percentage healed by Vampiric Embrace by an additional {value1}% and your Vampiric Embrace now causes all party members to also gain mana equal to {value2}% of any Shadow spell damage you deal.",
     {
@@ -3716,6 +3752,7 @@ replaceTalentFrom("1.16.1t", "priest", "Shadow", "improved_vampiric_embrace", {
       value2: [1, 2],
     },
   ],
+  requiresTalents: "vampiric_embrace",
 });
 
 removeTalentsByIdFrom("1.16.1t", "rogue", "Combat", [
@@ -3757,6 +3794,7 @@ insertTalentFrom("1.16.1t", "rogue", "Combat", {
 });
 
 replaceTalentFrom("1.16.1t", "rogue", "Subtlety", "improved_sap", {
+  ranks: 2,
   description: [
     "Gives you a {value}% chance to return to stealth mode after using your Sap ability.",
     {
@@ -4100,9 +4138,6 @@ insertTalentFrom("1.0.0e", "druid", "Restoration", {
   requiresTalents: null,
   description: [
     "Applies Rejuvenation (Rank 3) to your friendly target and that target's party members within 25 yards.",
-    {
-      value: [10, 20],
-    },
   ],
 });
 
@@ -4120,8 +4155,14 @@ replaceTalentFrom("1.0.0e", "mage", "Arcane", "arcane_impact", {
   ],
 });
 
-replaceTalentFrom("1.0.0e", "mage", "Arcane", "improved_mana_shield", {
+removeTalentsByIdFrom("1.0.0e", "mage", "Arcane", ["improved_mana_shield"]);
+insertTalentFrom("1.0.0e", "mage", "Arcane", {
+  id: "improved_shielding",
   name: "Improved Shielding",
+  icon: "spell_shadow_detectlesserinvisibility",
+  row: 3,
+  col: 0,
+  ranks: 2,
   description: [
     "Decreases the mana lost per point of damage taken when Mana Shield is active by {value1}%, and increases the resistances gained from Mage Armor by {value2}%.",
     {
@@ -4129,6 +4170,7 @@ replaceTalentFrom("1.0.0e", "mage", "Arcane", "improved_mana_shield", {
       value2: [50, 100],
     },
   ],
+  requiresTalents: null,
 });
 
 insertTalentFrom("1.0.0e", "mage", "Arcane", {
@@ -4198,6 +4240,11 @@ moveTalentFrom("1.0.0e", "paladin", "Protection", "improved_concentration_aura",
 removeTalentsByIdFrom("1.0.0e", "priest", "Discipline", ["divine_spirit"]);
 
 moveTalentFrom("1.0.0e", "priest", "Discipline", "improved_divine_spirit", 4, 2);
+
+replaceTalentFrom("1.0.0e", "priest", "Discipline", "improved_divine_spirit", {
+  requiresTalents: null,
+});
+
 moveTalentFrom("1.0.0e", "priest", "Discipline", "improved_mana_burn", 3, 2);
 
 replaceTalentFrom("1.0.0e", "priest", "Discipline", "pain_suppression", {
@@ -4272,11 +4319,10 @@ insertTalentFrom("1.0.0e", "shaman", "Elemental", {
   ranks: 3,
   requiresTalents: null,
   description: [
-    "If you have an active Lightning Shield, your critical hits with Lightning Bolt and Chain Lightning have a {value1}% chance to cause your Lightning Shield to gain an additional charge, up to 9. When you reach 9 charges, any attempt to gain another charge will instead launch a Lightning Shield ball at your target.<br><br>When you have more than 3 Lightning Shield charges active, your Earth Shock spell will consume up to {value3}.",
+    "If you have an active Lightning Shield, your critical hits with Lightning Bolt and Chain Lightning have a {value1}% chance to cause your Lightning Shield to gain an additional charge, up to 9. When you reach 9 charges, any attempt to gain another charge will instead launch a Lightning Shield ball at your target.<br><br>When you have more than 3 Lightning Shield charges active, your Earth Shock spell will consume up to {value2}.",
     {
       value1: [33, 66, 100],
-      value2: [1, 2, 3],
-      value3: [
+      value2: [
         "1 surplus charge after 2 sec, sending it at your target",
         "2 surplus charges every 2 sec for up to 4 sec, sending them at your target",
         "3 surplus charges every 2 sec for up to 6 sec, sending them at your target",
@@ -4294,32 +4340,44 @@ replaceTalentFrom("1.0.0e", "shaman", "Elemental", "elemental_focus", {
 replaceTalentFrom("1.0.0e", "shaman", "Elemental", "call_of_thunder", {
   row: 5,
   col: 2,
-  requiresTalents: "lightning_mastery",
+  requiresTalents: "fire_and_lightning_mastery",
 });
 
-replaceTalentFrom("1.0.0e", "shaman", "Elemental", "lightning_mastery", {
+removeTalentsByIdFrom("1.0.0e", "shaman", "Elemental", ["lightning_mastery"]);
+insertTalentFrom("1.0.0e", "shaman", "Elemental", {
+  id: "fire_and_lightning_mastery",
   name: "Fire and Lightning Mastery",
   icon: "shaman_talent_elementalblast",
   row: 2,
   col: 2,
-  requiresTalents: null,
+  ranks: 5,
   description: [
     "Reduces the cast time of your Molten Blast, Lightning Bolt and Chain Lightning spells by {value} sec.",
     {
       value: [0.1, 0.2, 0.3, 0.4, 0.5],
     },
   ],
+  requiresTalents: null,
 });
 
-replaceTalentFrom("1.0.0e", "shaman", "Elemental", "lightning_overload", {
-  icon: "spell_shaman_lavaflow",
+removeTalentsByIdFrom("1.0.0e", "shaman", "Elemental", ["lightning_overload"]);
+insertTalentFrom("1.0.0e", "shaman", "Elemental", {
+  id: "elemental_overload",
   name: "Elemental Overload",
+  icon: "spell_shaman_lavaflow",
+  row: 7,
+  col: 1,
+  ranks: 5,
   description: [
     "Gives your Molten Blast, Lightning Bolt and Chain Lightning spells a {value}% chance to cast a second, similar spell on the same target at no additional cost that causes half damage and no threat.",
     {
       value: [4, 8, 12, 16, 20],
     },
   ],
+  requiresTalents: null,
+});
+replaceTalentFrom("1.0.0e", "shaman", "Elemental", "totem_of_wrath", {
+  requiresTalents: "elemental_overload",
 });
 
 replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "spirit_weapons", {
@@ -4328,21 +4386,35 @@ replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "spirit_weapons", {
   ],
 });
 
-replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "dual_wield_specialization", {
+removeTalentsByIdFrom("1.0.0e", "shaman", "Enhancement", ["dual_wield_specialization"]);
+insertTalentFrom("1.0.0e", "shaman", "Enhancement", {
+  id: "weapon_specialization",
   name: "Weapon Specialization",
+  icon: "ability_dualwieldspecialization",
+  row: 6,
+  col: 0,
+  ranks: 3,
   description: [
     "Increases your chance to hit with all weapons by an additional {value}%.",
     {
       value: [2, 4, 6],
     },
   ],
+  requiresTalents: "primal_wielding",
 });
 
-replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "dual_wield", {
+removeTalentsByIdFrom("1.0.0e", "shaman", "Enhancement", ["dual_wield"]);
+insertTalentFrom("1.0.0e", "shaman", "Enhancement", {
+  id: "primal_wielding",
   name: "Primal Wielding",
+  icon: "ability_dualwield",
+  row: 6,
+  col: 1,
+  ranks: 1,
   description: [
     "Allows one-hand and off-hand weapons to be equipped in the off-hand.<br><br>Additionally, your Lightning Bolt and Molten Blast spells no longer delay your next melee swing, but deal 50% less damage if cast within 4.5 sec after a melee attack.",
   ],
+  requiresTalents: "spirit_weapons",
 });
 
 replaceTalentFrom("1.0.0e", "shaman", "Enhancement", "stormstrike", {
@@ -4422,7 +4494,7 @@ insertTalentFrom("1.0.0e", "warlock", "Destruction", {
   ],
 });
 
-removeTalentsByIdFrom("1.0.0e", "warrior", "Fury", [
+removeTalentsByIdFrom("1.0.0e", "warrior", "Arms", [
   "death_wish",
   "improved_mortal_strike",
 ]);
@@ -4906,7 +4978,7 @@ replaceTalentFrom("1.60.1.70009", "paladin", "Retribution", "two_handed_weapon_s
 // Maximum stacks reduced to 3 (was 5). Tooltip now excludes periodic critical strikes.
 replaceTalentFrom("1.60.1.70009", "paladin", "Retribution", "vengeance", {
   description: [
-    "Increases your Physical and Holy damage dealt by 1% for 30 sec after landing a non-periodic critical strike. Stacks up to 3 times.",
+    "Increases your Physical and Holy damage dealt by {value}% for 30 sec after landing a non-periodic critical strike. Stacks up to 3 times.",
     {
       value: [1, 2, 3],
     },
@@ -4997,19 +5069,48 @@ replaceTalentFrom("1.60.1.70009", "druid", "Feral Combat", "ferocity", {
   ],
 });
 
-// Mangle renamed to Primal Bite.
-replaceTalentFrom("1.60.1.70009", "druid", "Feral Combat", "mangle", {
+// Feral Combat: Mangle replaced by Primal Bite (new id); all properties carried over except name, icon, description.
+removeTalentsByIdFrom("1.60.1.70009", "druid", "Feral Combat", ["mangle"]);
+insertTalentFrom("1.60.1.70009", "druid", "Feral Combat", {
+  id: "primal_bite",
   name: "Primal Bite",
   icon: "ability_racial_cannibalize",
+  row: 3,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "savage_fury",
   description: [
     "Bite the target for 100% normal damage plus 26.",
   ],
+  isActive: true,
+  castTime: null,
+  cooldown: 6,
+  spentResource: 20,
+  resourceType: 2,
+  range: 0,
+  requiresWeapon: 0,
+  requiresCatForm: false,
+  requiresBearForm: true,
+  requiresDireBearForm: true,
 });
 
-// Primal Fury renamed to Blood Frenzy.
-replaceTalentFrom("1.60.1.70009", "druid", "Feral Combat", "primal_fury", {
+// Feral Combat: Primal Fury replaced by Blood Frenzy (new id); name and icon only.
+removeTalentsByIdFrom("1.60.1.70009", "druid", "Feral Combat", ["primal_fury"]);
+insertTalentFrom("1.60.1.70009", "druid", "Feral Combat", {
+  id: "blood_frenzy",
   name: "Blood Frenzy",
   icon: "ability_ghoulfrenzy",
+  row: 3,
+  col: 3,
+  ranks: 2,
+  requiresTalents: "sharpened_claws",
+  description: [
+    "Gives you a {value}% chance to gain an additional 5 Rage any time you get a critical strike while in Bear Form or Dire Bear Form. In addition, your non-periodic critical strikes from Cat Form abilities that generate Combo Points have a {value}% chance to add an additional Combo Point.",
+    {
+      value: [50, 100],
+    },
+  ],
+  isActive: false,
 });
 
 // Update Berserk to use Primal Bite's new name.
@@ -5407,13 +5508,20 @@ replaceTalentFrom("1.60.1.70170", "priest", "Shadow", "devouring_contagion", {
 
 // === MAGE ===
 
-// Fire: Hot Streak renamed to Heating Up; icon updated.
-replaceTalentFrom("1.60.1.70170", "mage", "Fire", "hot_streak", {
+// Fire: Hot Streak replaced by Heating Up (new id); icon and description updated.
+removeTalentsByIdFrom("1.60.1.70170", "mage", "Fire", ["hot_streak"]);
+insertTalentFrom("1.60.1.70170", "mage", "Fire", {
+  id: "heating_up",
   name: "Heating Up",
   icon: "spell_fire_firebolt",
+  row: 3,
+  col: 2,
+  ranks: 1,
+  requiresTalents: "pyroblast",
   description: [
     "Non-periodic critical strikes with Fireball, Frostfire Bolt, Fire Blast, and Scorch reduce the cast time of your next Pyroblast cast within 20 sec by 25%, stacking up to 3 times.",
   ],
+  isActive: false,
 });
 
 // Fire: Combustion now ends after 3 non-periodic Fire critical strikes (down from 4).
@@ -5425,15 +5533,23 @@ replaceTalentFrom("1.60.1.70170", "mage", "Fire", "combustion", {
 
 // === WARLOCK ===
 
-// Affliction: Soul Harvesting renamed to Soul Harvest; now specifies non-trivial target with Drain Soul.
-replaceTalentFrom("1.60.1.70170", "warlock", "Affliction", "soul_harvesting", {
+// Affliction: Soul Harvesting replaced by Soul Harvest (new id); now specifies non-trivial target with Drain Soul.
+removeTalentsByIdFrom("1.60.1.70170", "warlock", "Affliction", ["soul_harvesting"]);
+insertTalentFrom("1.60.1.70170", "warlock", "Affliction", {
+  id: "soul_harvest",
   name: "Soul Harvest",
+  icon: "inv_elemental_primal_shadow",
+  row: 1,
+  col: 1,
+  ranks: 2,
+  requiresTalents: null,
   description: [
     "Killing a non-trivial target afflicted by your Drain Soul increases your Mana regeneration by {value}% for 10 sec and allows {value}% of normal Mana regeneration to continue while casting.",
     {
       value: [50, 100],
     },
   ],
+  isActive: false,
 });
 
 // === DRUID ===
@@ -5445,7 +5561,7 @@ moveTalentFrom("1.60.1.70170", "druid", "Feral Combat", "shredding_attacks", 2, 
 moveTalentFrom("1.60.1.70170", "druid", "Feral Combat", "predatory_instincts", 4, 3);
 
 // Feral Combat: Primal Bite now explicitly states high threat generation.
-replaceTalentFrom("1.60.1.70170", "druid", "Feral Combat", "mangle", {
+replaceTalentFrom("1.60.1.70170", "druid", "Feral Combat", "primal_bite", {
   description: [
     "Bite the target, dealing 100% normal damage plus 26 and generating a high amount of threat.",
   ],
@@ -5567,9 +5683,17 @@ replaceTalentFrom("1.60.1.70291", "warlock", "Demonology", "demonic_brand", {
 
 // === DRUID ===
 
-// Feral Combat: Predatory Instincts renamed to Natural Instinct; now also increases healing done by spells by 12/25% of Intellect.
-replaceTalentFrom("1.60.1.70291", "druid", "Feral Combat", "predatory_instincts", {
+// Feral Combat: Predatory Instincts replaced by Natural Instinct (new id); description updated.
+// Position is row:4 col:3 (moved from col 0 at 1.60.1.70170).
+removeTalentsByIdFrom("1.60.1.70291", "druid", "Feral Combat", ["predatory_instincts"]);
+insertTalentFrom("1.60.1.70291", "druid", "Feral Combat", {
+  id: "natural_instinct",
   name: "Natural Instinct",
+  icon: "ability_druid_predatoryinstincts",
+  row: 4,
+  col: 3,
+  ranks: 2,
+  requiresTalents: null,
   description: [
     "Increases the critical strike damage bonus of your melee abilities by {value1}% and increases your spell healing by {value2}% of your Intellect.",
     {
@@ -5577,6 +5701,7 @@ replaceTalentFrom("1.60.1.70291", "druid", "Feral Combat", "predatory_instincts"
       value2: [12, 25],
     },
   ],
+  isActive: false,
 });
 
 // Restoration: Bear Form and Dire Bear Form forfeit stored Cat Form Energy and pause its restoration.
@@ -5859,9 +5984,16 @@ replaceTalentFrom("1.60.1.70425", "shaman", "Elemental", "elemental_alacrity", {
 // Elemental: Elemental Focus moves from row 2 col 1 to row 2 col 0.
 moveTalentFrom("1.60.1.70425", "shaman", "Elemental", "elemental_focus", 2, 0);
 
-// Elemental: Improved Fire Nova renamed to Trial by Fire; now also increases Fire Nova damage and reduces cooldown.
-replaceTalentFrom("1.60.1.70425", "shaman", "Elemental", "improved_fire_nova", {
+// Elemental: Improved Fire Nova replaced by Trial by Fire (new id); now also increases Fire Nova damage and reduces cooldown.
+removeTalentsByIdFrom("1.60.1.70425", "shaman", "Elemental", ["improved_fire_nova"]);
+insertTalentFrom("1.60.1.70425", "shaman", "Elemental", {
+  id: "trial_by_fire",
   name: "Trial by Fire",
+  icon: "spell_fire_sealoffire",
+  row: 3,
+  col: 0,
+  ranks: 2,
+  requiresTalents: null,
   description: [
     "Increases the damage done by your Fire Nova spell by {value1}% and reduces its cooldown by {value2} sec, and increases the duration of your Magma Totem by {value3} sec.",
     {
@@ -5870,6 +6002,7 @@ replaceTalentFrom("1.60.1.70425", "shaman", "Elemental", "improved_fire_nova", {
       value3: [10, 20],
     },
   ],
+  isActive: false,
 });
 
 // Elemental: Eye of the Storm casting time loss prevention clarified.
@@ -6020,10 +6153,16 @@ insertTalentFrom("1.60.1.70425", "mage", "Arcane", {
   requiresWeapon: 0,
 });
 
-// Fire: Wake of Fire renamed to Improved Fire Blast; now reduces cooldown and increases range.
-replaceTalentFrom("1.60.1.70425", "mage", "Fire", "wake_of_fire", {
+// Fire: Wake of Fire replaced by Improved Fire Blast (new id); renamed and description updated.
+removeTalentsByIdFrom("1.60.1.70425", "mage", "Fire", ["wake_of_fire"]);
+insertTalentFrom("1.60.1.70425", "mage", "Fire", {
+  id: "improved_fire_blast",
   name: "Improved Fire Blast",
+  icon: "spell_fire_lavaspawn",
+  row: 0,
+  col: 0,
   ranks: 2,
+  requiresTalents: null,
   description: [
     "Reduces the cooldown of your Fire Blast spell by {value1} sec and increases its range by {value2} yards.",
     {
@@ -6031,6 +6170,7 @@ replaceTalentFrom("1.60.1.70425", "mage", "Fire", "wake_of_fire", {
       value2: [8, 15],
     },
   ],
+  isActive: false,
 });
 
 // Fire: Critical Mass gains 2 additional ranks (now 5); values extended to 2/4/6/8/10%.
@@ -6147,13 +6287,6 @@ replaceTalentFrom("1.60.1.70425", "warlock", "Affliction", "shadow_mastery", {
     {
       value: [2, 4, 6, 8, 10],
     },
-  ],
-});
-
-// Affliction: Amplify Curse Curse of Exhaustion percentage changed.
-replaceTalentFrom("1.60.1.70425", "warlock", "Affliction", "amplify_curse", {
-  description: [
-    "Increases the effect of your next Curse of Weakness or Bane of Agony by 50%, or your next Curse of Exhaustion by ?%. Lasts 30 sec.",
   ],
 });
 
@@ -6433,15 +6566,20 @@ moveTalentFrom("1.60.1.70707", "paladin", "Protection", "improved_hammer_of_just
 // Protection: Templar's Bulwark moves to row 3, col 1 (from row 5, col 2).
 moveTalentFrom("1.60.1.70707", "paladin", "Protection", "templars_bulwark", 2, 0);
 
-// Protection: Improved Seal of Fury → Shieldsworn. Moves to row 7, col 2 (from row 3, col 1). Name, icon, requiresTalents, description updated.
-moveTalentFrom("1.60.1.70707", "paladin", "Protection", "improved_seal_of_fury", 6, 1);
-replaceTalentFrom("1.60.1.70707", "paladin", "Protection", "improved_seal_of_fury", {
+// Protection: Improved Seal of Fury replaced by Shieldsworn (new id); moves to row 7 col 2, requiresTalents and description updated.
+removeTalentsByIdFrom("1.60.1.70707", "paladin", "Protection", ["improved_seal_of_fury"]);
+insertTalentFrom("1.60.1.70707", "paladin", "Protection", {
+  id: "shieldsworn",
   name: "Shieldsworn",
   icon: "spell_holy_greaterblessingofsanctuary",
+  row: 6,
+  col: 1,
+  ranks: 1,
   requiresTalents: "holy_shield",
   description: [
     "Reduces the cooldown of your Holy Strike ability by 4 sec. Additionally, Holy Strike now strikes with your shield, triggering your active Holy Shield and Shield Specialization talents without consuming their charges or triggering their cooldowns, and allowing you to Block spells for 6 sec.",
   ],
+  isActive: false,
 });
 
 // Protection: Improved Righteous Fury moves to row 4, col 2 (from row 3, col 2); damage reduction per rank increased to 3/6/9%.
@@ -6586,13 +6724,20 @@ replaceTalentFrom("1.60.1.70707", "paladin", "Retribution", "champion_of_the_lig
 // Retribution: Instrument of Law removed.
 removeTalentsByIdFrom("1.60.1.70707", "paladin", "Retribution", ["instrument_of_law"]);
 
-// Retribution: Twist of Light → Unsealed Wrath; now requires Repentance; stores Seal copies on melee attacks.
-replaceTalentFrom("1.60.1.70707", "paladin", "Retribution", "twist_of_light", {
+// Retribution: Twist of Light replaced by Unsealed Wrath (new id); now requires Repentance; stores Seal copies on melee attacks.
+removeTalentsByIdFrom("1.60.1.70707", "paladin", "Retribution", ["twist_of_light"]);
+insertTalentFrom("1.60.1.70707", "paladin", "Retribution", {
+  id: "unsealed_wrath",
   name: "Unsealed Wrath",
+  icon: "spell_holy_blessedresillience",
+  row: 6,
+  col: 1,
+  ranks: 1,
   requiresTalents: "repentance",
   description: [
     "Your melee attacks store a copy of your active Seal for 15 sec, stacking up to 3 times. Landing an attack with a different Seal consumes all stacks, giving the stored Seal its normal chance to activate once per stack.",
   ],
+  isActive: false,
 });
 
 // Retribution: Turn Evil added — reduces Turn Undead cast time and cooldown, extends effect to Demons.
@@ -6641,13 +6786,20 @@ replaceTalentFrom("1.60.1.70707", "priest", "Discipline", "renewed_hope", {
   ],
 });
 
-// Holy: Binding Heal → Holy Binding; now a passive proc on Flash Heal self-heal.
-replaceTalentFrom("1.60.1.70707", "priest", "Holy", "binding_heal", {
+// Holy: Binding Heal replaced by Holy Binding (new id); now a passive proc on Flash Heal self-heal.
+removeTalentsByIdFrom("1.60.1.70707", "priest", "Holy", ["binding_heal"]);
+insertTalentFrom("1.60.1.70707", "priest", "Holy", {
+  id: "holy_binding",
   name: "Holy Binding",
-  isActive: false,
+  icon: "spell_holy_blindingheal",
+  row: 3,
+  col: 3,
+  ranks: 1,
+  requiresTalents: null,
   description: [
     "Each time you heal a target other than yourself with Flash Heal, you are healed for 50% as much. This healing generates no threat.",
   ],
+  isActive: false,
 });
 
 // === MAGE ===
@@ -6658,10 +6810,9 @@ removeTalentsByIdFrom("1.60.1.70707", "mage", "Arcane", ["arcane_focus"]);
 // Arcane: Improved Channeling moves to col 2 (from col 3).
 moveTalentFrom("1.60.1.70707", "mage", "Arcane", "improved_channeling", 0, 1);
 
-// Arcane: Arcane Resilience → Missile Barrage; icon updated; adds Frost Blast to proc list.
-replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "arcane_resilience", {
-  name: "Missile Barrage",
-  icon: "ability_mage_missilebarrage",
+// Arcane: Missile Barrage moves to row 1 col 3 (from row 0 col 3); description updated to include Frost Blast.
+moveTalentFrom("1.60.1.70707", "mage", "Arcane", "missile_barrage", 1, 3);
+replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "missile_barrage", {
   description: [
     "Gives your Arcane Blast spell a {value1}% chance, and your Arcane Wrath, Fireball, Frostbolt, Frost Blast, and Frostfire Bolt spells a {value2}% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
     {
@@ -6678,13 +6829,10 @@ replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "arcane_blast", {
   ],
 });
 
-// Arcane: Missile Barrage → Arcane Resilience; moves to col 2 (from col 3), ranks increased to 3; now grants Armor from Intellect.
-moveTalentFrom("1.60.1.70707", "mage", "Arcane", "missile_barrage", 0, 2);
-replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "missile_barrage", {
-  name: "Arcane Resilience",
-  icon: "spell_arcane_arcaneresilience",
+// Arcane: Arcane Resilience moves to row 0 col 2 (from row 1 col 3); ranks increased to 3.
+moveTalentFrom("1.60.1.70707", "mage", "Arcane", "arcane_resilience", 0, 2);
+replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "arcane_resilience", {
   ranks: 3,
-  requiresTalents: null,
   description: [
     "Increases your Armor by an amount equal to {value}% of your Intellect.",
     {
@@ -6694,7 +6842,7 @@ replaceTalentFrom("1.60.1.70707", "mage", "Arcane", "missile_barrage", {
 });
 
 // Fire: Improved Fire Blast moves to row 3, col 4 (from row 1, col 1); ranks reduced to 2; description updated.
-moveTalentFrom("1.60.1.70707", "mage", "Fire", "wake_of_fire", 2, 3);
+moveTalentFrom("1.60.1.70707", "mage", "Fire", "improved_fire_blast", 2, 3);
 
 // Fire: Incineration ranks increased to 5; description updated.
 replaceTalentFrom("1.60.1.70707", "mage", "Fire", "incineration", {
@@ -6707,15 +6855,23 @@ replaceTalentFrom("1.60.1.70707", "mage", "Fire", "incineration", {
   ],
 });
 
-// Fire: Improved Fireball → Accelerant; description updated to include Arcane Wrath.
-replaceTalentFrom("1.60.1.70707", "mage", "Fire", "improved_fireball", {
+// Fire: Improved Fireball replaced by Accelerant (new id); description updated to include Arcane Wrath.
+removeTalentsByIdFrom("1.60.1.70707", "mage", "Fire", ["improved_fireball"]);
+insertTalentFrom("1.60.1.70707", "mage", "Fire", {
+  id: "accelerant",
   name: "Accelerant",
+  icon: "spell_fire_flamebolt",
+  row: 0,
+  col: 2,
+  ranks: 5,
+  requiresTalents: null,
   description: [
     "Reduces the casting time of your Fireball, Frostfire Bolt, and Arcane Wrath spells by {value} sec.",
     {
       value: [0.1, 0.2, 0.3, 0.4, 0.5],
     },
   ],
+  isActive: false,
 });
 
 // Fire: Critical Mass ranks reduced to 3.
@@ -6741,16 +6897,23 @@ replaceTalentFrom("1.60.1.70707", "mage", "Frost", "frost_warding", {
   ],
 });
 
-// Frost: Elemental Precision → Precision; ranks reduced to 3; now applies to all spells (not just Frost and Fire).
-replaceTalentFrom("1.60.1.70707", "mage", "Frost", "elemental_precision", {
+// Frost: Elemental Precision replaced by Precision (new id); ranks reduced to 3; now applies to all spells.
+removeTalentsByIdFrom("1.60.1.70707", "mage", "Frost", ["elemental_precision"]);
+insertTalentFrom("1.60.1.70707", "mage", "Frost", {
+  id: "precision",
   name: "Precision",
+  icon: "spell_ice_magicdamage",
+  row: 0,
+  col: 2,
   ranks: 3,
+  requiresTalents: null,
   description: [
     "Improves your chance to hit with all spells by {value}%.",
     {
       value: [2, 4, 6],
     },
   ],
+  isActive: false,
 });
 
 // Frost: Piercing Ice removed.
@@ -6820,24 +6983,14 @@ replaceTalentFrom("1.60.1.70707", "druid", "Balance", "moonkin_form", {
   ],
 });
 
-// Feral Combat: Heart of the Wild → Furor; icon and description updated.
-replaceTalentFrom("1.60.1.70707", "druid", "Feral Combat", "heart_of_the_wild", {
-  name: "Furor",
-  icon: "spell_holy_blessingofstamina",
-  description: [
-    "Gives you a {value1}% chance to gain 10 Rage when shapeshifting into Bear Form or Dire Bear Form. Shapeshifting into Cat Form restores {value1}% of the Energy you had when last in Cat Form, plus {value2} Energy per second spent outside Bear Form or Dire Bear Form, up to {value1} Energy.",
-    {
-      value1: [20, 40, 60, 80, 100],
-      value2: [2, 4, 6, 8, 10],
-    },
-  ],
-});
+// Feral Combat ↔ Restoration: Heart of the Wild and Furor swap trees — names and icons only;
+// no description changes (Furor's description was already updated at 1.60.1.70425).
+swapTalentsFrom("1.60.1.70707", "druid", "Feral Combat", "heart_of_the_wild", "Restoration", "furor");
 
-// Feral Combat: Primal Bite (id `mangle`, named "Primal Bite" since 70009) moves to Berserk's old slot
-// (row 7, col 2) and takes its final stats. Berserk itself is removed below; Lacerate is added in its
-// former slot. No talents are renamed.
-moveTalentFrom("1.60.1.70707", "druid", "Feral Combat", "mangle", 6, 1);
-replaceTalentFrom("1.60.1.70707", "druid", "Feral Combat", "mangle", {
+// Feral Combat: Primal Bite moves to Berserk's old slot (row 6, col 1) and takes its final stats.
+// Berserk itself is removed below; Lacerate is added in its former slot.
+moveTalentFrom("1.60.1.70707", "druid", "Feral Combat", "primal_bite", 6, 1);
+replaceTalentFrom("1.60.1.70707", "druid", "Feral Combat", "primal_bite", {
   requiresTalents: "leader_of_the_pack",
   description: [
     "Bite the target, dealing 100% normal damage plus 42 and generating a high amount of threat.",
@@ -6910,20 +7063,6 @@ insertTalentFrom("1.60.1.70707", "druid", "Feral Combat", {
   ],
 });
 
-// Restoration: Furor → Heart of the Wild; icon and description updated.
-replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "furor", {
-  name: "Heart of the Wild",
-  icon: "spell_holy_blessingofagility",
-  description: [
-    "Increases your Intellect by {value1}%. In addition, while in Bear Form or Dire Bear Form your Stamina is increased by {value2}% and while in Cat Form your Strength is increased by {value3}%.",
-    {
-      value1: [2, 4, 6, 8, 10],
-      value2: [4, 8, 12, 16, 20],
-      value3: [2, 4, 6, 8, 10],
-    },
-  ],
-});
-
 // Restoration: Naturalist description updated — adds Wild Growth to cast time reduction.
 replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "naturalist", {
   description: [
@@ -6935,37 +7074,24 @@ replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "naturalist", {
   ],
 });
 
-// Restoration: Subtlety → Reflection; icon and description updated — now a mana regen passive.
-replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "subtlety", {
-  name: "Reflection",
-  icon: "spell_frost_windwalkon",
-  description: [
-    "Allows {value}% of your Mana regeneration to continue while casting.",
-    {
-      value: [17, 33, 50],
-    },
-  ],
-});
+// Restoration: Subtlety and Reflection swap row positions.
+moveTalentFrom("1.60.1.70707", "druid", "Restoration", "subtlety", 2, 1);
+moveTalentFrom("1.60.1.70707", "druid", "Restoration", "reflection", 1, 1);
 
-// Restoration: Reflection → Subtlety; icon and description updated — now a threat reduction passive.
-replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "reflection", {
-  name: "Subtlety",
-  icon: "ability_eyeoftheowl",
-  description: [
-    "Reduces the threat generated by your Nature and Arcane spells by {value}%.",
-    {
-      value: [10, 20, 30],
-    },
-  ],
-});
-
-// Restoration: Gift of the Earthmother → Bloom; icon and description updated — now a heal-on-HoT-expiry passive.
-replaceTalentFrom("1.60.1.70707", "druid", "Restoration", "gift_of_the_earthmother", {
+// Restoration: Gift of the Earthmother replaced by Bloom (new id); icon and description updated.
+removeTalentsByIdFrom("1.60.1.70707", "druid", "Restoration", ["gift_of_the_earthmother"]);
+insertTalentFrom("1.60.1.70707", "druid", "Restoration", {
+  id: "bloom",
   name: "Bloom",
   icon: "inv_misc_herb_felblossom",
+  row: 2,
+  col: 3,
+  ranks: 1,
+  requiresTalents: null,
   description: [
     "When your Rejuvenation or Regrowth spell expires due to its duration, the target is instantly healed for an amount equal to 100% of your Spirit. If either spell expires due to being dispelled, the target is healed for 50% of your Spirit instead.",
   ],
+  isActive: false,
 });
 
 // Restoration: Swiftmend description updated — now consumes full duration of HoT for healing.
@@ -7049,11 +7175,16 @@ replaceTalentFrom("1.60.1.70755", "warrior", "Fury", "booming_voice", {
   ],
 });
 
-// Fury: Raging Blows → Improved Whirlwind. Moves to row 6, col 1; now 2 ranks; reworked to buff Whirlwind.
-moveTalentFrom("1.60.1.70755", "warrior", "Fury", "raging_blows", 5, 0);
-replaceTalentFrom("1.60.1.70755", "warrior", "Fury", "raging_blows", {
+// Fury: Raging Blows replaced by Improved Whirlwind (new id); moves to row 6 col 1; now 2 ranks; reworked to buff Whirlwind.
+removeTalentsByIdFrom("1.60.1.70755", "warrior", "Fury", ["raging_blows"]);
+insertTalentFrom("1.60.1.70755", "warrior", "Fury", {
+  id: "improved_whirlwind",
   name: "Improved Whirlwind",
+  icon: "ability_whirlwind",
+  row: 5,
+  col: 0,
   ranks: 2,
+  requiresTalents: null,
   description: [
     "Reduces the cooldown of your Whirlwind ability by {value1} sec and increases the damage it deals to the closest enemy by {value2}%.",
     {
@@ -7061,6 +7192,7 @@ replaceTalentFrom("1.60.1.70755", "warrior", "Fury", "raging_blows", {
       value2: [15, 30],
     },
   ],
+  isActive: false,
 });
 
 // Fury: Enrage moves to row 3, col 4.
@@ -7269,26 +7401,42 @@ replaceTalentFrom("1.60.1.70755", "rogue", "Assassination", "relentless_strikes"
 
 // --- Combat ---
 
-// Combat: Improved Eviscerate → Coup de Grace; now also empowers Death Mark.
-replaceTalentFrom("1.60.1.70755", "rogue", "Combat", "improved_eviscerate", {
+// Combat: Improved Eviscerate replaced by Coup de Grace (new id); now also empowers Death Mark.
+removeTalentsByIdFrom("1.60.1.70755", "rogue", "Combat", ["improved_eviscerate"]);
+insertTalentFrom("1.60.1.70755", "rogue", "Combat", {
+  id: "coup_de_grace",
   name: "Coup de Grace",
+  icon: "ability_rogue_eviscerate",
+  row: 0,
+  col: 0,
+  ranks: 3,
+  requiresTalents: null,
   description: [
     "Increases the damage done by your Eviscerate ability by {value}%, and the damage and storage rate of your Death Mark ability by {value}%.",
     {
       value: [7, 13, 20],
     },
   ],
+  isActive: false,
 });
 
-// Combat: Improved Sinister Strike → Efficient Strikes; now also reduces Hemorrhage cost.
-replaceTalentFrom("1.60.1.70755", "rogue", "Combat", "improved_sinister_strike", {
+// Combat: Improved Sinister Strike replaced by Efficient Strikes (new id); now also reduces Hemorrhage cost.
+removeTalentsByIdFrom("1.60.1.70755", "rogue", "Combat", ["improved_sinister_strike"]);
+insertTalentFrom("1.60.1.70755", "rogue", "Combat", {
+  id: "efficient_strikes",
   name: "Efficient Strikes",
+  icon: "spell_shadow_ritualofsacrifice",
+  row: 0,
+  col: 1,
+  ranks: 2,
+  requiresTalents: null,
   description: [
     "Reduces the Energy cost of your Sinister Strike and Hemorrhage abilities by {value}.",
     {
       value: [3, 5],
     },
   ],
+  isActive: false,
 });
 
 // Combat: Composure added at row 3, col 4 (Hyjal reworks its Relentless Strikes into Composure; in
@@ -7457,11 +7605,14 @@ replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "hemorrhage", {
   ],
 });
 
-// Subtlety: Quietus → Quick Getaway. Moves to row 4, col 4; now requires Dirty Tricks; reduced to 2 ranks.
-moveTalentFrom("1.60.1.70755", "rogue", "Subtlety", "quietus", 3, 3);
-replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "quietus", {
+// Subtlety: Quietus replaced by Quick Getaway (new id); moves to row 4 col 4; now requires Dirty Tricks; reduced to 2 ranks.
+removeTalentsByIdFrom("1.60.1.70755", "rogue", "Subtlety", ["quietus"]);
+insertTalentFrom("1.60.1.70755", "rogue", "Subtlety", {
+  id: "quick_getaway",
   name: "Quick Getaway",
   icon: "ability_rogue_blackjack",
+  row: 3,
+  col: 3,
   ranks: 2,
   requiresTalents: "dirty_tricks",
   description: [
@@ -7470,6 +7621,7 @@ replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "quietus", {
       value: [15, 30],
     },
   ],
+  isActive: false,
 });
 
 // Subtlety: Cutthroat replaced by Boot Knife (new id); now empowers Shank.
@@ -7491,14 +7643,20 @@ insertTalentFrom("1.60.1.70755", "rogue", "Subtlety", {
   isActive: false,
 });
 
-// Subtlety: Thousand Cuts → Death Mark; now an active finishing move.
-replaceTalentFrom("1.60.1.70755", "rogue", "Subtlety", "thousand_cuts", {
+// Subtlety: Thousand Cuts replaced by Death Mark (new id); now an active finishing move.
+removeTalentsByIdFrom("1.60.1.70755", "rogue", "Subtlety", ["thousand_cuts"]);
+insertTalentFrom("1.60.1.70755", "rogue", "Subtlety", {
+  id: "death_mark",
   name: "Death Mark",
   icon: "ability_creature_cursed_02",
-  isActive: true,
+  row: 6,
+  col: 1,
+  ranks: 1,
+  requiresTalents: "preparation",
   description: [
     "Finishing move that marks the target, storing a portion of the damage dealt by your attacks per Combo Point. Garrote and Rupture damage is stored at twice the rate. After 6 sec, the stored damage is dealt, up to a maximum increased by Attack Power and Critical Strike chance:\n1 point : 12% stored\n2 points: 24% stored\n3 points: 36% stored\n4 points: 48% stored\n5 points: 60% stored",
   ],
+  isActive: true,
 });
 
 // === SHAMAN ===
@@ -7652,8 +7810,8 @@ replaceTalentFrom("1.60.1.70755", "shaman", "Restoration", "riptide", {
 
 // --- Arcane ---
 
-// Arcane: Missile Barrage (id arcane_resilience, renamed in 1.60.1.70707) no longer procs from Frost Blast.
-replaceTalentFrom("1.60.1.70755", "mage", "Arcane", "arcane_resilience", {
+// Arcane: Missile Barrage no longer procs from Frost Blast.
+replaceTalentFrom("1.60.1.70755", "mage", "Arcane", "missile_barrage", {
   description: [
     "Gives your Arcane Blast spell a {value1}% chance, and your Arcane Wrath, Fireball, Frostbolt, and Frostfire Bolt spells a {value2}% chance to reduce the channeled duration of your next Arcane Missiles spell by 50%, reduce the Mana cost by 100%, and missiles fire every 0.5 sec.",
     {
