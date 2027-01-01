@@ -203,6 +203,25 @@ export function moveTalentFrom(versionParam, classKey, treeName, id, newRow, new
     replaceTalentFrom(versionParam, classKey, treeName, id, { row: newRow, col: newCol });
 }
 
+export function swapTalentsFrom(versionParam, classKey, treeName1, id1, treeName2, id2) {
+    getVersionsFrom(versionParam).forEach(version => {
+        const tree1 = talentsAttributedByVersion[version]?.[classKey]?.[treeName1];
+        const tree2 = talentsAttributedByVersion[version]?.[classKey]?.[treeName2];
+        if (!tree1 || !tree2) return;
+
+        const idx1 = tree1.findIndex(t => t.id === id1);
+        const idx2 = tree2.findIndex(t => t.id === id2);
+        if (idx1 === -1 || idx2 === -1) return;
+
+        const t1 = tree1[idx1];
+        const t2 = tree2[idx2];
+
+        // Move the entire talent objects between trees, each taking the other's grid slot.
+        tree1[idx1] = { ...t2, row: t1.row, col: t1.col };
+        tree2[idx2] = { ...t1, row: t2.row, col: t2.col };
+    });
+}
+
 export function insertTalentFrom(versionParam, classKey, treeName, talentData) {
     getVersionsFrom(versionParam).forEach(version =>
         insertTalentOld(version, classKey, treeName, talentData)
