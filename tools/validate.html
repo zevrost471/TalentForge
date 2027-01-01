@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TalentForge Validator</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { background: #0f0f17; color: #cdd6f4; font-family: 'Consolas', 'Monaco', monospace; font-size: 13px; padding: 24px; margin: 0; }
+        h1 { color: #cba6f7; margin: 0 0 4px; font-size: 20px; }
+        .subtitle { color: #6c7086; margin: 0 0 28px; font-size: 12px; }
+        .section { margin-bottom: 32px; }
+        .section-header { display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid #313244; padding-bottom: 6px; margin-bottom: 12px; cursor: pointer; user-select: none; }
+        .section-toggle { color: #6c7086; flex-shrink: 0; display: inline-block; transition: transform 0.15s; position: relative; top: 2px; }
+        .section--collapsed .section-toggle { transform: rotate(-90deg); }
+        .section--collapsed .section-body { display: none; }
+        .section-title { color: #89b4fa; font-size: 15px; font-weight: bold; }
+        .section-category { color: #6c7086; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; padding-top: 8px; border-top: 1px dashed #313244; }
+        .badge { font-size: 11px; padding: 1px 7px; border-radius: 10px; font-weight: bold; }
+        .badge-error { background: #45243d; color: #f38ba8; }
+        .badge-warn  { background: #3d3220; color: #fab387; }
+        .badge-ok    { background: #1e3a2f; color: #a6e3a1; }
+        .issue { color: #f38ba8; padding: 2px 0 2px 16px; border-left: 2px solid #45243d; margin: 3px 0; }
+        .warn  { color: #fab387; padding: 2px 0 2px 16px; border-left: 2px solid #5a3a1a; margin: 3px 0; }
+        .ok-msg { color: #a6e3a1; padding: 2px 0 2px 16px; }
+        .expansion { color: #fab387; }
+        .path { color: #cdd6f4; }
+        .value { color: #f9e2af; }
+        .section-sub  { margin: 10px 0 6px; color: #7f849c; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #1e1e2e; padding-bottom: 3px; }
+        #loading { color: #89b4fa; }
+    </style>
+</head>
+<body>
+<h1>TalentForge Cross-Reference Validator</h1>
+<p class="subtitle">Data integrity checks + simulation tests for talent calculator logic.</p>
+<div id="gate" style="display:none; color:#6c7086; padding: 40px 0;">Not found.</div>
+<div id="loading">Loading modules…</div>
+<div id="output" style="display:none"></div>
+
+<script type="module">
+if (!new URLSearchParams(location.search).has('dev')) {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('gate').style.display = '';
+    throw new Error('gate');
+}
+</script>
+
+<script type="module">
+import { SPECS }                      from '../db/specs.js';
+import { baselineClassAbilities }     from '../db/baseline-class-abilities.js';
+import { talentClassAbilities }       from '../db/talent-class-abilities.js';
+import { talentsAttributedByVersion } from '../tc/base-talents-per-patch.js';
+import { baseTalents }                from '../db/base-talents.js';
+import { foreverTalents }             from '../db/forever-talents.js';
+import { peoplesTalents }             from '../db/custom/peoples-talents.js';
+import '../tc/talent-patch-changes.js'; // side-effect: applies all patch mutations
+
+document.getElementById('loading').style.display = 'none';
+document.getElementById('output').style.display  = '';
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Talent origin ID sets ────────────────────────────────────────────────────
+// baseTalents: expansion → classKey → treeName → []  (3 levels)
+// foreverTalents / peoplesTalents: classKey → treeName → []  (2 levels)
+const baseIds = new Set();
+for (const exp of Object.values(baseTalents))
+    for (const trees of Object.values(exp))
+        for (const talents of Object.values(trees))
+            for (const t of talents) baseIds.add(t.id);
+
+const foreverIds = new Set(); // kept for future use; categorisation uses version family instead
+
+const peoplesIds = new Set();
+for (const trees of Object.values(peoplesTalents))
+    for (const talents of Object.values(trees))
+        for (const t of talents) peoplesIds.add(t.id);
+
+function talentSource(id, family, hasTurtleOrEpochChange = false) {
+    if (family.includes('.')) return 'forever'; // multi-segment family = forever version (e.g. "1.60.1")
+    if (family === 'poa') return 'peoples';     // Peoples of Azeroth → Peoples Talents
+    // If the name change is driven by turtle/epoch patches, route to Others
+    if (hasTurtleOrEpochChange && (family === '1' || family === '2')) return 'patch';
+    if (baseIds.has(id))    return 'retail';
+    if (peoplesIds.has(id)) return 'peoples';
+    return 'patch';
+}
+
+// Mirrors the grid-size logic in talent-calculator.js:1436-1444
+function getGridSize(version) {
+    let numRows = 7;
+    if (version.startsWith('2.') || version.endsWith('e')) numRows = 9;
+    else if (version.startsWith('3.')) numRows = 11;
+    return { numRows, numCols: 4 }; // FIVE_COL_VERSIONS is currently empty
+}
+
+// Deduplicate a list of issues: same key → keep the first occurrence (lowest version)
+function dedupeFirst(issues, keyFn) {
+    const seen = new Map();
+    for (const issue of issues) {
+        const k = keyFn(issue);
+        if (!seen.has(k)) seen.set(k, issue);
+    }
+    return [...seen.values()];
+}
+
+// Iterate over every (version, classKey, treeName, talents) tuple
+function allTrees(cb) {
+    for (const [version, classes] of Object.entries(talentsAttributedByVersion))
+        for (const [classKey, trees] of Object.entries(classes))
+            for (const [treeName, talents] of Object.entries(trees))
+                cb(version, classKey, treeName, talents);
+}
+
+function sortedByVersion(arr) {
+    return arr.slice().sort((a, b) => compareVersions(a.version, b.version));
+}
+
+// Epoch versions (e.g. "1.0.0e") sort after TBC (2.x) but before WotLK (3.x).
+function compareVersions(a, b) {
+    function tier(v) {
+        if (v.endsWith('e')) return 3; // epoch: between TBC (2) and WotLK (4)
+        const major = parseInt(v);
+        if (major === 1) return 1;     // classic / turtle wow
+        if (major === 2) return 2;     // TBC
+        if (major === 3) return 4;     // WotLK
+        return major + 2;              // 4→6 Cata, etc.
+    }
+    const ta = tier(a), tb = tier(b);
+    if (ta !== tb) return ta - tb;
+    const ca = a.replace(/[et]$/, '');
+    const cb = b.replace(/[et]$/, '');
+    return ca.localeCompare(cb, undefined, { numeric: true });
+}
+
+// Groups a version string into its "family" so name-change sequences stay separate across sources.
+// 4-part versions (e.g. "1.60.1.70425") group by major.minor ("1.60") to join 3-part base versions.
+// Turtle WoW (ends "t") groups with vanilla ("1"). Epoch (ends "e") groups with TBC ("2").
+// Peoples of Azeroth (1.x where x >= 70, e.g. "1.70.0") get their own family ("poa").
+function versionFamily(v) {
+    if (v.endsWith('t')) return '1'; // turtle wow groups with vanilla
+    if (v.endsWith('e')) return '2'; // epoch groups with TBC
+    const parts = v.split('.');
+    if (parts.length > 3) return `${parts[0]}.${parts[1]}`; // forever: group by major.minor (e.g. "1.60")
+    const major = parseInt(parts[0]);
+    const minor = parseInt(parts[1] ?? '0');
+    if (major === 1 && minor >= 70) return 'poa';          // Peoples of Azeroth (e.g. 1.70.x)
+    if (major === 1 && minor >= 60) return `${major}.${minor}`; // forever base (e.g. 1.60.x → '1.60')
+    return parts[0]; // standard: '1', '2', '3', etc.
+}
+
+// ─── Simulation rule re-implementation ───────────────────────────────────────
+// These mirror the canLearnTalent / canUnlearnTalent logic in talent-calculator.js.
+// If these functions return unexpected results for a given data set, the UI is broken.
+
+function canLearn(talent, alloc, talents) {
+    if ((alloc[talent.id] ?? 0) >= talent.ranks) return false; // already maxed
+    const total = Object.values(alloc).reduce((s, v) => s + v, 0);
+    if (total < talent.row * 5) return false; // row not unlocked
+    if (talent.requiresTalents) {
+        const pre = talents.find(t => t.id === talent.requiresTalents);
+        if (!pre || (alloc[pre.id] ?? 0) < pre.ranks) return false; // prereq not maxed
+    }
+    return true;
+}
+
+function canUnlearn(talent, alloc, talents) {
+    if ((alloc[talent.id] ?? 0) <= 0) return false;
+    // Can't remove a point from prereq while a dependent has points and would lose access
+    for (const other of talents) {
+        if (other.requiresTalents === talent.id && (alloc[other.id] ?? 0) > 0
+            && (alloc[talent.id] ?? 0) - 1 < talent.ranks)
+            return false;
+    }
+    // Can't go below what invested higher-row talents require
+    const newTotal = Object.values(alloc).reduce((s, v) => s + v, 0) - 1;
+    for (const other of talents) {
+        if (other.id !== talent.id && (alloc[other.id] ?? 0) > 0 && newTotal < other.row * 5)
+            return false;
+    }
+    return true;
+}
+
+// Build the smallest valid alloc that satisfies all gating for `talent`:
+// maxes all lower-row talents and resolves any prereq chain (cycle-safe).
+function buildValidAlloc(talent, talents) {
+    const alloc = {};
+    const visited = new Set();
+
+    function resolvePrereq(t) {
+        if (!t || visited.has(t.id)) return;
+        visited.add(t.id);
+        for (const lt of talents.filter(x => x.row < t.row))
+            alloc[lt.id] = lt.ranks;
+        if (t.requiresTalents) resolvePrereq(talents.find(x => x.id === t.requiresTalents));
+        alloc[t.id] = t.ranks;
+    }
+
+    for (const lt of talents.filter(x => x.row < talent.row))
+        alloc[lt.id] = lt.ranks;
+    if (talent.requiresTalents)
+        resolvePrereq(talents.find(x => x.id === talent.requiresTalents));
+    return alloc;
+}
+
+// Build an alloc with exactly R×5 points from rows below targetRow (minimum to unlock row R).
+function buildExactRowAlloc(talents, targetRow) {
+    if (targetRow === 0) return {};
+    const needed = targetRow * 5;
+    const alloc = {};
+    let filled = 0;
+    for (const t of talents.filter(x => x.row < targetRow).sort((a, b) => a.row - b.row)) {
+        if (filled >= needed) break;
+        const add = Math.min(t.ranks, needed - filled);
+        alloc[t.id] = add;
+        filled += add;
+    }
+    return filled >= needed ? alloc : null; // null if row unreachable (caught by check 7)
+}
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// DATA INTEGRITY CHECKS
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Check 1: keyAbilities lookup ────────────────────────────────────────────
+const keyAbilityIssues = [];
+const expansions = [...new Set([
+    ...Object.keys(baselineClassAbilities),
+    ...Object.keys(talentClassAbilities),
+])].sort();
+
+for (const [className, specObj] of Object.entries(SPECS)) {
+    for (const [specName, specData] of Object.entries(specObj)) {
+        const keyAbilities = specData.keyAbilities ?? [];
+        if (!keyAbilities.length) continue;
+        for (const expansion of expansions) {
+            const abilities = [
+                ...Object.values(baselineClassAbilities[expansion]?.[className] ?? {}),
+                ...Object.values(talentClassAbilities[expansion]?.[className]  ?? {}),
+            ].flat();
+            if (!abilities.length) continue;
+            const nameSet = new Set(abilities.map(ab => ab.name?.toLowerCase()).filter(Boolean));
+            for (const [i, name] of keyAbilities.entries())
+                if (!nameSet.has(name.toLowerCase()))
+                    keyAbilityIssues.push({ expansion, className, specName, i, name });
+        }
+    }
+}
+
+// ─── Check 2: requiresTalents dangling references ────────────────────────────
+const rawDangling = [];
+allTrees((version, classKey, treeName, talents) => {
+    const idSet = new Set(talents.map(t => t.id));
+    for (const talent of talents)
+        if (talent.requiresTalents && !idSet.has(talent.requiresTalents))
+            rawDangling.push({ version, classKey, treeName, talentName: talent.name, talentId: talent.id, ref: talent.requiresTalents });
+});
+const danglingIssues = dedupeFirst(
+    sortedByVersion(rawDangling),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}|${i.ref}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 3: Talent out of grid ──────────────────────────────────────────────
+const rawOutOfGrid = [];
+allTrees((version, classKey, treeName, talents) => {
+    const { numRows, numCols } = getGridSize(version);
+    for (const talent of talents)
+        if (talent.row >= numRows || talent.col >= numCols)
+            rawOutOfGrid.push({ version, classKey, treeName, talentName: talent.name, talentId: talent.id, row: talent.row, col: talent.col, numRows, numCols });
+});
+const outOfGridIssues = dedupeFirst(
+    sortedByVersion(rawOutOfGrid),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 4: Position collision (codec slot clash) ───────────────────────────
+const rawCollision = [];
+allTrees((version, classKey, treeName, talents) => {
+    const posMap = new Map();
+    for (const talent of talents) {
+        const key = `${talent.row},${talent.col}`;
+        if (posMap.has(key)) {
+            const other = posMap.get(key);
+            rawCollision.push({ version, classKey, treeName, row: talent.row, col: talent.col, id1: other.id, name1: other.name, id2: talent.id, name2: talent.name });
+        } else {
+            posMap.set(key, talent);
+        }
+    }
+});
+const collisionIssues = dedupeFirst(
+    sortedByVersion(rawCollision),
+    i => `${i.classKey}|${i.treeName}|${i.row}|${i.col}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 5: Duplicate talent IDs within a tree ─────────────────────────────
+const rawDupeId = [];
+allTrees((version, classKey, treeName, talents) => {
+    const idCount = new Map();
+    for (const t of talents) idCount.set(t.id, (idCount.get(t.id) ?? 0) + 1);
+    for (const [id, count] of idCount)
+        if (count > 1)
+            rawDupeId.push({ version, classKey, treeName, talentId: id, talentName: talents.find(t => t.id === id)?.name ?? id, count });
+});
+const dupeIdIssues = dedupeFirst(
+    sortedByVersion(rawDupeId),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 6: Description value array length ≠ ranks ─────────────────────────
+const rawDescIssues = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (!Array.isArray(talent.description)) continue;
+        for (const part of talent.description) {
+            if (part && typeof part === 'object' && Array.isArray(part.value) && part.value.length !== talent.ranks) {
+                rawDescIssues.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, ranks: talent.ranks, valueLen: part.value.length });
+                break;
+            }
+        }
+    }
+});
+const descIssues = dedupeFirst(
+    sortedByVersion(rawDescIssues),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 7: Row unreachable ─────────────────────────────────────────────────
+const rawUnreachable = [];
+allTrees((version, classKey, treeName, talents) => {
+    const byRow = new Map();
+    for (const t of talents) {
+        if (!byRow.has(t.row)) byRow.set(t.row, []);
+        byRow.get(t.row).push(t);
+    }
+    let cumulativeRanks = 0;
+    for (const row of [...byRow.keys()].sort((a, b) => a - b)) {
+        if (row > 0 && cumulativeRanks < row * 5)
+            for (const t of byRow.get(row))
+                rawUnreachable.push({ version, classKey, treeName, talentId: t.id, talentName: t.name, row, needed: row * 5, available: cumulativeRanks });
+        cumulativeRanks += byRow.get(row).reduce((s, t) => s + (t.ranks ?? 1), 0);
+    }
+});
+const unreachableIssues = dedupeFirst(
+    sortedByVersion(rawUnreachable),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 8: requiresTalents chain depth > 1 ────────────────────────────────
+const rawChain = [];
+allTrees((version, classKey, treeName, talents) => {
+    const reqMap = new Map(talents.filter(t => t.requiresTalents).map(t => [t.id, t.requiresTalents]));
+    for (const talent of talents) {
+        if (!talent.requiresTalents) continue;
+        const prereqId = talent.requiresTalents;
+        const grandparentId = reqMap.get(prereqId);
+        if (grandparentId) {
+            const prereq = talents.find(t => t.id === prereqId);
+            const grandparent = talents.find(t => t.id === grandparentId);
+            rawChain.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, prereqId, prereqName: prereq?.name ?? prereqId, grandparentId, grandparentName: grandparent?.name ?? grandparentId });
+        }
+    }
+});
+const chainIssues = dedupeFirst(
+    sortedByVersion(rawChain),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 9: Zero or negative ranks ─────────────────────────────────────────
+// ranks <= 0 → talent can never be learned (canLearn immediately returns false)
+const rawZeroRanks = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const t of talents)
+        if (!t.ranks || t.ranks <= 0)
+            rawZeroRanks.push({ version, classKey, treeName, talentId: t.id, talentName: t.name, ranks: t.ranks });
+});
+const zeroRanksIssues = dedupeFirst(
+    sortedByVersion(rawZeroRanks),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 10: Self-referential requiresTalents ───────────────────────────────
+// talent.requiresTalents === talent.id → learning it requires itself to be maxed: deadlock
+const rawSelfRef = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const t of talents)
+        if (t.requiresTalents === t.id)
+            rawSelfRef.push({ version, classKey, treeName, talentId: t.id, talentName: t.name });
+});
+const selfRefIssues = dedupeFirst(
+    sortedByVersion(rawSelfRef),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 11: Circular requiresTalents chain ─────────────────────────────────
+// A → B → C → A: no talent in the cycle can ever be learned
+const rawCycle = [];
+allTrees((version, classKey, treeName, talents) => {
+    const reqMap = new Map(talents.filter(t => t.requiresTalents).map(t => [t.id, t.requiresTalents]));
+    for (const talent of talents) {
+        if (!talent.requiresTalents) continue;
+        const visited = new Set([talent.id]);
+        let curr = talent.requiresTalents;
+        while (curr && reqMap.has(curr)) {
+            if (visited.has(curr)) {
+                rawCycle.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, cycleAt: curr });
+                break;
+            }
+            visited.add(curr);
+            curr = reqMap.get(curr);
+        }
+    }
+});
+const cycleIssues = dedupeFirst(
+    sortedByVersion(rawCycle),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 12: Talent required by more than one dependent ────────────────────
+// If talent B is requiresTalents for both A and C, that is unusual and worth reviewing.
+const rawMultiDep = [];
+allTrees((version, classKey, treeName, talents) => {
+    const depMap = new Map(); // prereqId → [{id, name}]
+    for (const t of talents) {
+        if (!t.requiresTalents) continue;
+        if (!depMap.has(t.requiresTalents)) depMap.set(t.requiresTalents, []);
+        depMap.get(t.requiresTalents).push({ id: t.id, name: t.name });
+    }
+    for (const [prereqId, deps] of depMap) {
+        if (deps.length > 1) {
+            const prereq = talents.find(t => t.id === prereqId);
+            rawMultiDep.push({ version, classKey, treeName, prereqId, prereqName: prereq?.name ?? prereqId, dependents: deps });
+        }
+    }
+});
+const multiDepIssues = dedupeFirst(
+    sortedByVersion(rawMultiDep),
+    i => `${i.classKey}|${i.treeName}|${i.prereqId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 13: Talent name changes across versions ────────────────────────────
+// Collects the name each talent ID has in every version, then reports transitions.
+const nameHistory = new Map(); // key → { classKey, treeName, talentId, versions: [{version, name}] }
+allTrees((version, classKey, treeName, talents) => {
+    for (const t of talents) {
+        const key = `${classKey}|${treeName}|${t.id}|${versionFamily(version)}`;
+        if (!nameHistory.has(key)) nameHistory.set(key, { classKey, treeName, talentId: t.id, family: versionFamily(version), versions: [] });
+        nameHistory.get(key).versions.push({ version, name: t.name });
+    }
+});
+const nameChangeIssues = [];
+for (const { classKey, treeName, talentId, family, versions } of nameHistory.values()) {
+    const sorted = versions.sort((a, b) => compareVersions(a.version, b.version));
+    // Build consecutive runs of the same name:
+    // each run = { name, firstVersion, lastVersion, lastBaseVersion }
+    // lastBaseVersion = last non-turtle/epoch version in the run (for mixed vanilla+turtle runs)
+    const isBaseVer = v => !v.endsWith('t') && !v.endsWith('e');
+    const runs = [];
+    const v0 = sorted[0].version;
+    let cur = { name: sorted[0].name, firstVersion: v0, lastVersion: v0, lastBaseVersion: isBaseVer(v0) ? v0 : null };
+    for (let i = 1; i < sorted.length; i++) {
+        const sv = sorted[i].version;
+        if (sorted[i].name === cur.name) {
+            cur.lastVersion = sv;
+            if (isBaseVer(sv)) cur.lastBaseVersion = sv;
+        } else {
+            runs.push(cur);
+            cur = { name: sorted[i].name, firstVersion: sv, lastVersion: sv, lastBaseVersion: isBaseVer(sv) ? sv : null };
+        }
+    }
+    runs.push(cur);
+    // True if any name-change transition involves a turtle (t) or epoch (e) version
+    const hasTurtleOrEpochChange = runs.some((run, i) =>
+        i < runs.length - 1 && (
+            run.lastVersion.endsWith('t') || run.lastVersion.endsWith('e') ||
+            runs[i + 1].firstVersion.endsWith('t') || runs[i + 1].firstVersion.endsWith('e')
+        )
+    );
+    if (runs.length > 1)
+        nameChangeIssues.push({ classKey, treeName, talentId, family, runs, hasTurtleOrEpochChange });
+}
+nameChangeIssues.sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Check 14: Description placeholder / values mismatch ─────────────────────
+// Catches {key} in the string with no matching key in the values object (renders
+// "?"), and also keys in the values object never referenced in the string.
+const rawDescPlaceholder = [];
+const _phRe = /\{(\w+)\}/g;
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (!Array.isArray(talent.description)) continue;
+        const strings = talent.description.filter(p => typeof p === 'string');
+        const valObjs = talent.description.filter(p => p && typeof p === 'object' && !Array.isArray(p));
+        if (!strings.length) continue;
+        const referenced = new Set(strings.flatMap(s => [...s.matchAll(_phRe)].map(m => m[1])));
+        const defined    = new Set(valObjs.flatMap(o => Object.keys(o)));
+        const missing    = [...referenced].filter(k => !defined.has(k));
+        const unused     = [...defined].filter(k => !referenced.has(k));
+        if (missing.length || unused.length)
+            rawDescPlaceholder.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, missing, unused });
+    }
+});
+const descPlaceholderIssues = dedupeFirst(
+    sortedByVersion(rawDescPlaceholder),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// SIMULATION TESTS
+// Rules re-implemented as pure functions; tested against each version's data.
+// A failure here means the talent data produces an outcome the UI would not handle correctly.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+// ─── Sim 1: Every talent is learnable under valid conditions ──────────────────
+// For each talent: build the minimal valid alloc (lower rows maxed, prereq chain resolved)
+// and assert canLearn returns true. A failure means the talent can never be learned.
+const rawAlwaysBlocked = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (talent.ranks <= 0) continue; // caught by check 9
+        const alloc = buildValidAlloc(talent, talents);
+        if (!canLearn(talent, alloc, talents))
+            rawAlwaysBlocked.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name });
+    }
+});
+const alwaysBlockedIssues = dedupeFirst(
+    sortedByVersion(rawAlwaysBlocked),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 2: Unlearning a prereq is blocked when its dependent has points ──────
+// If talent A requires B, and both have invested points, removing a rank from B
+// must be blocked. This is the core "you can't pull out a prereq" invariant.
+const rawUnlearnPrereqFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (!talent.requiresTalents) continue;
+        const prereq = talents.find(t => t.id === talent.requiresTalents);
+        if (!prereq) continue; // caught by check 2
+        // Build a valid alloc: prereq maxed, dependent has 1 point
+        const alloc = buildValidAlloc(talent, talents);
+        alloc[prereq.id] = prereq.ranks;
+        alloc[talent.id] = 1;
+        // Verify: canUnlearn(prereq) must return false
+        if (canUnlearn(prereq, alloc, talents))
+            rawUnlearnPrereqFail.push({
+                version, classKey, treeName,
+                prereqId: prereq.id, prereqName: prereq.name,
+                dependentId: talent.id, dependentName: talent.name,
+            });
+    }
+});
+const unlearnPrereqFail = dedupeFirst(
+    sortedByVersion(rawUnlearnPrereqFail),
+    i => `${i.classKey}|${i.treeName}|${i.prereqId}|${i.dependentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 3: Spending beyond max rank is blocked ───────────────────────────────
+// For each talent at full rank, canLearn must return false.
+const rawMaxRankFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (talent.ranks <= 0) continue;
+        const alloc = buildValidAlloc(talent, talents);
+        alloc[talent.id] = talent.ranks; // talent already at max
+        if (canLearn(talent, alloc, talents))
+            rawMaxRankFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, ranks: talent.ranks });
+    }
+});
+const maxRankFail = dedupeFirst(
+    sortedByVersion(rawMaxRankFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 4: Row gating — 0 points in tree blocks any row > 0 talent ──────────
+// For each talent at row R > 0, canLearn with an empty alloc must return false.
+const rawRowGateFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (talent.row === 0) continue;
+        if (canLearn(talent, {}, talents))
+            rawRowGateFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, row: talent.row });
+    }
+});
+const rowGateFail = dedupeFirst(
+    sortedByVersion(rawRowGateFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 5: Prereq gating — 0 prereq points blocks dependent ─────────────────
+// For each talent A that requiresTalents B: canLearn with 0 invested in B must
+// return false (regardless of row gating). This confirms the prereq check fires.
+const rawPrereqGateFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (!talent.requiresTalents) continue;
+        const prereq = talents.find(t => t.id === talent.requiresTalents);
+        if (!prereq) continue;
+        // Build alloc with enough points for row gating but prereq at 0
+        const alloc = buildValidAlloc(talent, talents);
+        alloc[prereq.id] = 0; // force prereq to zero even if buildValidAlloc set it
+        if (canLearn(talent, alloc, talents))
+            rawPrereqGateFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, prereqId: prereq.id, prereqName: prereq.name });
+    }
+});
+const prereqGateFail = dedupeFirst(
+    sortedByVersion(rawPrereqGateFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 6: Partial prereq (ranks-1) still blocks dependent ──────────────────
+// For A→B with B.ranks > 1: even with row gating satisfied and B at ranks-1,
+// A must be blocked — requires B FULLY maxed, not just partially invested.
+const rawPartialPrereqFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (!talent.requiresTalents) continue;
+        const prereq = talents.find(t => t.id === talent.requiresTalents);
+        if (!prereq || prereq.ranks <= 1) continue; // ranks=1 has no "partial" state
+        const alloc = buildValidAlloc(talent, talents);
+        alloc[prereq.id] = prereq.ranks - 1; // partial — not fully maxed
+        if (canLearn(talent, alloc, talents))
+            rawPartialPrereqFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, prereqName: prereq.name, prereqRanks: prereq.ranks });
+    }
+});
+const partialPrereqFail = dedupeFirst(
+    sortedByVersion(rawPartialPrereqFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 7: Talent learnable at exact R×5 row boundary (positive) ─────────────
+// For each talent at row R > 0 with no requiresTalents: an alloc of exactly R×5
+// from lower rows must allow learning it. Confirms the threshold is R×5, not R×5+1.
+const rawRowBoundaryFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        if (talent.row === 0 || talent.requiresTalents || talent.ranks <= 0) continue;
+        const alloc = buildExactRowAlloc(talents, talent.row);
+        if (!alloc) continue; // row unreachable (caught by check 7)
+        if (!canLearn(talent, alloc, talents))
+            rawRowBoundaryFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name, row: talent.row, needed: talent.row * 5 });
+    }
+});
+const rowBoundaryFail = dedupeFirst(
+    sortedByVersion(rawRowBoundaryFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ─── Sim 8: Unlearn allowed when no dependents have points (positive) ─────────
+// For each prereq talent B: with B maxed and 0 points in all dependents,
+// canUnlearn(B) must return true. Verifies the logic does not over-block safe unlearns.
+const rawUnlearnHappyFail = [];
+allTrees((version, classKey, treeName, talents) => {
+    for (const talent of talents) {
+        const dependents = talents.filter(t => t.requiresTalents === talent.id);
+        if (!dependents.length) continue;
+        if (dependents.some(d => d.id === talent.id)) continue; // self-referential: caught by check 10
+        // Alloc: max all lower rows, resolve own prereq chain, talent at max; no dependent points
+        const alloc = {};
+        for (const lt of talents.filter(x => x.row < talent.row)) alloc[lt.id] = lt.ranks;
+        if (talent.requiresTalents) {
+            const pre = talents.find(t => t.id === talent.requiresTalents);
+            if (pre) alloc[pre.id] = pre.ranks;
+        }
+        alloc[talent.id] = talent.ranks;
+        if (!canUnlearn(talent, alloc, talents))
+            rawUnlearnHappyFail.push({ version, classKey, treeName, talentId: talent.id, talentName: talent.name });
+    }
+});
+const unlearnHappyFail = dedupeFirst(
+    sortedByVersion(rawUnlearnHappyFail),
+    i => `${i.classKey}|${i.treeName}|${i.talentId}`
+).sort((a, b) => a.classKey.localeCompare(b.classKey) || a.treeName.localeCompare(b.treeName));
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const out = document.getElementById('output');
+
+function section(title, issues, innerHtml, isWarn = false) {
+    const count = issues.length;
+    const badgeClass = count > 0 ? (isWarn ? 'badge-warn' : 'badge-error') : 'badge-ok';
+    const badgeText  = count > 0 ? `${count} issue${count !== 1 ? 's' : ''}` : 'OK';
+    return `<div class="section">
+        <div class="section-header" onclick="this.closest('.section').classList.toggle('section--collapsed')">
+            <svg class="section-toggle" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="2,4 6,8 10,4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="section-title">${title}</span>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <div class="section-body">${innerHtml}</div>
+    </div>`;
+}
+
+const p = t => `<span class="path">${t}</span>`;
+const v = t => `<span class="value">${t}</span>`;
+const d = t => `<span class="dim">${t}</span>`;
+const e = t => `<span class="expansion">${t}</span>`;
+function row(cls, ...parts) { return `<div class="${cls}">${parts.join('')}</div>`; }
+
+// 1. keyAbilities
+let kaHtml = keyAbilityIssues.length ? '' : '<div class="ok-msg">All keyAbility names resolved.</div>';
+if (keyAbilityIssues.length) {
+    const byExpansion = {};
+    for (const i of keyAbilityIssues) (byExpansion[i.expansion] ??= []).push(i);
+    for (const [exp, issues] of Object.entries(byExpansion).sort()) {
+        kaHtml += `<div style="margin:10px 0 4px">${e(exp)}</div>`;
+        for (const { className, specName, i, name } of issues)
+            kaHtml += row('issue', p(`${className}/${specName}/keyAbilities[${i}]`), d(' — '), v(`"${name}"`), d(' not found in abilities'));
+    }
+}
+
+// 2. dangling requiresTalents
+let dtHtml = danglingIssues.length ? '' : '<div class="ok-msg">No dangling requiresTalents references.</div>';
+for (const { classKey, treeName, talentName, ref, version } of danglingIssues)
+    dtHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' requiresTalents '), v(`"${ref}"`), d(' — missing from '), e(version));
+
+// 3. out-of-grid
+let ogHtml = outOfGridIssues.length ? '' : '<div class="ok-msg">All talents within grid bounds.</div>';
+for (const { classKey, treeName, talentName, row: r, col: c, numRows, numCols, version } of outOfGridIssues)
+    ogHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` at row ${r}, col ${c}`), d(` (grid is ${numRows}×${numCols}) from `), e(version));
+
+// 4. position collision
+let pcHtml = collisionIssues.length ? '' : '<div class="ok-msg">No position collisions.</div>';
+for (const { classKey, treeName, row: r, col: c, name1, name2, version } of collisionIssues)
+    pcHtml += row('issue', p(`${classKey} / ${treeName}`), d(` — row ${r} col ${c} — `), v(`"${name1}"`), d(' and '), v(`"${name2}"`), d(' share the same slot from '), e(version));
+
+// 5. duplicate IDs
+let diHtml = dupeIdIssues.length ? '' : '<div class="ok-msg">No duplicate talent IDs.</div>';
+for (const { classKey, treeName, talentId, talentName, count, version } of dupeIdIssues)
+    diHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` (${talentId}) appears ${count}× from `), e(version));
+
+// 6. description length mismatch
+let dlHtml = descIssues.length ? '' : '<div class="ok-msg">All description value arrays match ranks.</div>';
+for (const { classKey, treeName, talentName, ranks, valueLen, version } of descIssues)
+    dlHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` ranks=${ranks} but value.length=${valueLen} from `), e(version));
+
+// 7. row unreachable
+let ruHtml = unreachableIssues.length ? '' : '<div class="ok-msg">All rows reachable given available ranks.</div>';
+for (const { classKey, treeName, talentName, row: r, needed, available, version } of unreachableIssues)
+    ruHtml += row('warn', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` row ${r} needs ${needed} pts but only ${available} available above — from `), e(version));
+
+// 8. chain depth > 1
+let cdHtml = chainIssues.length ? '' : '<div class="ok-msg">No multi-level requiresTalents chains.</div>';
+for (const { classKey, treeName, talentName, prereqName, grandparentName, version } of chainIssues)
+    cdHtml += row('warn', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' → '), v(`"${prereqName}"`), d(' → '), v(`"${grandparentName}"`), d(' from '), e(version));
+
+// 9. zero ranks
+let zrHtml = zeroRanksIssues.length ? '' : '<div class="ok-msg">All talents have valid ranks.</div>';
+for (const { classKey, treeName, talentName, ranks, version } of zeroRanksIssues)
+    zrHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` ranks=${ranks} — talent can never be learned from `), e(version));
+
+// 10. self-referential
+let srHtml = selfRefIssues.length ? '' : '<div class="ok-msg">No self-referential requiresTalents.</div>';
+for (const { classKey, treeName, talentName, talentId, version } of selfRefIssues)
+    srHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` requiresTalents itself (${talentId}) — deadlock from `), e(version));
+
+// 11. circular chain
+let ccHtml = cycleIssues.length ? '' : '<div class="ok-msg">No circular requiresTalents chains.</div>';
+for (const { classKey, treeName, talentName, cycleAt, version } of cycleIssues)
+    ccHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` chain loops back to `), v(`"${cycleAt}"`), d(' — from '), e(version));
+
+// 12. multi-dependent prereqs
+let mdHtml = multiDepIssues.length ? '' : '<div class="ok-msg">No talent is required by more than one other talent.</div>';
+for (const { classKey, treeName, prereqName, dependents, version } of multiDepIssues) {
+    const depList = dependents.map(d => `"${d.name}"`).join(', ');
+    mdHtml += row('warn', p(`${classKey} / ${treeName}`), d(' — '), v(`"${prereqName}"`), d(` required by ${dependents.length}: `), v(depList), d(' — from '), e(version));
+}
+
+// 13. name changes
+const ncGroups = { retail: [], forever: [], peoples: [], patch: [] };
+for (const issue of nameChangeIssues) ncGroups[talentSource(issue.talentId, issue.family, issue.hasTurtleOrEpochChange)].push(issue);
+
+function ncSubsection(label, items) {
+    let html = `<div class="section-sub">${label}</div>`;
+    if (!items.length) return html + '<div class="ok-msg">No name changes.</div>';
+    for (const { classKey, treeName, talentId, runs, family, hasTurtleOrEpochChange } of items) {
+        // For turtle/epoch-driven sequences, anchor the first run to the official base patch
+        // (1.12.1 for turtle = last Vanilla; 2.4.3 for epoch = last TBC).
+        // lastBaseVersion serves as a gate: null means no vanilla versions in the run, so no anchor.
+        const baseAnchor = hasTurtleOrEpochChange
+            ? (family === '1' ? '1.12.1' : family === '2' ? '2.4.3' : null)
+            : null;
+        const parts = runs.map((run, runIdx) => {
+            const displayFirst = (runIdx === 0 && baseAnchor && run.lastBaseVersion)
+                ? baseAnchor
+                : run.firstVersion;
+            const isSuffixed = run.lastVersion.endsWith('t') || run.lastVersion.endsWith('e');
+            let displayLast;
+            if (runIdx === 0 && baseAnchor && run.lastBaseVersion && !isSuffixed) {
+                // First anchored run ends on a base version: collapse to single point at anchor
+                displayLast = displayFirst;
+            } else if (!hasTurtleOrEpochChange && isSuffixed) {
+                // Retail/Forever/Peoples: don't show turtle/epoch version numbers;
+                // cap at the last base version the name held in vanilla/TBC.
+                displayLast = run.lastBaseVersion ?? run.firstVersion;
+            } else {
+                displayLast = run.lastVersion;
+            }
+            if (displayFirst === displayLast)
+                return `${v(`"${run.name}"`)}${d(` (${displayFirst})`)}`;
+            return `${v(`"${run.name}"`)}${d(` (${displayFirst})`)} ${d('→')} ${v(`"${run.name}"`)}${d(` (${displayLast})`)}`;
+        }).join(d(' → '));
+        html += row('warn', p(`${classKey} / ${treeName}`), d(' — '), v(talentId), d(': '), parts);
+    }
+    return html;
+}
+
+let ncHtml =
+    ncSubsection('Retail Talents',   ncGroups.retail)  +
+    ncSubsection('Forever Talents',  ncGroups.forever) +
+    ncSubsection('Peoples Talents',  ncGroups.peoples) +
+    ncSubsection('Others',           ncGroups.patch);
+
+// 14. description placeholder mismatch
+let dpmHtml = descPlaceholderIssues.length ? '' : '<div class="ok-msg">All description placeholders match their values object.</div>';
+for (const { classKey, treeName, talentName, missing, unused, version } of descPlaceholderIssues) {
+    if (missing.length)
+        dpmHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' references '), v(missing.map(k => `{${k}}`).join(', ')), d(' not in values object — from '), d(version));
+    if (unused.length)
+        dpmHtml += row('warn', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' values object defines '), v(unused.map(k => `{${k}}`).join(', ')), d(' not referenced in string — from '), e(version));
+}
+
+// sim 1. always blocked
+let abHtml = alwaysBlockedIssues.length ? '' : '<div class="ok-msg">All talents learnable under valid conditions.</div>';
+for (const { classKey, treeName, talentName, version } of alwaysBlockedIssues)
+    abHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' cannot be learned even with valid prereqs/row gating — from '), e(version));
+
+// sim 2. unlearn prereq fail
+let upHtml = unlearnPrereqFail.length ? '' : '<div class="ok-msg">Unlearning a prereq is correctly blocked when dependents have points.</div>';
+for (const { classKey, treeName, prereqName, dependentName, version } of unlearnPrereqFail)
+    upHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — removing '), v(`"${prereqName}"`), d(' was NOT blocked despite '), v(`"${dependentName}"`), d(' having points — from '), e(version));
+
+// sim 3. max rank fail
+let mrHtml = maxRankFail.length ? '' : '<div class="ok-msg">Spending beyond max rank is correctly blocked.</div>';
+for (const { classKey, treeName, talentName, ranks, version } of maxRankFail)
+    mrHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` allowed spend beyond ${ranks} ranks from `), e(version));
+
+// sim 4. row gate fail
+let rgHtml = rowGateFail.length ? '' : '<div class="ok-msg">Row gating correctly blocks all row > 0 talents with empty tree.</div>';
+for (const { classKey, treeName, talentName, row: r, version } of rowGateFail)
+    rgHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` row ${r} — allowed spend with 0 tree points from `), e(version));
+
+// sim 5. prereq gate fail
+let pgHtml = prereqGateFail.length ? '' : '<div class="ok-msg">Prereq gating correctly blocks spending without a maxed prereq.</div>';
+for (const { classKey, treeName, talentName, prereqName, version } of prereqGateFail)
+    pgHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' allowed spend with '), v(`"${prereqName}"`), d(' at 0 — from '), e(version));
+
+// sim 6. partial prereq
+let ppHtml = partialPrereqFail.length ? '' : '<div class="ok-msg">Partial prereq (ranks−1) correctly blocks dependent.</div>';
+for (const { classKey, treeName, talentName, prereqName, prereqRanks, version } of partialPrereqFail)
+    ppHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' allowed with '), v(`"${prereqName}"`), d(` at ${prereqRanks - 1}/${prereqRanks} ranks — from `), e(version));
+
+// sim 7. row boundary
+let rbHtml = rowBoundaryFail.length ? '' : '<div class="ok-msg">All row-gated talents learnable at exact R×5 point threshold.</div>';
+for (const { classKey, treeName, talentName, row: r, needed, version } of rowBoundaryFail)
+    rbHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(` row ${r} not learnable with exactly ${needed} pts — from `), e(version));
+
+// sim 8. unlearn happy path
+let uhHtml = unlearnHappyFail.length ? '' : '<div class="ok-msg">Unlearn not over-blocked: prereq removable when no dependents are active.</div>';
+for (const { classKey, treeName, talentName, version } of unlearnHappyFail)
+    uhHtml += row('issue', p(`${classKey} / ${treeName}`), d(' — '), v(`"${talentName}"`), d(' cannot be unlearned even with 0 points in all dependents — from '), e(version));
+
+out.innerHTML =
+    '<div class="section-category">Data Integrity</div>' +
+    section('1. keyAbilities name lookup',                keyAbilityIssues,   kaHtml)         +
+    section('2. requiresTalents dangling references',     danglingIssues,     dtHtml)         +
+    section('3. Talent out of grid',                      outOfGridIssues,    ogHtml)         +
+    section('4. Position collision (codec slot clash)',    collisionIssues,    pcHtml)         +
+    section('5. Duplicate talent IDs in tree',            dupeIdIssues,       diHtml)         +
+    section('6. Description value length ≠ ranks',        descIssues,         dlHtml)         +
+    section('7. Row unreachable (insufficient earlier ranks)', unreachableIssues, ruHtml, true) +
+    section('8. requiresTalents chain depth > 1',         chainIssues,        cdHtml, true)   +
+    section('9. Zero or negative ranks',                  zeroRanksIssues,    zrHtml)         +
+    section('10. Self-referential requiresTalents',       selfRefIssues,      srHtml)         +
+    section('11. Circular requiresTalents chain',         cycleIssues,        ccHtml)         +
+    section('12. Talent required by more than one dependent', multiDepIssues,  mdHtml, true)   +
+    section('13. Talent name changes across versions',         nameChangeIssues, ncHtml, true)  +
+    section('14. Description placeholder / values mismatch',   descPlaceholderIssues, dpmHtml) +
+    '<div class="section-category">Simulation Tests — canLearn / canUnlearn rule verification</div>' +
+    section('Sim 1. Every talent learnable under valid conditions', alwaysBlockedIssues, abHtml) +
+    section('Sim 2. Unlearn prereq blocked when dependent has points', unlearnPrereqFail, upHtml) +
+    section('Sim 3. Spending beyond max rank is blocked',  maxRankFail,       mrHtml)         +
+    section('Sim 4. Row gating: row > 0 blocked with empty tree', rowGateFail, rgHtml)        +
+    section('Sim 5. Prereq gating: dependent blocked with 0 prereq points', prereqGateFail, pgHtml) +
+    section('Sim 6. Partial prereq (ranks−1) still blocks dependent',       partialPrereqFail, ppHtml) +
+    section('Sim 7. Talent learnable at exact R×5 row boundary (positive)', rowBoundaryFail,   rbHtml) +
+    section('Sim 8. Unlearn allowed when no dependents have points (positive)', unlearnHappyFail, uhHtml);
+</script>
+</body>
+</html>
