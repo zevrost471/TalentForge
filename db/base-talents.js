@@ -7830,7 +7830,7 @@ export const baseTalents = {
                     ranks: 4,
                     requiresTalents: "natures_grasp",
                     description: [
-                        "Increases the chance for your Nature's Grasp to entangle an enemy by 15%.",
+                        "Increases the chance for your Nature's Grasp to entangle an enemy by {value}%.",
                         {
                             value: [15, 30, 45, 65]
                         }
@@ -17664,7 +17664,7 @@ export const baseTalents = {
                     ranks: 3,
                     requiresTalents: null,
                     description: [
-                        "Whenever you hit with Death Strike or Obliterate there is a 33% chance that the Frost and Unholy Runes will become Death Runes when they activate.  Death Runes count as a Blood, Frost or Unholy Rune.",
+                        "Whenever you hit with Death Strike or Obliterate there is a {value}% chance that the Frost and Unholy Runes will become Death Runes when they activate.  Death Runes count as a Blood, Frost or Unholy Rune.",
                         {
                             value: [33, 66, 100]
                         }
@@ -18080,7 +18080,7 @@ export const baseTalents = {
                     ranks: 5,
                     requiresTalents: "improved_icy_touch",
                     description: [
-                        "You leech heat from victims of your Frost Fever, so that when their melee attack speed is reduced, yours increases by 4% for the next 20 sec.",
+                        "You leech heat from victims of your Frost Fever, so that when their melee attack speed is reduced, yours increases by {value}% for the next 20 sec.",
                         {
                             value: [4, 8, 12, 16, 20]
                         }
@@ -21703,9 +21703,9 @@ export const baseTalents = {
                     ranks: 3,
                     requiresTalents: null,
                     description: [
-                        "Reduces the chance that the opponent can resist your Arcane spells by {value}%.",
+                        "Increases your chance to hit and reduces the mana cost of your Arcane spells by {value}%.",
                         {
-                            value: [2, 4, 6, 8, 10]
+                            value: [1, 2, 3]
                         }
                     ],
                     isActive: false
@@ -22513,10 +22513,10 @@ export const baseTalents = {
                     ranks: 3,
                     requiresTalents: null,
                     description: [
-                        "Increases the damage of your Fireball, Frostfire Bolt and Pyroblast spells by an amount equal to 5% of your spell power.  In addition, each time your Ignite talent causes damage, you have a {chance}% chance to regain 2% of your base mana.",
+                        "Increases the damage of your Fireball, Frostfire Bolt and Pyroblast spells by an amount equal to {value1}% of your spell power.  In addition, each time your Ignite talent causes damage, you have a {value2}% chance to regain 2% of your base mana.",
                         {
-                            damage: [5, 10, 15],
-                            chance: [33, 67, 100]
+                            value1: [5, 10, 15],
+                            value2: [33, 67, 100]
                         }
                     ],
                     isActive: false
@@ -24377,7 +24377,7 @@ export const baseTalents = {
                     ranks: 2,
                     requiresTalents: null,
                     description: [
-                        "Gives you a {value1}% chance to gain the Focused Casting effect that lasts for 6 sec after being the victim of a melee or ranged critical strike.  The Focused Casting effect reduces the pushback suffered from damaging attacks while casting Priest spells and decreases the duration of Interrupt effects by {value}%.",
+                        "Gives you a {value1}% chance to gain the Focused Casting effect that lasts for 6 sec after being the victim of a melee or ranged critical strike.  The Focused Casting effect reduces the pushback suffered from damaging attacks while casting Priest spells and decreases the duration of Interrupt effects by {value2}%.",
                         {
                             value1: [50, 100],
                             value2: [10, 20]
@@ -27319,11 +27319,11 @@ export const baseTalents = {
                     ranks: 2,
                     requiresTalents: null,
                     description: [
-                        "Increases the health of your Stoneclaw Totem by {health}% and the radius of your Earthbind Totem by {radius}%, and reduces the cooldown of both totems by {value}%.",
+                        "Increases the health of your Stoneclaw Totem by {value1}% and the radius of your Earthbind Totem by {value2}%, and reduces the cooldown of both totems by {value3}%.",
                         {
-                            health: [25, 50],
-                            radius: [10, 20],
-                            cooldown: [15, 30]
+                            value1: [25, 50],
+                            value2: [10, 20],
+                            value3: [15, 30]
                         }
                     ],
                     isActive: false
@@ -31299,7 +31299,7 @@ export const baseTalents = {
                     description: [
                         "Your autoattacks have a chance to grant a 100% critical strike bonus to your next Obliterate or Frost Strike.{value}",
                         {
-                            value: ["", "  Effect occurs more often than Killing Machine (Rank 1).", "  Effect occurs more often than Killing Machine (Rank 2).", "  Effect occurs more often than Killing Machine (Rank 3).", "  Effect occurs more often than Killing Machine (Rank 4)."]
+                            value: ["", "  Effect occurs more often than Killing Machine (Rank 1).", "  Effect occurs more often than Killing Machine (Rank 2)."]
                         }
                     ],
                     isActive: false
@@ -32560,7 +32560,7 @@ export const baseTalents = {
                     ranks: 3,
                     requiresTalents: null,
                     description: [
-                        "When you critically heal a target with Swiftmend, Regrowth, Nourish or Healing Touch spell you plant a Living Seed on the target for 10% of the amount healed. The Living Seed will bloom when the target is next attacked. Lasts 15 sec.",
+                        "When you critically heal a target with Swiftmend, Regrowth, Nourish or Healing Touch spell you plant a Living Seed on the target for {value}% of the amount healed. The Living Seed will bloom when the target is next attacked. Lasts 15 sec.",
                         {
                             value: [10, 20, 30]
                         }
@@ -34349,7 +34349,7 @@ export const baseTalents = {
                     description: [
                         "Increases spell haste by {value}% if 3 or more targets are taking Fire damage over time from your spells.",
                         {
-                            value: [5, 10, 15]
+                            value: [5, 10]
                         }
                     ],
                     isActive: false
@@ -34458,7 +34458,7 @@ export const baseTalents = {
                     icon: "spell_frost_glacier",
                     row: 1,
                     col: 1,
-                    ranks: 3,
+                    ranks: 2,
                     requiresTalents: null,
                     description: [
                         "Your Cone of Cold also freezes targets for {value} sec.",
@@ -37338,7 +37338,7 @@ export const baseTalents = {
                     description: [
                         "Increases the damage dealt with your Backstab, Mutilate, Garrote and Ambush abilities by {value}%.",
                         {
-                            value: [10, 20]
+                            value: [10, 20, 30]
                         }
                     ],
                     isActive: false
@@ -38082,7 +38082,7 @@ export const baseTalents = {
                     ranks: 2,
                     requiresTalents: null,
                     description: [
-                        "Your Earthbind Totem's pulses have a {earthbind}% chance to also remove all snare effects from you and nearby friendly targets.",
+                        "Your Earthbind Totem's pulses have a {value}% chance to also remove all snare effects from you and nearby friendly targets.",
                         {
                             value: [50, 100]
                         }
